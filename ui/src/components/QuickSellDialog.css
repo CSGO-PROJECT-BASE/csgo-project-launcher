@@ -1,0 +1,130 @@
+/* "Quick sell" from the Inventory page (10 Oct 2026): the after-match shell
+   with the player's rate, one line per skin and the total. */
+
+.qs {
+  max-width: var(--dialog-md);
+  width: calc(100vw - 48px);
+  max-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.qs__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6) var(--space-3);
+  border-bottom: 1px solid var(--divider);
+}
+
+.qs__head > div { flex: 1 1 auto; min-width: 0; }
+
+.qs__title {
+  margin: var(--space-0-5) 0 0;
+  font: var(--text-dialog);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qs__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-2);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.qs__rate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.qs__rate p { margin: 0; }
+
+.qs__meter {
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--divider);
+  overflow: hidden;
+}
+
+.qs__meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent, var(--accent-hover));
+  transition: width var(--motion-base) var(--ease-standard);
+}
+
+.qs__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--text-small);
+}
+
+.qs__table th {
+  text-align: start;
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  padding: var(--space-1-5) var(--space-2);
+  border-bottom: 1px solid var(--divider);
+  white-space: nowrap;
+}
+
+.qs__table td {
+  padding: var(--space-1-5) var(--space-2);
+  border-bottom: 1px solid var(--divider);
+  vertical-align: middle;
+}
+
+.qs__num {
+  /* stylelint-disable-next-line declaration-no-important -- beats the table's own column alignment */
+  text-align: end !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qs__get { font-weight: var(--fw-semibold); }
+
+.qs__name {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qs__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: var(--space-2);
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.qs__refused ul {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--space-4);
+}
+
+.qs__refused p { margin: 0; }
+
+.qs__summary p { margin: 0 0 var(--space-1); }
+
+.qs__total {
+  font: var(--text-body);
+  font-weight: var(--fw-semibold);
+}
+
+.qs__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6) var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+
+.qs__spacer { flex: 1 1 auto; }

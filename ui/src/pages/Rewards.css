@@ -1,0 +1,161 @@
+/* The end-of-season reward table.
+ *
+ * A TABLE, and a real <table> rather than a grid of divs: sixteen rows of five
+ * numbers compared down the columns is the exact thing tabular markup is for,
+ * and a screen reader reading "A1, 1, 5, 8, $30.00" only makes sense with
+ * headers attached to it.
+ *
+ * The colours are the ladder's own: .rank-tier--* in global.css, picked by
+ * tierClass, exactly as the Rankings table and the party rail already do.
+ * Nothing here invents a second palette for a rank. */
+
+.rewards__scroll {
+  /* Five columns of numbers in a narrow launcher window. The table scrolls
+     inside its own box rather than making the page scroll sideways. */
+  overflow-x: auto;
+}
+
+.rewards {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rewards th,
+.rewards td {
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rewards thead th {
+  border-bottom: 1px solid var(--divider);
+  vertical-align: bottom;
+}
+
+.rewards__band {
+  display: block;
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-overline);
+}
+
+.rewards__range {
+  display: block;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.rewards tbody th {
+  text-align: start;
+}
+
+.rewards tbody tr + tr th,
+.rewards tbody tr + tr td {
+  border-top: 1px solid var(--rule);
+}
+
+/* The band name is an overline, like every other column heading in the
+   launcher (see .diag__table th); the point range under it is a caption. */
+/* Zero is information, not absence: a tier that pays no expensive cases should
+   read as a deliberate zero rather than as a gap, so it stays a digit and only
+   loses emphasis. */
+.rewards__zero {
+  color: var(--text-disabled);
+}
+
+.rewards__money {
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+/* The player's own rank. One tinted row, no border and no badge colour of its
+   own -- the rank chip already carries a colour, and a second one competing
+   with it is how a highlight stops reading as a highlight. */
+.rewards__row--yours th,
+.rewards__row--yours td {
+  background: var(--accent-wash);
+}
+
+/* Same treatment as the rank chip in the party rail (.party__rank). */
+.rewards__tier {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-small);
+}
+
+.rewards__you {
+  margin-inline-start: var(--space-2);
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.rewards__countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-0-5);
+}
+
+.rewards__clock {
+  font: var(--text-numeral);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.rewards__note {
+  margin: var(--space-4) 0 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+/* The 25-game rule: this player's matches this season against the number the
+   payout needs. */
+.rewards__games {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rewards__games-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.rewards__games-count {
+  font: var(--text-numeral);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.rewards__games-bar {
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.rewards__games-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--motion-base) var(--ease-standard);
+}
+
+.rewards__games--done .rewards__games-bar > span {
+  background: var(--success);
+}
+
+.rewards__games-text {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}

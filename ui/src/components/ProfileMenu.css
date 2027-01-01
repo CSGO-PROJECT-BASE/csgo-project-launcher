@@ -1,0 +1,119 @@
+/* The looks of ProfileMenu.tsx. */
+
+.pmenu { position: relative; }
+
+/* Reuses .chip from Header.css -- this IS the header's chip, it just opens a
+   menu now instead of navigating. Only the additions live here. */
+
+.pmenu__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-disabled);
+}
+
+.pmenu__dot--online { background: var(--success); }
+.pmenu__dot--away { background: var(--warning); }
+.pmenu__dot--offline { background: var(--text-disabled); }
+/* The three the launcher OBSERVES rather than the player choosing. Accent,
+   because they are all "busy in the game" and telling them apart at 8px is not
+   something a dot can do -- the label beside it does that. */
+.pmenu__dot--inmatch,
+.pmenu__dot--queueing,
+.pmenu__dot--inparty { background: var(--accent); }
+
+.pmenu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  z-index: var(--z-menu);
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+}
+
+.pmenu__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: var(--space-1);
+}
+
+.pmenu__persona {
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pmenu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  text-align: start;
+  cursor: pointer;
+}
+
+.pmenu__item:hover:not(:disabled) { background: var(--surface-hover); color: var(--text-primary); }
+
+/* Text only until hover, like the sidebar's Log out for the same reason: a
+   permanently red row in a menu you open to check your own name is shouting. */
+.pmenu__item--danger { color: var(--error); }
+.pmenu__item--danger:hover:not(:disabled) { background: var(--error); color: var(--white); }
+
+.pmenu__item:disabled { color: var(--text-disabled); cursor: default; }
+
+.pmenu__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+  margin: var(--space-1) 0;
+}
+
+.pmenu__statuses { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.pmenu__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 30px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  text-align: start;
+  cursor: pointer;
+}
+
+.pmenu__status:hover:not(:disabled) { background: var(--surface-hover); }
+
+.pmenu__status--on {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.pmenu__status:disabled { color: var(--text-disabled); cursor: default; }

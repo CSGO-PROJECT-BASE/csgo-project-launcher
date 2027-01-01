@@ -1,0 +1,486 @@
+/* The shelf. Deliberately built from the inventory's visual language -- the
+   same rarity edge, the same card proportions, the same artwork plate -- so a
+   case in the shop and the same case in your inventory read as one object. */
+
+.shop__balance {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--text-metric);
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.shop__balance-unit { color: var(--text-muted); }
+
+/* auto-fill, not auto-fit: a shelf of three items should be three cards at
+   their natural width on the left, not three cards stretched across the page. */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* The rarity edge, from Inventory.css's .card--* rules. */
+  border-inline-start: 3px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.shop-card__render {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 116px;
+  margin-bottom: var(--space-2);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+
+.shop-card__art { max-width: 88%; max-height: 88%; object-fit: contain; }
+
+.shop-card__art-placeholder { font: var(--text-caption); color: var(--text-disabled); }
+
+/* What KIND of container, over the artwork -- a case and a capsule look alike
+   at this size and the name does not always say which. */
+.shop-card__kind {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  top: var(--space-2);
+  padding: var(--space-0-5) var(--space-2);
+  background: var(--bg-primary);
+  border-radius: var(--radius-inner);
+  color: var(--text-muted);
+}
+
+.shop-card__name {
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  /* Two lines, then ellipsis: container names are long and a card that grows
+     to fit one breaks the grid's rhythm. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shop-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.shop-card__price {
+  font: var(--text-numeral);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unaffordable is marked on the PRICE rather than only by a disabled button:
+   the price is what the player is reading, and a greyed button beside a
+   confident white number reads as a bug. */
+.shop-card__price--short { color: var(--text-disabled); }
+
+.shop-card__unit { color: var(--text-muted); }
+
+/* --- Confirm dialog ------------------------------------------------------ */
+
+.shop-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  /* Dimmed rather than blurred: a backdrop-filter over the whole window is
+     re-rasterised on every frame behind it, and this window has an animated
+     background. */
+  background: var(--backdrop);
+}
+
+.shop-modal__card {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-dialog);
+}
+
+.shop-modal__name {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.shop-modal__ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.shop-modal__ledger > div { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.shop-modal__figure {
+  margin: 0;
+  font: var(--text-numeral);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A negative "after" balance is the whole reason this row exists. */
+.shop-modal__figure--short { color: var(--error); }
+
+.shop-modal__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* --- Season timer -------------------------------------------------------- */
+
+/* Above the shelf, not in the panel header: it belongs to the whole shop
+   rather than to one section, and the header already carries the balance --
+   two numerals fighting for the same corner is one too many. */
+.season-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.season-timer__head { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.season-timer__season { color: var(--text-muted); }
+
+.season-timer__label { font: var(--text-small); color: var(--text-secondary); }
+
+.season-timer__clock { display: flex; gap: var(--space-3); }
+
+.season-timer__field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  /* Wide enough for "HOURS" so the four boxes are the same size. */
+  min-width: 62px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.season-timer__value {
+  font: var(--text-metric);
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  /* Tabular figures, or the whole clock jitters left and right once a second
+     as the digits change width. */
+  font-variant-numeric: tabular-nums;
+}
+
+.season-timer__unit { color: var(--text-muted); }
+
+.season-timer--over .season-timer__value { color: var(--text-disabled); }
+
+/* --- Sections ------------------------------------------------------------ */
+
+.shop-section { margin-top: var(--space-6); }
+
+.shop-section__title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.shop-section__note { margin: var(--space-2) 0 0; font: var(--text-small); color: var(--text-secondary); }
+
+/* --- Flash rounds -------------------------------------------------------- */
+
+/* The red is the section's, not the page's: it sits at the bottom, behind a
+   rule, so it reads as a distinct part of the shop rather than as an alarm
+   about the whole of it. */
+.shop-section--flash {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.shop-section__title--flash { color: var(--error); }
+
+.shop-section__note--flash { color: var(--error); }
+
+.shop-card--flash {
+  border-color: var(--error);
+  border-inline-start-color: var(--error);
+}
+
+/* A round that ended or sold out while the page was open. Still drawn --
+   removing a card from under somebody's cursor is worse -- but visibly spent. */
+.shop-card--spent { opacity: 0.55; }
+
+.flash-card__stock { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.flash-card__bar {
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.flash-card__bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--error);
+}
+
+.flash-card__left {
+  font: var(--text-caption);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under a fifth left. The colour change is the point at which "some left"
+   becomes "going". */
+.flash-card__left--scarce { color: var(--error); font-weight: var(--fw-bold); }
+
+.flash-card__timer { font: var(--text-caption); color: var(--text-secondary); }
+
+.flash-card__clock { font-variant-numeric: tabular-nums; color: var(--error); font-weight: var(--fw-bold); }
+
+/* The shelf price, struck through, before the flash price. Only rendered when
+   there is a real one to compare against. */
+.flash-card__was {
+  margin-inline-end: var(--space-2);
+  color: var(--text-disabled);
+  text-decoration: line-through;
+  font: var(--text-caption);
+}
+
+.shop-modal__card--flash { border-color: var(--error); }
+
+.shop-modal__flash-note {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--error);
+}
+
+
+/* -- bulk quantity -------------------------------------------------------- */
+
+/* A stepper with a typed field between its buttons. Both ways of asking are
+   real: the buttons for two or three, the field for fifty. It sits above the
+   ledger because the ledger's figures are DERIVED from it -- reading downward
+   then gives you the count, the total, and what is left, in that order. */
+
+.shop-qty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+.shop-qty__label { color: var(--text-overline); }
+
+.shop-qty__control {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.shop-qty__step {
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font: var(--text-section);
+  line-height: var(--leading-none);
+  cursor: pointer;
+}
+
+.shop-qty__step:hover:not(:disabled) { background: var(--surface-hover); }
+.shop-qty__step:disabled { color: var(--text-disabled); cursor: default; }
+
+.shop-qty__input {
+  width: 84px;
+  height: var(--control-height);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-qty__cap {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One-press quantities (100 / 250 / 500 / 1,000 / Max), for everybody since 11 Nov 2026. */
+.shop-qty__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.shop-qty__preset {
+  min-width: 56px;
+  height: calc(var(--control-height) - 6px);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.shop-qty__preset:hover:not(:disabled) { background: var(--surface-hover); color: var(--text-primary); }
+.shop-qty__preset:disabled { color: var(--text-disabled); cursor: default; }
+.shop-qty__preset--on { border-color: var(--accent); color: var(--text-primary); }
+
+/* Buy, and anything a shelf puts beside it (the admin quick buy). */
+.shop-card__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* "each" beside a unit price, only when more than one is being bought -- so a
+   single purchase reads exactly as it always did. */
+.shop-modal__each {
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   The Name Change (27 Sep 2026). A service, not an item: the plate shows the
+   player's current name in place of artwork.
+   --------------------------------------------------------------------------- */
+.shop-name__plate { padding: var(--space-3); }
+
+.shop-name__current {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--text-title);
+  color: var(--accent);
+}
+
+.shop-name__detail {
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.shop-name__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.shop-name__current-line { font-weight: var(--fw-semibold); word-break: break-all; }
+
+.shop-name__hint {
+  margin: var(--space-1) 0 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.shop-name__hint--bad { color: var(--error); }
+
+.shop-name__note {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   The catalogue's controls (6 Nov 2026): the filter bar above the cards and
+   the pager below. The cards and the grid are the same as everywhere else on
+   the page; this is only what a four-hundred-card shelf needs that a shelf of
+   eight did not.
+   --------------------------------------------------------------------------- */
+.shop-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.shop-bar__search {
+  flex: 1 1 240px;
+  min-width: 180px;
+}
+
+.shop-bar__select {
+  min-width: 190px;
+}
+
+.shop-bar__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.shop-bar__count {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.shop-pager__label {
+  font: var(--text-small);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 120px;
+  text-align: center;
+}

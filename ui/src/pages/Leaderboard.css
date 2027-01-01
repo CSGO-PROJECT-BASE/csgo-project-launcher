@@ -1,0 +1,115 @@
+/* The team leaderboard; the table itself is the rankings ladder. */
+
+.board__team {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.board__team:hover .board__team-name {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.board__team-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A long name ends in "..." (full name in the tooltip) rather than being
+   cut off flat by the cell; "(You)" and the disbanded tag keep their room
+   beside it (8 Oct 2026). */
+.board__team-name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.board__team-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board__you {
+  flex: none;
+  margin-inline-start: var(--space-1);
+  font-weight: var(--fw-regular);
+}
+
+.board__team-meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board__disbanded {
+  flex: none;
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
+
+/* The Standings / Rewards switch (8 Oct 2026). */
+.board__tabs {
+  margin-bottom: var(--space-4);
+}
+
+/* Your team's line above the rewards table: "3/5 matches for a reward"
+   is amber until the minimum is met. */
+.board__mine {
+  margin: 0 0 var(--space-3);
+}
+
+.board__need {
+  color: var(--warning, var(--medal-gold));
+}
+
+/* Wide enough for the heading "Round diff" on two short lines (8 Oct 2026). */
+.board__diff {
+  width: 84px;
+  color: var(--text-secondary);
+}
+
+/* Slimmer number columns and cell padding than the rankings ladder, so the
+   team column has room for a whole name in the narrow middle column
+   (8 Oct 2026). */
+.ladder.board__table th,
+.ladder.board__table td {
+  padding-inline-start: var(--space-3);
+  padding-inline-end: var(--space-3);
+}
+
+.ladder.board__table .ladder__rating {
+  width: 80px;
+}
+
+.ladder.board__table .ladder__record {
+  width: 96px;
+}
+
+.board__form {
+  width: 130px;
+}
+
+.board__note {
+  margin: var(--space-3) 0 0;
+}
+
+/* The sum behind a new league score, under it (24 Dec 2026). */
+.board__sum {
+  display: block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

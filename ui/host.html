@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The community host's window.
+         Same virtual host and same same-origin rule as index.html, with one
+         difference: the Steam CDN allow-list is GONE. That list exists so the
+         player's inventory grid and the avatars beside their friends can load
+         item artwork and profile pictures. This page shows neither, so the
+         hosts stay out of the policy rather than being listed and unused --
+         an allow-list entry nothing needs is one more thing a future page
+         could quietly start using without anybody deciding to. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'"
+    />
+    <title>CS:GO Project - Community Host</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/host.tsx"></script>
+  </body>
+</html>

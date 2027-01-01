@@ -1,0 +1,62 @@
+/* Important staff messages (27 Dec 2026, ImportantMessagePopup.tsx). A calm
+   card over the page; it comes in gently and stays still. */
+
+.important-msg {
+  position: fixed;
+  inset: 0;
+  /* Below the Accept window and the duel dock (review round 1). */
+  z-index: var(--z-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: rgba(5, 8, 14, 0.6);
+}
+
+.important-msg__card {
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-8);
+  background: var(--surface-elevated);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-panel);
+  text-align: center;
+  animation: important-msg-in var(--motion-base) var(--ease-out);
+}
+
+@keyframes important-msg-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .important-msg__card { animation: none; }
+}
+
+.important-msg__icon {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+}
+
+.important-msg__title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.important-msg__body {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--text-secondary);
+}
+
+.important-msg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

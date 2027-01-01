@@ -1,0 +1,153 @@
+/* The Inventory page's fold-down filter panel (18 Oct 2026). */
+
+.inv-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  animation: inv-filters-open var(--motion-fast) var(--ease-out);
+}
+
+@keyframes inv-filters-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-filters { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .inv-filters { grid-template-columns: minmax(0, 1fr); }
+}
+
+.inv-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.inv-filters__group--ranges {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-4);
+}
+
+.inv-filters__label {
+  color: var(--text-overline);
+}
+
+.inv-filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.inv-filters__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: calc(var(--control-height) - 6px);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+}
+
+.inv-filters__chip:hover { background: var(--surface-hover); color: var(--text-primary); }
+.inv-filters__chip--on {
+  border-color: var(--accent);
+  background: var(--accent-wash, var(--bg-secondary));
+  color: var(--text-primary);
+}
+
+/* A rarity chip carries its colour on the left edge. */
+.inv-filters__chip--rarity { border-inline-start-width: 3px; }
+.inv-filters__chip[data-rarity='Consumer'] { border-inline-start-color: var(--rarity-consumer); }
+.inv-filters__chip[data-rarity='Industrial'] { border-inline-start-color: var(--rarity-industrial); }
+.inv-filters__chip[data-rarity='Mil-Spec'] { border-inline-start-color: var(--rarity-milspec); }
+.inv-filters__chip[data-rarity='Restricted'] { border-inline-start-color: var(--rarity-restricted); }
+.inv-filters__chip[data-rarity='Classified'] { border-inline-start-color: var(--rarity-classified); }
+.inv-filters__chip[data-rarity='Covert'] { border-inline-start-color: var(--rarity-covert); }
+.inv-filters__chip[data-rarity='Contraband'] { border-inline-start-color: var(--rarity-contraband); }
+.inv-filters__chip[data-rarity='Gold'] { border-inline-start-color: var(--rarity-gold); }
+
+.inv-filters__count {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-filters__range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.inv-filters__range .inv-filters__label {
+  width: 100%;
+}
+
+.inv-filters__num {
+  width: 76px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-filters__select {
+  min-width: 150px;
+}
+
+.inv-filters__collections-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.inv-filters__find {
+  flex: 1 1 160px;
+  min-width: 140px;
+}
+
+.inv-filters__collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-0-5) var(--space-3);
+  max-height: 132px;
+  overflow-y: auto;
+  padding-inline-end: var(--space-1);
+}
+
+.inv-filters__check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.inv-filters__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+}
+
+/* The toggle on the toolbar, marked while any filter is in force. */
+.inv-bar__filters-toggle--active {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}

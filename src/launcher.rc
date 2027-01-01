@@ -1,0 +1,64 @@
+#include <winver.h>
+
+// The version numbers come from CMakeLists.txt (project VERSION), passed in as
+// definitions, so this file never needs editing on a release. The fallbacks
+// only apply to a build that bypasses CMake.
+#ifndef CS_VERSION_MAJOR
+#define CS_VERSION_MAJOR 0
+#endif
+#ifndef CS_VERSION_MINOR
+#define CS_VERSION_MINOR 0
+#endif
+#ifndef CS_VERSION_PATCH
+#define CS_VERSION_PATCH 0
+#endif
+#ifndef CS_VERSION
+#define CS_VERSION "0.0.0"
+#endif
+
+// Embeds the launcher icon (generated from assets/MAIN LOGO.png) into the exe
+// so Explorer/desktop shortcuts show the logo. Resource id 1 is what Windows
+// picks as the default file icon.
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION CS_VERSION_MAJOR,CS_VERSION_MINOR,CS_VERSION_PATCH,0
+ PRODUCTVERSION CS_VERSION_MAJOR,CS_VERSION_MINOR,CS_VERSION_PATCH,0
+ FILEFLAGSMASK 0x3FL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS VOS__WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "CSGO Project\0"
+            VALUE "FileDescription", "CS:GO Project Launcher\0"
+            VALUE "FileVersion", CS_VERSION
+            VALUE "InternalName", "CsgoProjectLauncher.exe\0"
+            VALUE "OriginalFilename", "CsgoProjectLauncher.exe\0"
+            VALUE "ProductName", "CS:GO Project Launcher\0"
+            VALUE "ProductVersion", CS_VERSION
+            VALUE "LegalCopyright", "Copyright © 2026 CSGO Project\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+1 ICON "..\\assets\\app.ico"
+
+// Elevation. MSVC gets this through /MANIFESTUAC on the link line (see
+// CMakeLists.txt) so it can keep generating the rest of the manifest itself;
+// MinGW's linker does not generate one at all, so the hand-written manifest is
+// embedded here instead. CREATEPROCESS_MANIFEST_RESOURCE_ID = 1, RT_MANIFEST = 24.
+#ifdef CS_EMBED_ADMIN_MANIFEST
+1 24 "launcher.manifest"
+#endif

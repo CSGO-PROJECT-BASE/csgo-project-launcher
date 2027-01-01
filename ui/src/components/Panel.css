@@ -1,0 +1,57 @@
+/* Every panel carries --shadow-card, always -- not on hover.
+ *
+ * A shadow that appears on hover is an interaction cue, and a panel is not
+ * interactive; the result was a page whose depth changed as the mouse crossed
+ * it. Unconditional shadow is what separates a --surface panel from the
+ * --bg-primary behind it, which on a four-step elevation ramp this close
+ * together the 1px border was doing alone.
+ *
+ * One token, defined in tokens.css, used by every card in the app. Do not
+ * hand-roll a shadow in a component: two nearly-identical shadows are more
+ * obviously wrong side by side than either is on its own. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: var(--panel-padding);
+}
+
+.panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.panel__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* 3px tick, the cap height of the title. Small, consistent, deliberate. */
+.panel__tick {
+  flex: none;
+  width: 3px;
+  height: 17px;
+  margin-top: var(--space-1);
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+}
+
+.panel__title {
+  font: var(--text-section);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.panel__subtitle {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  margin: var(--space-0-5) 0 0;
+}
+
+.panel__actions { flex: none; }

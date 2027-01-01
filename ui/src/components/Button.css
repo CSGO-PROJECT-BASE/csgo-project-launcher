@@ -1,0 +1,52 @@
+/* The looks of Button.tsx. */
+
+.btn {
+  height: var(--control-height);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font: var(--text-button);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.btn--tracked { letter-spacing: var(--tracking-label); }
+
+.btn:hover { background: var(--surface-hover); }
+.btn:disabled { color: var(--text-disabled); cursor: default; background: var(--surface); }
+
+.btn--primary {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--white);
+  position: relative;
+}
+/* A single 1px lighter-blue hairline along the top edge: reads as a physical
+ * bevel at a glance. That is the whole of the "premium control" treatment —
+ * no glow, no gradient. */
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--radius-control) auto;
+  height: 1px;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.btn--primary:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
+/* A main button that cannot be pressed yet looks plainly greyed out, not like
+   a selected outline with a broken highlight along its top (8 Oct 2026). */
+.btn--primary:disabled,
+.btn--primary:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text-disabled); }
+.btn--primary:disabled::before { display: none; }
+
+/* Equip for a side, in that side's CS:GO colour (tokens.css --team-*). A
+   class on top of the secondary button rather than a variant, because the
+   colour is the TEAM's and not a meaning the launcher gives to buttons. */
+.btn--team-ct { color: var(--team-ct); border-color: var(--team-ct-wash); background: var(--team-ct-wash); }
+.btn--team-ct:hover:not(:disabled) { background: var(--team-ct); border-color: var(--team-ct); color: var(--bg-primary); }
+.btn--team-t { color: var(--team-t); border-color: var(--team-t-wash); background: var(--team-t-wash); }
+.btn--team-t:hover:not(:disabled) { background: var(--team-t); border-color: var(--team-t); color: var(--bg-primary); }
+
+.btn--danger { background: var(--surface); border-color: var(--border); color: var(--error); }
+.btn--danger:hover { background: var(--error); border-color: var(--error); color: var(--white); }

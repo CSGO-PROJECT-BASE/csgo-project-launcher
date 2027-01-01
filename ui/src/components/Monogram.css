@@ -1,0 +1,21 @@
+/* The looks of Monogram.tsx. */
+
+.monogram {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.monogram--secondary {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.monogram--sm { width: 32px; height: 32px; font: var(--text-label); }
+.monogram--md { width: 44px; height: 44px; font: var(--text-section); }
+.monogram--lg { width: 72px; height: 72px; font: var(--text-title); }

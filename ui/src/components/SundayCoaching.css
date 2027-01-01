@@ -1,0 +1,141 @@
+/* 22 Dec 2026, the Sunday coaching session (SundayCoaching.tsx). Calm player
+   page: a gentle fade in, no glow (the members card keeps its own button). */
+
+.sunday {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sunday__session {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: sunday-in 220ms ease-out both;
+}
+
+@keyframes sunday-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunday__session { animation: none; }
+}
+
+.sunday__session--example {
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px dashed var(--text-muted);
+}
+
+.sunday__badge,
+.sunday__example-note {
+  margin: 0;
+  font: var(--text-small);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.sunday__note {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.sunday__weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sunday__new {
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  font: var(--text-small);
+}
+
+.sunday__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sunday__lines p,
+.sunday__round p {
+  margin: 0;
+}
+
+.sunday__good {
+  margin: 0;
+  color: var(--success);
+}
+
+.sunday__rounds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sunday__round {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-subtle, var(--accent-border));
+  background: var(--surface-elevated, var(--bg-secondary));
+}
+
+.sunday__roundHead,
+.sunday__focus {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.sunday__try {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--accent);
+}
+
+.sunday__watch {
+  align-self: stretch;
+}
+
+.sunday__habits ul,
+.sunday__drills {
+  margin: var(--space-1) 0 var(--space-3);
+  padding-inline-start: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sunday__useful {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.sunday .btn--small {
+  padding: var(--space-1) var(--space-3);
+  font: var(--text-small);
+}
+
+.sunday .btn--on {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}

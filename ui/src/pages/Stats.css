@@ -1,0 +1,224 @@
+/* The Stats page. See Stats.tsx. */
+.statspage { display: flex; flex-direction: column; gap: var(--panel-gap); }
+
+/* The skill rating as a strip across the top, the six headline figures in
+   rows of three under it (8 Oct 2026). The rating used to sit beside the
+   figures as a tall box: mostly empty, while it squeezed the figures until
+   every note under them wrapped over three lines. */
+.statspage__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.statspage__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(100deg, var(--accent-wash), var(--bg-secondary) 70%);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+}
+.statspage__rating .overline { margin: 0; }
+.statspage__rating-main { display: flex; flex-direction: column; gap: var(--space-2); }
+.statspage__rating-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-40);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-none);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.statspage__rating-unit { color: var(--text-muted); }
+.statspage__rating-none { margin: 0; font: var(--text-metric); color: var(--text-secondary); }
+.statspage__rating .identity__rank { align-self: flex-end; margin-bottom: var(--space-1); }
+/* Wingman rating, best of the season: at the far end of the strip. */
+.statspage__rating-notes { display: flex; flex-direction: column; gap: var(--space-0-5); margin-inline-start: auto; text-align: end; }
+.statspage__rating-notes:empty { display: none; }
+
+.statspage__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (max-width: 700px) {
+  .statspage__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.statspage__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+.statspage__tile-label { margin: 0; }
+.statspage__tile-value {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-none);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.statspage__tile-note { margin: 0; font: var(--text-caption); color: var(--text-muted); }
+/* A good figure has a green edge, an alright one blue, a poor one red. */
+.statspage__tile--good { border-inline-start: 3px solid var(--success); }
+.statspage__tile--ok { border-inline-start: 3px solid var(--accent); }
+.statspage__tile--bad { border-inline-start: 3px solid var(--error); }
+/* Up or down over the newest maps. */
+.statspage__tile-moved { margin: 0; font: var(--text-caption); font-weight: var(--fw-bold); }
+.statspage > .panel .gradekey, .statspage .gradekey { margin-top: var(--space-3); }
+
+/* How much of the community this figure beats. */
+.statspage__meter {
+  display: block;
+  height: 4px;
+  background: var(--surface-hover);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+.statspage__meter-fill { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-xs); }
+
+.statspage__empty { margin-top: var(--space-4); }
+
+/* Pointers and strengths, side by side when there is room. */
+.statspage__advice {
+  display: grid;
+  /* Two equal columns, both panels in a row the same height (5 Oct 2026). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--panel-gap);
+  align-items: stretch;
+}
+.statspage__advice > :only-child { grid-column: 1 / -1; }
+.statspage__advice > .panel { display: flex; flex-direction: column; }
+@media (max-width: 900px) {
+  .statspage__advice { grid-template-columns: minmax(0, 1fr); }
+}
+.statspage__tips { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.statspage__tip {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+.statspage__tip-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-hover);
+  font: var(--text-label);
+}
+.statspage__tip-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  font: var(--text-body);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+.statspage__tip-figures { margin: var(--space-0-5) 0 0; font: var(--text-caption); color: var(--text-muted); }
+.statspage__tip-text { margin: var(--space-2) 0 0; font: var(--text-small); color: var(--text-secondary); }
+.statspage__strengths { display: flex; flex-direction: column; gap: var(--space-3); }
+.statspage__strength {
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+/* MY STATS / SEARCH, across the very top of the page. */
+.statspage__views { text-transform: uppercase; }
+
+/* Finding another player. */
+.statspage__search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+}
+.statspage__results { margin-top: var(--space-4); }
+@media (max-width: 700px) {
+  .statspage__search { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Rank or everyone: what the figures are measured against. */
+.statspage__compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.statspage__compare .overline { margin: 0; }
+.statspage__compare-tabs { border-bottom: 0; padding-bottom: 0; }
+.statspage__compare-tabs .tab:disabled { opacity: 0.45; cursor: default; }
+.statspage__compare-tabs .tab:disabled:hover { background: transparent; color: var(--text-secondary); }
+.statspage__compare-note { font: var(--text-small); color: var(--text-muted); }
+
+/* The nine tabs under the page heading: Overview, Aim, Utility and so on
+   (5 Oct 2026). They wrap onto a second row when the window is narrow. */
+.statspage__sections {
+  /* 29 Nov 2026: no extra letter spacing (no other tab row has it). With the
+     members padlocks it pushed the row onto two lines at the normal window
+     size. */
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  text-transform: uppercase;
+  margin-top: var(--space-4);
+}
+/* Tighter tabs in this row (29 Nov 2026), so the nine fit on one line on a
+   full-screen window, or at the normal size with the side column folded. */
+.statspage__sections .tab { padding: 0 var(--space-3); gap: var(--space-1); }
+/* The colour key sits at the far end of the "compare with" row. */
+.statspage__compare-key { margin-inline-start: auto; }
+.statspage .statspage__compare-key .gradekey { margin: 0; }
+/* Inside a tab, the panels keep the same gap as the page itself. */
+.statspage .smore { gap: var(--panel-gap); }
+
+/* 5v5 or Wingman beside the season picker in the page heading (14 Nov 2026).
+   The two are never added together; this switch picks which one is shown. */
+.statspage__scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+@media (max-width: 700px) {
+  .statspage__scope { justify-content: flex-start; }
+}
+
+/* 19 Nov 2026, free and paid limits: a small lock after a members tab. */
+.statspage__lock {
+  margin-inline-start: var(--space-1);
+  vertical-align: 0;
+  opacity: 0.75;
+}
+
+/* 22 Dec 2026: a new Sunday coaching session is waiting. */
+.statspage__dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}

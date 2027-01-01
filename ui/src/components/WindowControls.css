@@ -1,0 +1,62 @@
+/* The looks of WindowControls.tsx. */
+
+.caption-buttons {
+  display: flex;
+  /* Was `align-items: stretch; align-self: stretch`, which is what made the
+     hitboxes wrong: the header is --header-height (96px) tall, so each button
+     became a 46x96 slab -- three times the height of a real caption button,
+     and a hover highlight the size of a nav row.
+     
+     Pinned to the top of the strip instead of centred in it, because that is
+     where a title bar's caption buttons live: at the very top edge of the
+     window, which is also where the mouse throws to when you slam it into the
+     corner to close something. */
+  align-items: flex-start;
+  align-self: flex-start;
+  margin-inline-start: auto;
+  /* Cancels .shell's --outer-margin padding so the buttons sit flush with the
+     window edge, like every other Windows title bar. The top margin does the
+     same for the header's own top edge. */
+  margin-inline-end: calc(var(--outer-margin) * -1);
+}
+
+/* Windows' own caption metrics: 46x32 logical. Kept exactly, rather than
+   shrunk further -- smaller than this and the close button stops being the
+   easy target it has to be, and the row stops matching every other window on
+   the player's desktop. */
+.caption-button {
+  width: 46px;
+  height: 32px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: default;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+
+.caption-button:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.caption-button:active {
+  background: var(--surface-elevated);
+}
+
+.caption-button--close:hover {
+  /* The one control whose consequence is irreversible gets the one colour
+     nothing else in the UI uses. */
+  background: var(--window-close);
+  color: var(--white);
+}
+
+.caption-button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -3px;
+}

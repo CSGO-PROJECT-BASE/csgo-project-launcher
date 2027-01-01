@@ -1,0 +1,327 @@
+/* The matchmaking card's queue picker, searching banner, other queues and
+   community strip (15 Nov 2026, "Option A" from the redesign canvas). Every
+   value is a token; the shapes follow the rest of the launcher: rounded
+   control-radius boxes, the blue accent for the chosen queue, Fraunces for
+   names and big figures, Sofia Sans for everything you read. */
+
+/* --- Queue cards ----------------------------------------------------------- */
+.qpick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.qpick__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.qcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font: var(--text-body);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.qcard:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--line-control); }
+.qcard:disabled { cursor: default; }
+
+/* The chosen queue: blue edge (border plus an inset line, so it reads as a
+   2px edge without moving the card), blue wash, filled radio mark. */
+.qcard--selected,
+.qcard--selected:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--accent-wash);
+}
+
+/* A queue this player cannot use yet: dashed, darker, a lock, and the reason. */
+.qcard--locked {
+  border-style: dashed;
+  border-color: var(--line-control);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+.qcard--locked:disabled { cursor: not-allowed; }
+
+.qcard__head { display: flex; flex-direction: column; gap: var(--space-1); }
+.qcard__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.qcard__name { font: var(--text-dialog); }
+.qcard__sub { font: var(--text-caption); color: var(--text-secondary); }
+
+.qcard__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid var(--text-disabled);
+  border-radius: var(--radius-round);
+}
+.qcard--selected .qcard__mark { border-color: var(--accent); }
+.qcard--selected .qcard__mark::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--accent);
+}
+
+.qcard__lock { flex: none; display: inline-flex; color: var(--text-muted); }
+
+.qcard__rule { height: 1px; background: var(--divider); }
+.qcard--selected .qcard__rule { background: var(--accent-border); }
+
+.qcard__body { display: flex; flex-direction: column; gap: var(--space-2); }
+.qcard__count { display: flex; align-items: baseline; gap: var(--space-2); }
+.qcard__n {
+  font-family: var(--font-display);
+  font-size: var(--fs-32);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-none);
+  font-variant-numeric: tabular-nums;
+}
+.qcard--locked .qcard__n { color: var(--text-secondary); }
+.qcard__unit { font: var(--text-small); color: var(--text-secondary); }
+.qcard__foot { font: var(--text-caption); color: var(--text-secondary); }
+.qcard--locked .qcard__foot { color: var(--text-muted); }
+
+/* --- Searching banner -------------------------------------------------------- */
+.qbanner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+  margin-top: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent-wash);
+}
+
+.qbanner__main {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+.qbanner__kicker { display: flex; align-items: center; gap: var(--space-2); }
+.qbanner__kicker-text { color: var(--text-secondary); }
+.qbanner__names { display: flex; flex-direction: column; gap: var(--space-0-5); }
+.qbanner__name { font: var(--text-metric); color: var(--text-primary); }
+.qbanner__sub { font: var(--text-caption); color: var(--text-secondary); }
+.qbanner__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-1);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.qbanner__clock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-0-5);
+}
+.qbanner__time {
+  font-family: var(--font-display);
+  font-size: var(--fs-40);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* Cancel is outlined, so the lit box stays the loudest thing on the card. */
+.btn.qbanner__cancel {
+  flex: none;
+  min-width: 196px;
+  height: var(--control-height-lg);
+  border-color: var(--accent-text);
+  background: transparent;
+}
+.btn.qbanner__cancel:hover:not(:disabled) { background: var(--surface-hover); }
+
+/* --- Other queues while searching -------------------------------------------- */
+.qother {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.qother__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+.qother__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+.qother__names { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
+.qother__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-section);
+  color: var(--text-secondary);
+}
+.qother__sub { font: var(--text-caption); color: var(--text-muted); }
+.qother__count { flex: none; display: flex; align-items: baseline; gap: var(--space-2); }
+.qother__n {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.qother__unit { font: var(--text-small); color: var(--text-muted); }
+
+/* --- Connection line ----------------------------------------------------------- */
+.qconn {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.qconn__icon { flex: none; }
+.qconn__verdict { font-weight: var(--fw-bold); }
+.qconn--good .qconn__icon,
+.qconn--good .qconn__verdict { color: var(--success); }
+.qconn--fair .qconn__icon,
+.qconn--fair .qconn__verdict { color: var(--warning); }
+.qconn--poor .qconn__icon,
+.qconn--poor .qconn__verdict { color: var(--error-text); }
+
+/* --- Community strip --------------------------------------------------------- */
+.qcommunity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-7);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+.qcommunity__stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-7);
+}
+.qcommunity__stat { display: inline-flex; align-items: baseline; gap: var(--space-1-5); }
+.qcommunity__value {
+  font-family: var(--font-ui);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.qcommunity__label { font: var(--text-small); color: var(--text-muted); }
+
+/* --- The player's rank inside each queue card (24 Dec 2026) -------------------
+   the owner's pick ("Look B"): a darker strip across the bottom of each card with
+   the rank, the bar and the next rank on one line, and the note under it. The
+   card's rank colour (.rank-tier--* on .qrank) paints the rank name and the bar,
+   so the bar always matches the rank it measures. The strip sits at the foot of
+   the card, so both cards line up whatever their wait lines say. */
+.qrank {
+  margin: auto calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--divider);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: var(--shade-20);
+  min-width: 0;
+}
+.qrank__row {
+  display: flex;
+  align-items: center;
+  /* As tall as the 20px rank, so the 16px "Placements" word and its bar sit
+     level with the rank and bar in the other card (aa24, 24 Dec). */
+  min-height: var(--fs-20);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+  min-width: 0;
+}
+.qrank__tier,
+.qrank__next {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-none);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.qrank__tier { font-size: var(--fs-20); }
+.qrank__tier--none { color: var(--text-primary); font-size: var(--fs-16); }
+.qrank__next { font-size: var(--fs-15); }
+.qrank__track,
+.qrank__steps {
+  flex: 1 1 auto;
+  min-width: 40px;
+  position: relative;
+  height: 8px;
+}
+.qrank__track {
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+/* inset-inline-start: in right to left the bar fills from the right. */
+.qrank__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: currentColor;
+}
+.qrank__steps { display: flex; gap: var(--space-0-5); }
+.qrank__step { flex: 1 1 0; height: 8px; border-radius: var(--radius-xs); background: var(--surface-hover); }
+.qrank__step--done { background: var(--accent); }
+/* The note keeps two lines in both cards only when one of them says "One win
+   could get you there", so the ranks and bars stay level without a gap the
+   rest of the time. */
+.qrank__note { font: var(--text-caption); line-height: var(--leading-normal); min-height: 1.45em; color: var(--text-secondary); overflow-wrap: anywhere; }
+.qpick__grid--win .qrank__note { min-height: calc(2 * 1.45em); }
+.qrank__win { display: block; color: var(--accent-text); }
+.qcard--locked .qrank { opacity: 0.6; }
+/* The picked card's 2px blue edge is a border plus an inset line; the strip
+   would paint over the inset line, so it draws that line again on its sides
+   and bottom. Its own top line is drawn as the last (lowest) shadow instead of
+   a border, in the same place, so the blue sides cover its ends and the edge
+   stays whole where the strip meets it (seen at 12x, 24 Dec). */
+.qcard--selected .qrank {
+  border-top: 0;
+  padding-top: calc(var(--space-3) + var(--space-px));
+  box-shadow: inset 1px 0 0 var(--accent), inset -1px 0 0 var(--accent), inset 0 -1px 0 var(--accent),
+    inset 0 1px 0 var(--divider);
+}

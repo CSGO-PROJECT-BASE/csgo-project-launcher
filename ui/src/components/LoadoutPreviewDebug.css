@@ -1,0 +1,135 @@
+/* The Loadout combo's debug view (20 Oct 2026). A plain frame round a
+   three.js canvas and a text report; it is a measuring tool, not a screen
+   players keep, and it goes when the real combo preview arrives. */
+
+.lo-debug {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-inspect);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+}
+
+.lo-debug__card {
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, 100%);
+  height: min(760px, calc(100vh - 2 * var(--space-8)));
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+}
+
+.lo-debug__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+.lo-debug__title { margin: 0; font: var(--text-section); }
+.lo-debug__close {
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: var(--text-dialog);
+  cursor: pointer;
+}
+.lo-debug__close:hover { color: var(--text-primary); }
+
+.lo-debug__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.lo-debug__view {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--item-well);
+}
+.lo-debug__view canvas { display: block; }
+
+.lo-debug__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-6);
+  font: var(--text-small);
+  color: var(--text-muted);
+  text-align: center;
+}
+.lo-debug__status--error { color: var(--error); }
+
+.lo-debug__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-4);
+  border-inline-start: 1px solid var(--border);
+}
+
+.lo-debug__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.lo-debug__controls label { display: flex; align-items: center; gap: var(--space-2); }
+
+.lo-debug__seg { display: inline-flex; gap: var(--space-1); }
+.lo-debug__seg button {
+  padding: var(--space-1-5) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: var(--text-label);
+  cursor: pointer;
+}
+.lo-debug__seg button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-text); }
+
+.lo-debug__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-xs);
+}
+.lo-debug__swatch--weapon { background: var(--text-secondary); }
+.lo-debug__swatch--arms { background: var(--rarity-contraband); }
+
+.lo-debug__report {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  font: var(--text-code);
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lo-debug__copy {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-control);
+  background: var(--accent-wash);
+  color: var(--accent-text);
+  font: var(--text-button);
+  cursor: pointer;
+}
+.lo-debug__copy:disabled { opacity: 0.5; cursor: default; }

@@ -1,0 +1,68 @@
+/* The first-run guide: the same full-window scrim as the accept prompt, one
+   small card, readable in a glance. Below the accept prompt (z-index 1000) so
+   a match found during the guide always wins. */
+.guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-guide);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--backdrop);
+}
+
+.guide-card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-7) var(--space-6) var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.guide-card__eyebrow {
+  margin: 0 0 var(--space-1-5);
+  color: var(--accent);
+}
+
+.guide-card__title {
+  margin: 0 0 var(--space-2);
+  font: var(--text-title);
+  font-size: var(--fs-24);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.guide-card__body {
+  margin: 0 0 var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--fs-15);
+  line-height: var(--leading-normal);
+}
+
+.guide-card__dots {
+  display: flex;
+  gap: var(--space-1-5);
+  margin-bottom: var(--space-4);
+}
+
+.guide-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.4;
+}
+
+.guide-card__dot--on {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.guide-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -1,0 +1,183 @@
+/* The looks of AppShell.tsx. */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--rail-width);
+  grid-template-rows: var(--header-height) minmax(0, 1fr);
+  grid-template-areas:
+    'header  header  header'
+    'sidebar content rail';
+  column-gap: var(--space-7);
+  row-gap: 0;
+  height: 100%;
+  padding: 0 var(--outer-margin) var(--outer-margin);
+}
+
+.shell--no-rail {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-areas:
+    'header  header'
+    'sidebar content';
+}
+
+.sidebar { grid-area: sidebar; }
+
+/* Each column scrolls independently, and scrolling is a compositor operation
+ * rather than a full-window CPU repaint — the single clearest win over the GDI
+ * renderer. */
+.shell__content {
+  grid-area: content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  padding-bottom: var(--space-6);
+}
+
+/* Page entrance. The content column is remounted on every navigation (AppShell
+   keys it on the page), so a new page does not simply pop into the place of
+   the old one: it fades in and settles up by a few pixels, and its panels
+   arrive in a short cascade, top to bottom. Opacity and transform only, so it
+   is composited and costs nothing on a page that is still fetching. Short
+   enough -- under a quarter of a second -- that it is felt more than seen; a
+   page transition that has to be waited for is a page transition that gets
+   turned off. */
+.shell__content > * {
+  /* "backwards", not "both": an animation still holding its end state keeps
+     the page acting as the frame for anything fixed inside it, so a popup
+     opened from a page (the quick open results, the after-match screen) was
+     boxed inside the page column and cut off at the top (8 Oct 2026). */
+  animation: page-enter var(--motion-base) var(--ease-out) backwards;
+}
+
+.shell__content > :nth-child(2) { animation-delay: var(--motion-fast); }
+.shell__content > :nth-child(3) { animation-delay: var(--motion-fast); }
+.shell__content > :nth-child(4) { animation-delay: var(--motion-fast); }
+.shell__content > :nth-child(5) { animation-delay: var(--motion-fast); }
+.shell__content > :nth-child(n + 6) { animation-delay: var(--motion-fast); }
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell__content > * { animation: none; }
+}
+
+.shell__rail {
+  grid-area: rail;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  padding-bottom: var(--space-6);
+}
+
+/* Narrow windows drop the rail rather than crushing the content column. */
+@media (max-width: 1180px) {
+  .shell {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-areas:
+      'header  header'
+      'sidebar content';
+  }
+  .shell__rail { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Folding the side column away (29 Nov 2026).
+ *
+ * On a wide window "Hide side column" at the top of the column folds it, and
+ * the page takes its width. A tab on the right edge brings it back. On a
+ * window too narrow for the column (1180px and under) the same tab opens it
+ * over the page, so the Party card can always be reached.
+ * ------------------------------------------------------------------------- */
+.shell--rail-folded {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-areas:
+    'header  header'
+    'sidebar content';
+}
+.shell--rail-folded .shell__rail { display: none; }
+
+.shell__rail-hide {
+  flex: none;
+  align-self: flex-end;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-muted);
+  font: var(--text-caption);
+  cursor: pointer;
+}
+.shell__rail > * { flex-shrink: 0; }
+.shell__rail > .shell__rail-hide { margin-bottom: calc(var(--space-3) * -1); }
+.shell__rail-hide:hover { color: var(--text-primary); background: var(--surface-hover); }
+.shell__rail-hide--narrow { display: none; }
+
+.shell__rail-tab {
+  display: none;
+  position: fixed;
+  top: 50%;
+  inset-inline-end: 0;
+  z-index: var(--z-above);
+  transform: translateY(-50%);
+  padding: var(--space-4) var(--space-2);
+  border: 1px solid var(--accent-border);
+  border-inline-end: 0;
+  border-start-start-radius: var(--radius-control);
+  border-end-start-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font: var(--text-label);
+  box-shadow: var(--shadow-nav);
+  cursor: pointer;
+}
+/* The words run downwards. Set on the words, not the button: a logical
+   position on a sideways element would turn with it. */
+.shell__rail-tab-text { writing-mode: vertical-rl; }
+.shell__rail-tab:hover { color: var(--text-primary); border-color: var(--accent); }
+.shell--rail-folded .shell__rail-tab { display: block; }
+
+/* The "come and play" strip stands in for its card while the column is folded. */
+.shell--rail-folded .idle-nudge--strip { display: grid; }
+
+.shell__rail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  background: var(--backdrop);
+}
+
+@media (max-width: 1180px) {
+  .shell__rail-tab { display: block; }
+  .shell--rail-drawer .shell__rail-tab { display: none; }
+  .shell__rail-hide--wide { display: none; }
+  .shell__rail-hide--narrow { display: inline; }
+  .shell--rail-drawer .shell__rail {
+    display: flex;
+    position: fixed;
+    top: var(--space-4);
+    bottom: var(--space-4);
+    inset-inline-end: var(--space-4);
+    z-index: var(--z-dialog);
+    width: var(--rail-width);
+    padding: var(--space-4);
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-dialog);
+  }
+  /* A folded column means nothing on a narrow window: the tab opens it. */
+  .shell--rail-folded.shell--rail-drawer .shell__rail { display: flex; }
+}

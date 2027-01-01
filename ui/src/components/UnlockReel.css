@@ -1,0 +1,110 @@
+/* The unlock reel (R2, 20 Oct 2026). See UnlockReel.tsx. The strip always
+   runs right to left, in Arabic too: it is a mechanism, not reading order. */
+
+.reel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.reel__window {
+  position: relative;
+  width: 100%;
+  padding-block: var(--space-2);
+  overflow: hidden;
+  direction: ltr;
+  border-radius: var(--radius-inner);
+  background: var(--bg-primary);
+  /* The ends fade, as the game's reel does. */
+  mask-image: linear-gradient(90deg, transparent, var(--black) 12%, var(--black) 88%, transparent);
+}
+
+.reel__strip {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.reel__tile {
+  --grade: var(--rarity-consumer);
+  position: relative;
+  flex: 0 0 152px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.reel__tile--consumer { --grade: var(--rarity-consumer); }
+.reel__tile--industrial { --grade: var(--rarity-industrial); }
+.reel__tile--milspec { --grade: var(--rarity-milspec); }
+.reel__tile--restricted { --grade: var(--rarity-restricted); }
+.reel__tile--classified { --grade: var(--rarity-classified); }
+.reel__tile--covert { --grade: var(--rarity-covert); }
+.reel__tile--contraband { --grade: var(--rarity-contraband); }
+.reel__tile--gold { --grade: var(--rarity-gold); }
+
+.reel__art {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  background: var(--item-well);
+  border-bottom: var(--item-rarity-bar) solid var(--grade);
+}
+
+.reel__art img {
+  max-width: 88%;
+  max-height: 84%;
+  object-fit: contain;
+}
+
+.reel__name {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1-5) var(--space-2);
+  font: var(--text-caption);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.reel__weapon { font-weight: var(--fw-bold); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; }
+.reel__finish { overflow: hidden; text-overflow: ellipsis; }
+
+/* Panorama's needle: a thin olive line, full height, over the middle. */
+.reel__needle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 4px;
+  margin-inline-start: calc(-1 * var(--space-0-5));
+  background: var(--reel-needle);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--reel-needle) 60%, transparent);
+}
+
+.reel--landed .reel__tile:not(.reel__tile--won) { opacity: 0.45; transition: opacity var(--motion-slow) var(--ease-standard); }
+
+.reel__tile--won {
+  border-color: var(--grade);
+  box-shadow: 0 0 22px 2px color-mix(in srgb, var(--grade) 55%, transparent);
+}
+
+.reel__skip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: var(--text-caption);
+  cursor: pointer;
+}
+
+.reel__skip:hover { color: var(--text-primary); border-color: var(--accent-border); }
+.reel__skip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.reel__skip--gone { visibility: hidden; }

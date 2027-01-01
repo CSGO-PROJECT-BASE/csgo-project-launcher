@@ -1,0 +1,42 @@
+/* The Players (looking for a team) tab. */
+
+.players__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.players__search {
+  width: 200px;
+}
+
+.players__sort {
+  margin: 0;
+}
+
+.players__row {
+  min-height: 60px;
+}
+
+.players__rank {
+  margin-inline-start: var(--space-2);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.players__note {
+  color: var(--text-secondary);
+  white-space: normal;
+}
+
+/* The header wraps: when the title and the search + sort do not fit on one
+   line, the controls drop underneath, and the title stays on one line.
+   Page-level, because Panel.css is shared (8 Oct 2026). */
+.players__panel > .panel__header {
+  flex-wrap: wrap;
+}
+
+.players__panel > .panel__header > .panel__heading {
+  flex: 1 1 280px;
+}

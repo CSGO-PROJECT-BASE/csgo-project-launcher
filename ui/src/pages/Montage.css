@@ -1,0 +1,462 @@
+/* The Montage page (28 Nov 2026): three steps down the page (the recording,
+   the kills, the look), the Film button, then the finished footage. Calm:
+   one accent button, no pictures competing with the list of kills. */
+
+.montage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.montage__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+
+.montage__step:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.montage__step p { margin: 0; }
+
+.montage__step-title {
+  margin: 0;
+  font: var(--fw-bold) var(--fs-16)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+}
+
+/* 1. The recordings, as on the Demos page. */
+.montage__recordings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-2);
+  max-height: 236px;
+  overflow-y: auto;
+}
+
+.montage__recording {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.montage__recording:hover { border-color: var(--accent-border); }
+.montage__recording:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.montage__recording:disabled { cursor: default; opacity: 0.6; }
+.montage__recording--on { border-color: var(--accent); background: var(--accent-wash); }
+
+.montage__thumb {
+  flex: 0 0 72px;
+  height: 42px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+.montage__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.8; }
+
+.montage__recording-text { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
+.montage__recording-title {
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* 2. The kills. */
+.montage__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.montage__bar-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+/* The kill filter tabs (24 Dec 2026): in a narrow window a long label such as
+   "Wallbangs, smokes, no-scopes" broke inside its fixed-height tab and ran
+   out of it. Each tab keeps its words on one line, and the row wraps instead. */
+.montage__bar .tabs { flex-wrap: wrap; row-gap: var(--space-2); min-width: 0; }
+.montage__bar .tab { white-space: nowrap; }
+
+.montage__rounds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 420px;
+  overflow-y: auto;
+  padding-inline-end: var(--space-1);
+}
+
+.montage__round { display: flex; flex-direction: column; gap: var(--space-1); }
+.montage__round-title { display: flex; align-items: center; gap: var(--space-2); }
+
+.montage__kill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.montage__kill:hover { border-color: var(--accent-border); }
+.montage__kill--on { border-color: var(--accent); background: var(--accent-wash); }
+
+.montage__check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.montage__kill-main { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; flex: 1 1 auto; }
+.montage__kill-weapon {
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.montage__kill-victim {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.montage__kill-tags { display: flex; gap: var(--space-1); flex-wrap: wrap; justify-content: flex-end; }
+.montage__kill-when { flex: none; font-variant-numeric: tabular-nums; }
+
+.montage__tag {
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  font: var(--fw-semibold) var(--fs-12)/var(--leading-tight) var(--font-ui);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.montage__tag--strong { background: var(--accent-fill); border-color: transparent; color: var(--white); }
+
+/* 3. The look. */
+.montage__look {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.montage__field { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
+.montage__field-label {
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+}
+
+.montage__field select.field { cursor: pointer; color-scheme: dark; }
+
+/* The same slider as the Settings page's (its styles only load with that page).
+   As tall as the drop-down boxes beside it, so a row of settings lines up:
+   the slider sits level with the boxes instead of hanging under its label. */
+.montage__field .slider {
+  width: 100%;
+  height: var(--control-height-lg);
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.montage__field .slider:disabled { cursor: default; }
+
+.montage__field .slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-elevated);
+  border: 1px solid var(--divider);
+}
+
+.montage__field .slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(var(--space-2) * -1);
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--accent);
+}
+
+.montage__field .slider:disabled::-webkit-slider-thumb { border-color: var(--text-muted); }
+
+.montage__switches { display: flex; flex-direction: column; }
+
+.montage__go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.montage__summary {
+  font: var(--fw-medium) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-secondary);
+}
+
+/* The run. */
+.montage__run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.montage__run p { margin: 0; }
+.montage__run-line {
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+}
+
+.montage__progress {
+  height: 4px;
+  border-radius: var(--radius-xs);
+  background: var(--divider);
+  overflow: hidden;
+}
+
+.montage__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  transition: width var(--motion-slow) var(--ease-standard);
+}
+
+/* Before the filming has a figure: a short bar sliding along. */
+.montage__progress-fill--waiting {
+  width: 30%;
+  animation: montage-slide var(--motion-pulse) var(--ease-standard) infinite alternate;
+}
+
+@keyframes montage-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(233%); }
+}
+/* Right to left: the bar starts on the right and slides left. */
+[dir='rtl'] .montage__progress-fill--waiting { animation-name: montage-slide-rtl; }
+@keyframes montage-slide-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(-233%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .montage__progress-fill--waiting { animation: none; width: 100%; opacity: 0.5; }
+}
+
+/* The finished footage. */
+.montage__files { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.montage__file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+
+.montage__file-text { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
+.montage__file-title {
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.montage__file-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+/* Later on 28 Nov 2026: whose eyes or which camera, the camera's settings,
+   the player's own camera points, and the extra layers. */
+.montage__view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+
+.montage__wide { grid-column: 1 / -1; }
+
+.montage__points {
+  min-height: 132px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  line-height: var(--leading-normal);
+  white-space: pre;
+}
+
+.montage__tag--inline { margin-inline-start: var(--space-2); }
+.montage__tag--own-line { align-self: flex-start; margin-top: var(--space-0-5); }
+
+.montage__layers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.montage__layers legend { padding: 0; margin-bottom: var(--space-2); }
+
+.montage__layer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font: var(--fw-regular) var(--fs-14)/var(--leading-normal) var(--font-ui);
+  cursor: pointer;
+}
+
+.montage__layers:disabled .montage__layer { cursor: default; opacity: 0.6; }
+
+/* The game servers' recordings of the player's own matches, under step 1. */
+.montage__server {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+
+.montage__server-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.montage__server-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.montage__server-head .btn { flex: none; }
+
+.montage__server-rows {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.montage__server-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--divider);
+}
+
+.montage__server-name { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
+
+/* The player's saved camera paths: pick one, or name this one and save it. */
+.montage__paths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.montage__layer--off { cursor: default; opacity: 0.6; }
+
+/* 29 Nov 2026: the quick preview and the film list. */
+.montage__go-buttons {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.montage__list-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.montage__list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--divider);
+}
+
+.montage__list-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.montage__camera-game {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin: var(--space-2) 0;
+}
+
+/* MAKE AND EDIT VIDEO (12 Dec 2026): the frag movie's own settings, across
+   the whole width of the settings grid, and the row for editing the last
+   movie's filmed clips again. */
+.montage__movie {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+}
+
+.montage__movie .notice { margin: 0; }
+
+/* The player's own music for the frag movie (the evening of 12 Dec 2026). */
+.montage__song {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.montage__movie-parts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--divider);
+}

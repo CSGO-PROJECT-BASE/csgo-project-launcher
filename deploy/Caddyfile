@@ -1,0 +1,34 @@
+# CS:GO Project — reverse proxy for the inventory service (Ubuntu/any VPS)
+#
+# Terminates TLS in front of the inventory service so player traffic (and the
+# access tokens inside it) is encrypted on the wire. Caddy fetches and renews
+# Let's Encrypt certificates automatically — the only requirement is a DNS
+# record (e.g. play.example.com) pointing at this VPS.
+#
+# Setup on Ubuntu:
+#   1. sudo apt install caddy          (or see caddyserver.com/docs/install)
+#   2. Replace play.example.com below with your domain.
+#   3. sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#   4. Firewall: allow 80 + 443 from anywhere. Port 3100 (the service) and
+#      3306 (MariaDB) must NOT be reachable from the internet — only Caddy
+#      talks to 3100 locally.
+#   5. Player launchers then use:  service_url=https://play.example.com
+#
+# The inventory-service host launcher keeps running plain HTTP on 3100
+# locally; Caddy handles all public TLS.
+
+play.example.com {
+	# Forward everything to the launcher's embedded coordinator/service.
+	# The host trusts connections from this machine as itself, so the
+	# player's real address MUST be passed on, or every player would be
+	# treated as a game server.
+	reverse_proxy 127.0.0.1:3100 {
+		header_up X-CS-Client-IP {remote_host}
+	}
+
+	# Reasonable hardening for a small community API.
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+	}
+}

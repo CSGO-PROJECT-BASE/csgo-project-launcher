@@ -1,0 +1,23 @@
+/* Ported from draw_social_backend's geometry -- but no longer two lists side
+   by side. See the comment in Friends.tsx for why the page is one column at
+   every width now. */
+
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+}
+
+.rows--results { margin-top: var(--space-4); }
+
+.friends__elsewhere { color: var(--text-secondary); }
+
+/* The search row stacks before the buttons start crushing the field, matching
+   the compactSearch branch in draw_social_backend. */
+@media (max-width: 1000px) {
+  .search { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 29 Nov 2026: an offline friend keeps an invisible Invite in its place, so
+   Trade and More line up with the rows of online friends. */
+.friends__invite-gap { visibility: hidden; }

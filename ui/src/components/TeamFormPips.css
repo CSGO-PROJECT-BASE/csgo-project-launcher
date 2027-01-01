@@ -1,0 +1,33 @@
+/* Recent-form pips: one square per match, oldest on the left. */
+
+.form-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  vertical-align: middle;
+}
+
+.form-pips--empty {
+  font: var(--text-small);
+}
+
+.form-pip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-small);
+  font: var(--fw-semibold) var(--fs-10)/var(--leading-none) var(--font-ui);
+  color: var(--bg-primary);
+  cursor: default;
+}
+
+.form-pip--w { background: var(--success); }
+.form-pip--l { background: var(--error); }
+.form-pip--t { background: var(--text-muted); }
+
+.form-pips__summary {
+  margin-inline-start: var(--space-2);
+  white-space: nowrap;
+}

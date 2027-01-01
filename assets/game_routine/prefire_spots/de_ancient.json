@@ -1,0 +1,437 @@
+{
+ "format": "CS:GO Project prefire spots",
+ "map": "de_ancient",
+ "routes": [
+  {
+   "finishes": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": 237,
+     "y": -516,
+     "yaw": null,
+     "z": 207,
+     "zFrom": 28
+    }
+   ],
+   "name": "Route 1",
+   "side": "t",
+   "spots": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": 1239,
+     "y": -1473,
+     "yaw": null,
+     "z": 7,
+     "zFrom": 11
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 1379,
+     "y": -860,
+     "yaw": null,
+     "z": 1,
+     "zFrom": 4
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 684,
+     "y": -560,
+     "yaw": null,
+     "z": 125,
+     "zFrom": 22
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 7,
+     "y": -771,
+     "yaw": null,
+     "z": 153,
+     "zFrom": 41
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -146,
+     "y": -458,
+     "yaw": null,
+     "z": 66,
+     "zFrom": 170
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 460,
+     "y": -363,
+     "yaw": null,
+     "z": 189,
+     "zFrom": 34
+    }
+   ],
+   "starts": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": 639,
+     "y": -1779,
+     "yaw": null,
+     "z": -152,
+     "zFrom": 20
+    }
+   ]
+  },
+  {
+   "finishes": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": 1304,
+     "y": 837,
+     "yaw": null,
+     "z": 119,
+     "zFrom": 56
+    }
+   ],
+   "name": "Route 2",
+   "side": "t",
+   "spots": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": 1175,
+     "y": 269,
+     "yaw": null,
+     "z": 131,
+     "zFrom": 12
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 696,
+     "y": -222,
+     "yaw": null,
+     "z": 133,
+     "zFrom": 32
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 633,
+     "y": 512,
+     "yaw": null,
+     "z": 127,
+     "zFrom": 25
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 371,
+     "y": 256,
+     "yaw": null,
+     "z": 156,
+     "zFrom": 46
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 1373,
+     "y": 543,
+     "yaw": null,
+     "z": 132,
+     "zFrom": 22
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -146,
+     "y": 805,
+     "yaw": null,
+     "z": 80,
+     "zFrom": 39
+    }
+   ],
+   "starts": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": 1059,
+     "y": -797,
+     "yaw": null,
+     "z": 4,
+     "zFrom": 22
+    }
+   ]
+  },
+  {
+   "finishes": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -2066,
+     "y": 384,
+     "yaw": null,
+     "z": 88,
+     "zFrom": 56
+    }
+   ],
+   "name": "Route 3",
+   "side": "t",
+   "spots": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -2085,
+     "y": 1188,
+     "yaw": null,
+     "z": 52,
+     "zFrom": 133
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1805,
+     "y": 1079,
+     "yaw": null,
+     "z": 52,
+     "zFrom": 85
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -2181,
+     "y": -241,
+     "yaw": null,
+     "z": 72,
+     "zFrom": 69
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -2264,
+     "y": 20,
+     "yaw": null,
+     "z": 78,
+     "zFrom": 9
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1569,
+     "y": 1156,
+     "yaw": null,
+     "z": 78,
+     "zFrom": 10
+    }
+   ],
+   "starts": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1672,
+     "y": -1104,
+     "yaw": null,
+     "z": -18,
+     "zFrom": 38
+    }
+   ]
+  },
+  {
+   "finishes": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1371,
+     "y": 212,
+     "yaw": null,
+     "z": 91,
+     "zFrom": 9
+    }
+   ],
+   "name": "Route 4",
+   "side": "t",
+   "spots": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -969,
+     "y": -739,
+     "yaw": null,
+     "z": 38,
+     "zFrom": 43
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 135,
+     "y": -796,
+     "yaw": null,
+     "z": 153,
+     "zFrom": 22
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -254,
+     "y": -229,
+     "yaw": null,
+     "z": 68,
+     "zFrom": 84
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -433,
+     "y": 371,
+     "yaw": null,
+     "z": 161,
+     "zFrom": 34
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1179,
+     "y": -318,
+     "yaw": null,
+     "z": 106,
+     "zFrom": 10
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1626,
+     "y": -56,
+     "yaw": null,
+     "z": 106,
+     "zFrom": 23
+    }
+   ],
+   "starts": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1167,
+     "y": -1128,
+     "yaw": null,
+     "z": -11,
+     "zFrom": 5
+    }
+   ]
+  },
+  {
+   "finishes": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -316,
+     "y": 1268,
+     "yaw": null,
+     "z": 33,
+     "zFrom": 12
+    }
+   ],
+   "name": "Route 5",
+   "side": "t",
+   "spots": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -125,
+     "y": -281,
+     "yaw": null,
+     "z": 66,
+     "zFrom": 15
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1170,
+     "y": -233,
+     "yaw": null,
+     "z": 103,
+     "zFrom": 19
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -671,
+     "y": 333,
+     "yaw": null,
+     "z": 165,
+     "zFrom": 63
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -719,
+     "y": 783,
+     "yaw": null,
+     "z": 105,
+     "zFrom": 55
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -115,
+     "y": 1066,
+     "yaw": null,
+     "z": 70,
+     "zFrom": 39
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": 14,
+     "y": 635,
+     "yaw": null,
+     "z": 74,
+     "zFrom": 47
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -220,
+     "y": 649,
+     "yaw": null,
+     "z": 77,
+     "zFrom": 26
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -729,
+     "y": 1402,
+     "yaw": null,
+     "z": 48,
+     "zFrom": 31
+    },
+    {
+     "level": "upper",
+     "note": "",
+     "x": -1093,
+     "y": 1028,
+     "yaw": null,
+     "z": 60,
+     "zFrom": 40
+    }
+   ],
+   "starts": [
+    {
+     "level": "upper",
+     "note": "",
+     "x": -918,
+     "y": -758,
+     "yaw": null,
+     "z": 34,
+     "zFrom": 54
+    }
+   ]
+  }
+ ],
+ "saved": "2026-12-22T22:09:25",
+ "savedAt": "2026-12-22T22:09:25.543Z",
+ "version": "0.0.0"
+}

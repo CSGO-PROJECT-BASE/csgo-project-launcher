@@ -1,0 +1,11 @@
+{
+  "howToUse": "This is an example. To show news in every player's launcher, copy this file, name the copy csgo_project_news.json, keep it in the same folder as CsgoProjectHost.exe, and change the items below. Each item needs a title. The summary is a short line under it, url is the page that opens when the player clicks it (leave it empty for none), and publishedAt is the date to show, written year-month-day. Newest first: the launcher shows the first six. Save the file and players see it the next time they open the launcher; there is no need to restart the host. If the file has a mistake in it, the launchers show no news and the host log says what is wrong.",
+  "items": [
+    {
+      "title": "Welcome to CS:GO Project",
+      "summary": "Queue up, play your ten placement matches and get your skill rating. See you on the servers.",
+      "url": "https://example.com",
+      "publishedAt": "2026-09-28"
+    }
+  ]
+}

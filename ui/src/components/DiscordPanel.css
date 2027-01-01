@@ -1,0 +1,32 @@
+/* The looks of DiscordPanel.tsx. */
+
+.discord {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.discord__state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--text-body);
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.discord__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-disabled);
+}
+
+.discord__state--on { color: var(--text-primary); }
+.discord__state--on .discord__dot { background: var(--success); }
+
+.discord__name { color: var(--accent); font-weight: var(--fw-bold); }

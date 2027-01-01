@@ -1,0 +1,260 @@
+/* The charts on the Stats page. See StatsCharts.tsx. */
+
+/* Green is good, blue is alright, red is poor: one rule, used on every figure
+   in the analysis and on the Stats page. */
+/* stylelint-disable-next-line declaration-no-important -- grade colours must beat each figure's own colour */
+.grade--good { color: var(--success) !important; }
+/* stylelint-disable-next-line declaration-no-important -- grade colours must beat each figure's own colour */
+.grade--ok { color: var(--accent-hover) !important; }
+/* stylelint-disable-next-line declaration-no-important -- grade colours must beat each figure's own colour */
+.grade--bad { color: var(--error) !important; }
+
+.gradekey, .pkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+.gradekey__item::before, .pkey__item::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: var(--space-1-5);
+  border-radius: var(--radius-xs);
+  background: currentColor;
+}
+.pkey__item { color: var(--text-secondary); }
+.pkey__item::before { background: var(--text-disabled); }
+.pkey__item--kills::before, .pkey__item--won::before { background: var(--success); }
+.pkey__item--deaths::before { background: var(--error); }
+.pkey__item--lost::before { background: var(--text-disabled); }
+.pkey__item--won::before, .pkey__item--lost::before { border-radius: 50%; }
+.pkey__item--rifle::before { background: var(--accent); }
+.pkey__item--awp::before { background: var(--success); }
+.pkey__item--smg::before { background: var(--medal-gold); }
+.pkey__item--pistol::before { background: var(--rarity-restricted-text); }
+.pkey__item--other::before { background: var(--text-disabled); }
+
+/* --- Playstyle --- */
+.pstyle { display: flex; flex-direction: column; gap: var(--space-4); }
+.pstyle__role {
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(160deg, var(--accent-wash), var(--bg-secondary) 70%);
+}
+.pstyle__role .overline { margin: 0 0 var(--space-1); }
+.pstyle__name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+.pstyle__text { margin: var(--space-2) 0 0; font: var(--text-small); color: var(--text-secondary); max-width: 60ch; }
+.pstyle__also { margin: var(--space-2) 0 0; font: var(--text-small); color: var(--text-muted); }
+.pstyle__also strong { color: var(--text-primary); }
+.pstyle__fits { display: flex; flex-direction: column; gap: var(--space-2); }
+.pstyle__fit {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) minmax(60px, 1fr) 34px;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.pstyle__fit-bar { display: block; height: 10px; border-radius: var(--radius-small); background: var(--bg-secondary); overflow: hidden; }
+.pstyle__fit-bar span { display: block; height: 100%; border-radius: var(--radius-small); background: var(--text-disabled); }
+.pstyle__fit--main { color: var(--text-primary); font-weight: var(--fw-bold); }
+.pstyle__fit--main .pstyle__fit-bar span { background: var(--accent); }
+.pstyle__fit-score { text-align: end; font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+.pstyle__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0 var(--space-4);
+  margin: 0;
+}
+.pstyle__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--divider);
+  font: var(--text-small);
+}
+.pstyle__fact dt { color: var(--text-secondary); }
+.pstyle__fact dd { margin: 0; font-family: var(--font-ui); color: var(--text-primary); white-space: nowrap; }
+
+/* --- Timings --- */
+.ptime { display: flex; flex-direction: column; gap: var(--space-4); }
+.ptime__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
+.ptime__tile {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+.ptime__tile .overline { margin: 0 0 var(--space-1); }
+.ptime__value {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-24);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.ptime__note { margin: var(--space-1) 0 0; font: var(--text-caption); color: var(--text-muted); }
+.ptime__chart-block { display: flex; flex-direction: column; gap: var(--space-2); }
+.ptime__chart-block .overline { margin: 0; }
+.ptime__chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); }
+.ptime__slice { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.ptime__bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 120px;
+  gap: var(--space-1);
+  align-items: end;
+  border-bottom: 1px solid var(--divider);
+}
+/* The kills over the deaths, above their pair of bars (8 Oct 2026). */
+.ptime__counts { display: flex; flex-direction: column; align-items: center; gap: var(--space-px); }
+.ptime__count { font: var(--fs-10)/var(--leading-none) var(--font-ui); }
+.ptime__count--kills { color: var(--success); }
+.ptime__count--deaths { color: var(--error); }
+.ptime__bar { display: block; min-height: 2px; border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+.ptime__bar--kills { background: var(--success); }
+.ptime__bar--deaths { background: var(--error); }
+.ptime__label { text-align: center; font: var(--fs-11)/var(--leading-none) var(--font-ui); color: var(--text-muted); }
+
+/* --- Form and gains: figures across the top, bars below --- */
+.pform, .pgains { display: flex; flex-direction: column; gap: var(--space-4); }
+.pform__moved { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.pform__moved-cell {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  min-width: 0;
+}
+.pform__moved-cell .overline { margin: 0 0 var(--space-1); }
+.pform__moved-value {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pform__moved-value--quiet { color: var(--text-secondary); }
+
+.pform__chart {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  height: 166px;
+  margin-bottom: var(--space-3);
+}
+.pform__map {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 72px;
+  min-width: 6px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.pform__bar { display: block; width: 100%; border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+.pform__bar--good { background: var(--success); }
+.pform__bar--ok { background: var(--accent); }
+.pform__bar--bad { background: var(--error); }
+.pform__map:hover .pform__bar { filter: brightness(1.25); }
+/* Round swing: bars grow up or down from the middle. */
+.pform__chart--centred .pform__map { align-items: stretch; }
+.pform__chart--centred .pform__bar { position: absolute; inset-inline-start: 0; bottom: 50%; }
+.pform__chart--centred .pform__bar--below { bottom: auto; top: 50%; border-radius: 0 0 var(--radius-xs) var(--radius-xs); }
+.pform__result {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: -12px;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: calc(var(--space-1) * -1);
+  border-radius: 50%;
+  background: var(--text-disabled);
+}
+.pform__result--won { background: var(--success); }
+/* The average, as a dashed line across the bars. */
+.pform__average {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  z-index: var(--z-raised);
+  border-top: 1px dashed var(--text-muted);
+  pointer-events: none;
+}
+.pform__average-label {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 2px;
+  padding: var(--space-px) var(--space-1-5);
+  border-radius: var(--radius-small);
+  background: var(--surface-elevated);
+  font: var(--fs-11)/var(--leading-tight) var(--font-ui);
+  color: var(--text-secondary);
+}
+.pform__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+
+/* The chart takes whatever height is left, so it lines up with the panel beside it. */
+.pgains { flex: 1 1 auto; }
+.pgains__chart { display: flex; gap: var(--space-1); flex: 1 1 170px; min-height: 170px; }
+.pgains__match { flex: 1 1 0; max-width: 72px; min-width: 6px; display: flex; flex-direction: column; }
+.pgains__half { flex: 1 1 0; display: flex; }
+.pgains__half--up { align-items: flex-end; border-bottom: 1px solid var(--text-disabled); }
+.pgains__half--down { align-items: flex-start; }
+.pgains__bar { display: block; width: 100%; }
+.pgains__bar--up { background: var(--success); border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+.pgains__bar--down { background: var(--error); border-radius: 0 0 var(--radius-xs) var(--radius-xs); }
+.pgains__match:hover .pgains__bar { filter: brightness(1.25); }
+
+/* --- T side beside CT side --- */
+.psides { display: flex; flex-direction: column; }
+.psides__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--divider);
+  font: var(--text-small);
+}
+.psides__row:first-child { border-top: 0; }
+.psides__label { color: var(--text-secondary); }
+.psides__pair { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.psides__line { display: grid; grid-template-columns: 24px minmax(40px, 1fr) 56px; align-items: center; gap: var(--space-2); }
+.psides__side { font: var(--fw-bold) var(--fs-11)/var(--leading-none) var(--font-ui); }
+.psides__side--t { color: var(--medal-gold); }
+.psides__side--ct { color: var(--accent-hover); }
+.psides__bar { display: block; height: 8px; border-radius: var(--radius-small); background: var(--bg-secondary); overflow: hidden; }
+.psides__fill { display: block; height: 100%; border-radius: var(--radius-small); }
+.psides__fill--t { background: var(--medal-gold); }
+.psides__fill--ct { background: var(--accent); }
+.psides__value { text-align: end; font-family: var(--font-ui); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+.pweapons { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); margin-top: var(--space-2); border-top: 1px solid var(--divider); }
+.pweapons .overline { margin: 0; }
+.pweapons__bar { display: flex; height: 14px; border-radius: var(--radius-inner); overflow: hidden; background: var(--bg-secondary); gap: var(--space-0-5); }
+.pweapons__part { display: block; height: 100%; }
+.pweapons__part--rifle { background: var(--accent); }
+.pweapons__part--awp { background: var(--success); }
+.pweapons__part--smg { background: var(--medal-gold); }
+.pweapons__part--pistol { background: var(--rarity-restricted-text); }
+.pweapons__part--other { background: var(--text-disabled); }

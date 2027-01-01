@@ -1,0 +1,69 @@
+// Ghost Hunt skin drops. One skin finish per line (the part after the |).
+// Every weapon that has that finish can drop, for example "Hyper Beast" gives
+// the M4A1-S, AWP, Nova and Five-SeveN Hyper Beast.
+// Each skin's chance is 1 / its price to the power of csgop_gh_skin_exponent
+// (1.0 to start), so the expensive ones are very rare.
+// Names must match skin_collections.tsv. Type sm_gh_drops_check on the server
+// to see how many skins this list gives and the chance of each one.
+// Cases drop exactly as in normal matches; this list is only for skins.
+
+Whiteout
+Mummy's Rot
+Candy Apple
+Night
+Hyper Beast
+Midnight Storm
+Nightwish
+Phantom Disruptor
+Slate
+Radiation Hazard
+Medusa
+Containment Breach
+Lightning Strike
+Desert Hydra
+Spitfire
+Styx
+Survivor Z
+Chatterbox
+Connexion
+Caution!
+Cerberus
+Dusk Ruins
+Nightmare
+Emphorosaur-S
+Night Terror
+Icarus Fell
+Blood Tiger
+Bullet Rain
+Tooth Fairy
+Hellfire
+Desolate Space
+Poseidon
+Evil Daimyo
+Converter
+Poultrygeist
+Grotto
+Crimson Web
+Colony IV
+Dragon Tech
+Darkwing
+Danger Close
+Fallout Warning
+Bleached
+Blood in the Water
+Bloodshot
+Death Strike
+Slashed
+Red Stone
+Prey
+Curse
+Abyssal Apparition
+Pandora's Box
+Shallow Grave
+Grim
+Space Cat
+Crime Scene
+Monster Call
+Apocalypto
+Monster Melt
+Terrain

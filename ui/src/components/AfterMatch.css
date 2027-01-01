@@ -1,0 +1,352 @@
+/* The after-match card. Its overlay and frame are the shared dialog
+   (styles/global.css: .dialog-overlay, .dialog); this file only holds what is
+   the after-match card's own. It sits above the guide and below the ready
+   check (.dialog-overlay--top, z-index token --z-overlay). */
+
+.aftermatch--wide { max-width: var(--dialog-xl); }
+
+/* --- The banner: map art, the result and the score --------------------- */
+.aftermatch__banner {
+  position: relative;
+  /* Never squeezed by the card's height cap (8 Oct 2026): the body scrolls
+     instead. Squeezed, the banner's own text spilled over its bottom line. */
+  flex-shrink: 0;
+  min-height: 150px;
+  background-color: var(--surface);
+  background-size: cover;
+  background-position: center;
+  border-bottom: 3px solid var(--text-muted);
+}
+
+.aftermatch--win .aftermatch__banner { border-bottom-color: var(--success); }
+.aftermatch--loss .aftermatch__banner { border-bottom-color: var(--error); }
+
+.aftermatch__banner-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 35%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 92%, transparent) 100%);
+}
+
+.aftermatch__banner-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150px;
+  padding: var(--space-5) var(--space-6) var(--space-4);
+}
+
+.aftermatch__eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--text-secondary);
+}
+
+.aftermatch__result {
+  margin: 0;
+  font: var(--text-title);
+  font-size: var(--fs-40);
+  line-height: var(--leading-none);
+  color: var(--text-primary);
+}
+
+.aftermatch--win .aftermatch__result { color: var(--success); }
+.aftermatch--loss .aftermatch__result { color: var(--error); }
+
+.aftermatch__score {
+  margin: var(--space-1-5) 0 0;
+  font: var(--text-metric);
+  color: var(--text-primary);
+}
+
+.aftermatch__score-sep { margin: 0 var(--space-1-5); color: var(--text-muted); }
+.aftermatch__score-them { color: var(--text-secondary); }
+
+/* --- The body ------------------------------------------------------------ */
+.aftermatch__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) var(--space-2);
+  overflow-y: auto;
+}
+
+.aftermatch__note {
+  margin: 0;
+  color: var(--warning);
+  font: var(--text-small);
+}
+
+.aftermatch__figures {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.aftermatch__figure {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-0-5);
+  padding: var(--space-2) var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.aftermatch__figure-value {
+  margin: 0;
+  font: var(--text-numeral);
+  color: var(--text-primary);
+}
+
+.aftermatch__figure-label { color: var(--text-overline); }
+
+.aftermatch__section-title {
+  margin: 0 0 var(--space-2);
+  color: var(--text-overline);
+}
+
+.aftermatch__rating-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.aftermatch__delta {
+  font: var(--text-metric);
+  color: var(--text-secondary);
+}
+
+.aftermatch__delta--up { color: var(--success); }
+.aftermatch__delta--down { color: var(--error); }
+
+.aftermatch__rating-now {
+  font: var(--text-numeral);
+  color: var(--text-primary);
+}
+
+.aftermatch__rating-note {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.aftermatch__rating-note strong { color: var(--text-primary); }
+
+/* --- Drops --------------------------------------------------------------- */
+.aftermatch__drop-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The rarity colours for item names live in Home.css; repeated here so the
+   screen does not depend on the Home page having been opened first. */
+
+.aftermatch__missions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+}
+
+.aftermatch__scoreboard {
+  border-top: 1px solid var(--divider);
+  padding-top: var(--space-3);
+}
+
+/* --- Actions ------------------------------------------------------------- */
+.aftermatch__actions {
+  /* The Close button always shows, however tall the card's contents are. */
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6) var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+
+@media (max-width: 620px) {
+  .aftermatch__figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aftermatch__result { font-size: var(--fs-32); }
+}
+
+/* The reveal (15 Nov 2026): placements done or a rank up. A flash, the rating
+   counting up and the rank popping in. The turning rays behind it were taken
+   out on 18 Nov 2026. */
+.aftermatch__reveal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  animation: cs-pop var(--motion-slow) var(--ease-back) backwards;
+}
+.aftermatch__reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-below);
+  background: radial-gradient(circle, color-mix(in srgb, var(--white) 35%, transparent) 0, transparent 60%);
+  opacity: 0;
+  animation: cs-flash var(--motion-long) var(--ease-out);
+}
+.aftermatch__reveal-kicker { color: var(--accent-text); }
+.aftermatch__reveal-number {
+  font-family: var(--font-display);
+  font-size: var(--fs-40);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.aftermatch__reveal-rank {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+  font: var(--text-label);
+  color: var(--accent-text);
+  animation: cs-pop var(--motion-slow) var(--ease-back) backwards;
+  animation-delay: var(--motion-long);
+}
+/* Rank up (18 Nov 2026): the rank just left swells like a balloon while the
+   rating counts up, pops, and the new rank drops in from above, squashes as
+   it lands and hops to rest. The flash waits for the pop. With reduced motion
+   the two durations are next to nothing, so only the new rank is seen. */
+.aftermatch__reveal--rankup::after { animation-delay: var(--motion-rank-inflate); }
+.aftermatch__rankstage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 120px;
+}
+.aftermatch__rank-old,
+.aftermatch__rank-new {
+  grid-area: 1 / 1;
+  min-inline-size: 84px;
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+  font-family: var(--font-display);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+.aftermatch__rank-old {
+  background-image: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--white) 22%, transparent) 0, transparent 46%);
+  animation: aftermatch-inflate var(--motion-rank-inflate) var(--ease-linear) forwards;
+}
+.aftermatch__rank-new {
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 24px color-mix(in srgb, currentColor 35%, transparent);
+  animation: aftermatch-drop var(--motion-rank-drop) var(--ease-linear) both;
+  animation-delay: var(--motion-rank-inflate);
+}
+.aftermatch__pop {
+  grid-area: 1 / 1;
+  position: relative;
+  inline-size: 0;
+  block-size: 0;
+}
+.aftermatch__pop::before {
+  content: '';
+  position: absolute;
+  inset: -52px;
+  border: 3px solid currentColor;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  animation: aftermatch-ring var(--motion-crossfade) var(--ease-out) forwards;
+  animation-delay: var(--motion-rank-inflate);
+}
+.aftermatch__pop i {
+  --shard: 0; /* which of the twelve it is; set on each one by AfterMatch.tsx */
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: -3px;
+  inline-size: 6px;
+  block-size: 16px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  opacity: 0;
+  animation: aftermatch-shard var(--motion-crossfade) var(--ease-out) forwards;
+  animation-delay: var(--motion-rank-inflate);
+}
+.aftermatch__pop i:nth-child(odd) { block-size: 10px; }
+
+@keyframes aftermatch-inflate {
+  0% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  14% { transform: scale(1.2, 1.3) rotate(-2deg); }
+  24% { transform: scale(1.14, 1.2) rotate(1.5deg); }
+  42% { transform: scale(1.46, 1.7) rotate(-2.5deg); }
+  52% { transform: scale(1.38, 1.58) rotate(2deg); }
+  70% { transform: scale(1.78, 2.2) rotate(-3deg); }
+  80% { transform: scale(1.7, 2.06) rotate(3deg); }
+  95% { transform: scale(2.1, 2.7) rotate(0deg); opacity: 1; }
+  100% { transform: scale(2.6, 3.2); opacity: 0; }
+}
+@keyframes aftermatch-ring {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+@keyframes aftermatch-shard {
+  from { transform: rotate(calc(var(--shard) * 30deg)) translateY(-34px) scale(1); opacity: 1; }
+  to { transform: rotate(calc(var(--shard) * 30deg)) translateY(-112px) scale(0.3); opacity: 0; }
+}
+/* Fall, squash, hop, squash, small hop, settle, with a last little tilt. Each
+   step eases the way a dropped thing does: faster into the floor, slower at
+   the top of a hop. */
+@keyframes aftermatch-drop {
+  0% { transform: translateY(-330%) scale(0.9, 1.16); opacity: 0; animation-timing-function: var(--ease-in); }
+  6% { opacity: 1; }
+  24% { transform: translateY(0) scale(0.9, 1.14); opacity: 1; animation-timing-function: var(--ease-out); }
+  31% { transform: translateY(0) scale(1.34, 0.62); animation-timing-function: var(--ease-out); }
+  46% { transform: translateY(-58%) scale(0.92, 1.12); animation-timing-function: var(--ease-in); }
+  58% { transform: translateY(0) scale(0.96, 1.06); animation-timing-function: var(--ease-out); }
+  64% { transform: translateY(0) scale(1.2, 0.78); animation-timing-function: var(--ease-out); }
+  75% { transform: translateY(-22%) scale(0.97, 1.05); animation-timing-function: var(--ease-in); }
+  84% { transform: translateY(0) scale(1.08, 0.92); animation-timing-function: var(--ease-out); }
+  90% { transform: translateY(0) scale(1, 1) rotate(-5deg); }
+  95% { transform: translateY(0) scale(1, 1) rotate(3deg); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aftermatch__reveal::after { animation: none; }
+}
+
+/* 29 Nov 2026: on a short window (the smallest the launcher allows is 760
+   high) the rank-up box took most of the card and pushed Your drops off the
+   bottom. It is shorter there, so the first drops show without scrolling. */
+@media (max-height: 860px) {
+  .aftermatch__reveal { padding: var(--space-3) var(--space-4); margin-bottom: var(--space-2); }
+  .aftermatch__rankstage { block-size: 76px; }
+  .aftermatch__rank-old,
+  .aftermatch__rank-new { font-size: var(--fs-20); padding: var(--space-1) var(--space-4); }
+  .aftermatch__reveal-number { font-size: var(--fs-28); }
+}
+
+/* The next rank bar under the rating (23 Dec 2026). */
+.aftermatch__next {
+  margin-block-start: var(--space-3);
+  max-width: 460px;
+}

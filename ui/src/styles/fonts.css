@@ -1,0 +1,44 @@
+/* The launcher's two type families (20 Oct 2026, R2).
+ *
+ *   Fraunces Soft  headings, titles, big numbers - the launcher's own voice.
+ *                  Made by tools/make_fraunces_soft.py from Google's Fraunces
+ *                  (SIL OFL, assets/fonts/OFL-Fraunces.txt), soft axis fixed
+ *                  at full, wonky off, equal-width figures added.
+ *   Sofia Sans     everything you READ: item names, floats, prices, buttons,
+ *                  body copy. Google Fonts, SIL OFL (assets/fonts/
+ *                  OFL-SofiaSans.txt). Latin, Cyrillic and Greek, with real
+ *                  tabular figures, so Russian text no longer drops to a
+ *                  system font mid-line. The Semi Condensed cut is used for
+ *                  small caps labels.
+ *
+ * Arabic and Chinese fall back to the system's Segoe UI / Microsoft YaHei
+ * (tokens.css font stacks); neither family draws those scripts.
+ *
+ * Referenced by RELATIVE path so the bundler emits hashed build assets (see
+ * the note in vite.config.ts about /fonts/ and the /ui/ base). Each file is a
+ * variable font declared over its whole weight range, so the browser draws
+ * real weights and never synthesises one (font-synthesis: none in global.css).
+ */
+@font-face {
+  font-family: 'Fraunces Soft';
+  src: url('../../../assets/fonts/FrauncesSoft-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('../../../assets/fonts/SofiaSans-Variable.ttf') format('truetype');
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  src: url('../../../assets/fonts/SofiaSansSemiCondensed-Variable.ttf') format('truetype');
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: block;
+}

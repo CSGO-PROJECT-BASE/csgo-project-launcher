@@ -1,0 +1,73 @@
+// The launcher's way of calling the auction house. What other files may use
+// from here is listed in auction_client.hpp.
+
+#include "csgo_project/auction_client.hpp"
+
+#include "csgo_project/app_host.hpp"
+#include "csgo_project/coordinator_api_client.hpp"
+#include "csgo_project/coordinator_settings.hpp"
+
+namespace cs {
+
+// Asks the host something about the auction house.
+AuctionClient::Reply AuctionClient::call(const std::string& action, const json::Value& params)
+{
+    Reply reply;
+    const InventoryManager::ServiceIdentity identity = host_.inventory().service_identity();
+    if (!identity.ready) {
+        reply.error = "Community backend is not connected.";
+        return reply;
+    }
+
+    json::Value request = json::Value::object();
+    request.set("token", identity.serviceToken);
+    request.set("steam", std::to_string(identity.steamId64));
+    request.set("ptoken", identity.identityToken);
+    request.set("p", params.is_object() ? params : json::Value::object());
+    const std::string body = request.serialize();
+
+    std::string responseBody;
+    if (identity.hostsLocally) {
+        const TeamHttpReply local = host_.auction().handle(action, body);
+        reply.status = local.status == 404 ? 404 : 200;
+        responseBody = local.body;
+    } else {
+        CoordinatorSettings settings;
+        settings.coordinatorUrl = identity.serviceUrl;
+        const CoordinatorApiClient client(settings);
+        // A quick sell of a hundred skins is a few seconds of database work
+        // on the host on top of the trip; eight seconds cut it off (22 Oct
+        // 2026). Everything else keeps the short wait.
+        const int timeoutMs = action.rfind("quicksell_", 0) == 0 ? 60000 : 8000;
+        const CoordinatorApiResult<std::string> result = client.post("/v1/auction/" + action, body, timeoutMs);
+        if (!result.ok) {
+            if (result.errorMessage.find("HTTP 404") != std::string::npos) {
+                reply.status = 404;
+                reply.error = "The auction house is not available on this host.";
+                return reply;
+            }
+            reply.error = result.errorMessage.empty() ? "transport error" : result.errorMessage;
+            return reply;
+        }
+        reply.status = 200;
+        responseBody = result.data;
+    }
+
+    if (reply.status == 404) {
+        reply.error = "The auction house is not available on this host.";
+        return reply;
+    }
+    std::string parseError;
+    reply.result = json::parse(responseBody, parseError);
+    if (!parseError.empty() || !reply.result.is_object()) {
+        reply.error = "The host's answer could not be read.";
+        return reply;
+    }
+    reply.ok = reply.result["ok"].as_bool(false);
+    if (!reply.ok) {
+        reply.error = reply.result["error"].as_string_or("the host refused the request");
+    }
+    return reply;
+}
+
+}  // namespace cs

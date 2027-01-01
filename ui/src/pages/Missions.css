@@ -1,0 +1,230 @@
+/* Ported from draw_missions' geometry: a 132px overall card, then two tracks
+   of 116px cards with a 16px gap. The GDI version chose between one and two
+   columns at a content width of 900px; the media query below is the same
+   threshold expressed against the viewport, since the shell's sidebar and
+   margins are fixed. */
+
+.overall__count {
+  font: var(--text-body);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.overall__wallet {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: var(--space-4) 0 0;
+}
+
+/* The host's counts under the bar: what every card is measured against. */
+.overall__record {
+  font: var(--text-small);
+  color: var(--text-primary);
+  margin: var(--space-3) 0 0;
+}
+
+.overall__claimed { color: var(--success); }
+
+/* draw_progress_bar: a rounded track with a fill clipped to the same radius. */
+.bar {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.bar--success .bar__fill { background: var(--success); }
+
+/* The overall bar is the taller of the two, as it is in the GDI layout. */
+.panel > .bar { height: 14px; }
+
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.track__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-0-5);
+  min-height: 30px;
+}
+
+.track__label { color: var(--text-primary); }
+
+.track__count {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mission {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 116px;
+  /* Was `16px 18px`. Neither is on the 4px scale, and the scale is not a
+     preference -- --space-4 / --space-5 are the two steps this sat between. */
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+/* Three states, and the border carries all three.
+ *
+ * `--claimable` is the loud one deliberately: it is the only card on the board
+ * that wants a click, and it should be findable from across a scrolling list
+ * of thirty. `--claimed` is the quiet one -- a finished, paid mission is
+ * history, and thirty green cards would drown the one that is waiting. */
+.mission--claimable {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.mission--claimed { border-color: var(--divider); }
+.mission--claimed .mission__title,
+.mission--claimed .mission__reward { color: var(--text-muted); }
+
+.mission__claim { width: 100%; margin-top: var(--space-3); }
+
+.mission__claimed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  font: var(--text-caption);
+  color: var(--success);
+}
+
+.mission__unit { color: var(--text-muted); }
+
+.track__ready {
+  margin-inline-start: auto;
+  font: var(--text-label);
+  color: var(--accent);
+}
+
+.mission__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.mission__title {
+  font: var(--text-section);
+  color: var(--text-primary);
+  margin: 0;
+  /* Wraps rather than ending in "..." (8 Oct 2026): in the narrow daily and
+     weekly cards "Weekly Regular" came out as "Weekly Re...".
+     29 Nov 2026: breaking ANYWHERE then chopped it into "Weekly Regula / r",
+     and "First Win Of The Day" ran to four lines, because the reward tags kept
+     their room beside it. Now the reward tags drop under the name when there
+     is not room for both, and the name only breaks between words (a single
+     word is split only if it is wider than the whole card). */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.mission__reward {
+  flex: none;
+  min-width: 88px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-panel);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.mission--complete .mission__reward {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--white);
+}
+
+/* The money and, when the mission pays any, its Season Pass Stars
+   (6 Nov 2026), side by side at the card's top right. */
+.mission__rewards {
+  flex: none;
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mission__reward--stars {
+  min-width: 0;
+  padding: 0 var(--space-2);
+}
+
+.mission__description {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.mission__progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  /* Pinned to the floor so cards with different text still line up. */
+  margin-top: auto;
+}
+
+.mission__count {
+  min-width: 64px;
+  text-align: end;
+  font: var(--text-small);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mission--complete .mission__count { color: var(--success); }
+
+@media (max-width: 1212px) {
+  .tracks { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Daily and weekly missions: a row of cards above the two lifetime tracks,
+   each with when it starts again. */
+.repeating {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+.repeating__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+.repeating__reset {
+  color: var(--text-muted);
+}

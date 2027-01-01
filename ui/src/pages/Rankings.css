@@ -1,0 +1,149 @@
+/* Ported from draw_rankings: tier chips, then the ladder. A real table here
+   rather than hand-placed columns -- the GDI version computes every x offset,
+   and the whole point of the move was to stop doing that. */
+
+/* Competitive / Wingman: the two ladders, each with its own rating. The same
+   pair of buttons the Play page picks a mode with. */
+.rankings__modes { margin-top: var(--space-4); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.filter {
+  min-width: 56px;
+  height: 34px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  color: var(--text-muted);
+  font: var(--text-small);
+  cursor: pointer;
+}
+
+.filter:hover { background: var(--surface-hover); }
+
+/* A chip carries its tier's colour whether or not it is selected -- that is
+   what makes the row of chips read as a ladder rather than as tabs. Selection
+   is the border and the raised surface. */
+.filter--star { color: var(--rarity-contraband); }
+.filter--a { color: var(--rarity-industrial); }
+.filter--b { color: var(--rarity-milspec-text); }
+.filter--c { color: var(--rarity-consumer); }
+.filter--d { color: var(--rarity-restricted-text); }
+.filter--e { color: var(--text-muted); }
+
+.filter--on {
+  background: var(--surface-elevated);
+  border-color: currentColor;
+}
+
+.ladder {
+  width: 100%;
+  margin-top: var(--space-5);
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font: var(--text-small);
+}
+
+.ladder th {
+  text-align: start;
+  padding: 0 var(--space-4) var(--space-2);
+  color: var(--text-overline);
+}
+
+.ladder td {
+  padding: 0 var(--space-4);
+  height: 52px;
+  background: var(--surface);
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+  vertical-align: middle;
+}
+
+.ladder td:first-child {
+  border-inline-start: 1px solid var(--divider);
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+}
+
+.ladder td:last-child {
+  border-inline-end: 1px solid var(--divider);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+/* Your own row is outlined rather than filled: it has to be findable in a long
+   list without becoming the thing the eye reads first. */
+.ladder__row--you td {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.ladder__pos,
+.ladder__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ladder__num { text-align: end; }
+
+/* --- Position badge ------------------------------------------------------
+ * The rank number and the shape behind it are ONE mark in one colour: a gold
+ * numeral on a grey pill reads as a numeral that happens to be gold, where a
+ * gold numeral on a gold wash reads as first place.
+ *
+ * The washes are the darkest usable member of each hue (see the medal tokens
+ * in tokens.css) rather than an alpha of the foreground, because these sit on
+ * --surface inside a row that can also be --surface-elevated when it is yours,
+ * and a translucent tint would be two different colours in those two rows.
+ *
+ * Wide enough for three digits: a hundredth-place badge that grows is a table
+ * whose first column jumps as you scroll. */
+.ladder__pos { width: 64px; }
+
+.ladder__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-inner);
+  border: 1px solid currentColor;
+  font: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+
+/* Border colour comes from `currentColor`, so each rule sets two properties
+   and gets three. */
+.ladder__pos--gold { color: var(--medal-gold); background: var(--medal-gold-wash); }
+.ladder__pos--silver { color: var(--medal-silver); background: var(--medal-silver-wash); }
+.ladder__pos--bronze { color: var(--medal-bronze); background: var(--medal-bronze-wash); }
+/* Everybody below the podium. */
+.ladder__pos--field { color: var(--accent); background: var(--accent-wash); }
+
+.ladder__name {
+  color: var(--text-primary);
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ladder__you { color: var(--text-muted); }
+
+/* Colours live in global.css as .rank-tier--*: the profile page shows the
+   same ladder and a second copy of the palette would drift. */
+.ladder__rank { width: 110px; }
+
+.ladder__rating { width: 100px; color: var(--text-primary); }
+.ladder__record { width: 150px; color: var(--text-secondary); white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .ladder__record,
+  .ladder th:last-child { display: none; }
+}

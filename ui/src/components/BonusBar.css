@@ -1,0 +1,65 @@
+/* The bonus bar at the top of the Play page (4 Nov 2026). */
+
+.bonusbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.bonusbar__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  min-width: 0;
+}
+
+/* Something waiting to be earned (or just earned): the accent blue edge. */
+.bonusbar__item--ready {
+  border-color: var(--accent-border, var(--accent));
+}
+
+.bonusbar__item--welcome {
+  border-color: var(--success);
+}
+
+.bonusbar__label {
+  font: var(--fw-bold) var(--fs-10)/var(--leading-tight) var(--font-ui);
+  letter-spacing: var(--tracking-small);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bonusbar__item--ready .bonusbar__label { color: var(--accent); }
+.bonusbar__item--welcome .bonusbar__label { color: var(--success); }
+
+.bonusbar__value {
+  font: var(--text-small);
+  color: var(--text-primary);
+}
+
+.bonusbar__dots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.bonusbar__dot {
+  flex: 1;
+  max-width: 22px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--divider);
+}
+
+.bonusbar__dot--on { background: var(--accent); }
+
+.bonusbar__recent {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: var(--text-small);
+  color: var(--accent);
+}

@@ -1,0 +1,503 @@
+/* The filter bar (16 Dec 2026): one row of pills, each with its own small
+   pop-out, in place of the fold-down panel that showed everything at once.
+   See InventoryFilterBar in InventoryFilterPanel.tsx. */
+
+.fbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fbar__lead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: var(--text-muted);
+}
+
+/* -- the pills --------------------------------------------------------------- */
+
+.fbar__pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  transition:
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+.fbar__pill:hover { border-color: var(--accent-border); color: var(--text-primary); }
+.fbar__pill--open { border-color: var(--accent); color: var(--text-primary); }
+
+.fbar__pill--on {
+  border-color: var(--accent-border);
+  background: var(--accent-wash);
+  color: var(--text-primary);
+  animation: fbar-pill-on var(--motion-base) var(--ease-out);
+}
+
+@keyframes fbar-pill-on {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.03); }
+  100% { transform: none; }
+}
+
+.fbar__pill-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 100%;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: var(--text-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fbar__pill-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.fbar__pill--on .fbar__pill-main { padding-inline-end: var(--space-1); }
+
+.fbar__pill-name { color: inherit; }
+
+.fbar__pill--on .fbar__pill-name { color: var(--text-muted); }
+.fbar__pill--on .fbar__pill-name::after { content: ':'; }
+
+.fbar__pill-value {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--accent-text);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.fbar__chev {
+  flex: none;
+  color: var(--text-muted);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+.fbar__pill--open .fbar__chev { transform: rotate(180deg); }
+
+.fbar__pill-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-end: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.fbar__pill-x:hover { background: var(--surface-hover); color: var(--text-primary); }
+
+/* Equipped: a pill that is a switch, no pop-out. */
+.fbar__toggle {
+  gap: var(--space-1-5);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  font: var(--text-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* -- the right-hand end -------------------------------------------------------- */
+
+.fbar__end {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.fbar__state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font: var(--text-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fbar__state--warn { color: var(--warning, #f0b429); }
+
+.fbar__spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-round);
+  animation: fbar-spin 700ms linear infinite;
+}
+
+@keyframes fbar-spin { to { transform: rotate(360deg); } }
+
+.fbar__clear {
+  border: 0;
+  background: transparent;
+  padding: var(--space-1) var(--space-1);
+  color: var(--accent-text);
+  font: var(--text-small);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--radius-small);
+  animation: fbar-fade-in var(--motion-base) var(--ease-out);
+}
+
+.fbar__clear:hover { color: var(--text-primary); text-decoration: underline; }
+
+@keyframes fbar-fade-in {
+  from { opacity: 0; transform: translateX(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* -- the pop-out -------------------------------------------------------------- */
+
+.fbar__pop {
+  position: fixed;
+  z-index: var(--z-menu);
+  width: 280px;
+  overflow-y: auto;
+  padding: var(--space-2);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-popover);
+  transform-origin: top left;
+  animation: fbar-pop-in var(--motion-base) var(--ease-out);
+}
+
+.fbar__pop--wide { width: 360px; }
+
+@keyframes fbar-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.fbar__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-1);
+}
+
+.fbar__cap {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.fbar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fbar__list--scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  margin-inline: calc(var(--space-1) * -1);
+  padding-inline: var(--space-1);
+}
+
+.fbar__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.fbar__opt:hover { background: var(--surface-hover); color: var(--text-primary); }
+.fbar__opt--on { color: var(--text-primary); }
+
+.fbar__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--text-disabled);
+  border-radius: var(--radius-small);
+  color: var(--text-on-accent);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.fbar__opt--radio .fbar__box { border-radius: var(--radius-round); }
+
+.fbar__opt--on .fbar__box,
+.fbar__toggle.fbar__pill--on .fbar__box {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+.fbar__box svg { animation: fbar-tick var(--motion-base) var(--ease-out); }
+
+@keyframes fbar-tick {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+.fbar__swatch {
+  flex: none;
+  width: 4px;
+  height: 18px;
+  border-radius: var(--radius-xs);
+}
+
+.fbar__opt-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fbar__count {
+  flex: none;
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fbar__empty {
+  margin: 0;
+  padding: var(--space-2);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.fbar__pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--divider);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.fbar__link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--accent-text);
+  font: var(--text-caption);
+  cursor: pointer;
+}
+
+.fbar__link:hover { text-decoration: underline; }
+
+.fbar__warn {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--warning, #f0b429);
+}
+
+/* -- float: the wear names, the 0 to 1 track, exact numbers ------------------- */
+
+.fbar__wears {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-1);
+}
+
+.fbar__wear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: var(--space-1-5) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+
+.fbar__wear:hover { border-color: var(--accent-border); color: var(--text-primary); }
+
+.fbar__wear--on {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--text-primary);
+}
+
+.fbar__wear-short { font: var(--text-label); }
+
+.fbar__wear-range {
+  font: var(--text-caption);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fbar__track {
+  position: relative;
+  height: 6px;
+  margin: var(--space-1) 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.fbar__track-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.fbar__track-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: left var(--motion-base) var(--ease-out), width var(--motion-base) var(--ease-out);
+}
+
+.fbar__range {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.fbar__range-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.fbar__range-cap {
+  font: var(--text-caption);
+  font-size: 11px;
+  color: var(--text-overline);
+}
+
+.fbar__range-field {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-secondary);
+}
+
+.fbar__range-field:focus-within { border-color: var(--accent); }
+
+.fbar__range-prefix {
+  color: var(--text-muted);
+  font: var(--text-small);
+  margin-inline-end: 2px;
+}
+
+.fbar__num {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.fbar__range-dash {
+  padding-bottom: 7px;
+  color: var(--text-muted);
+}
+
+/* -- price: quick ranges ------------------------------------------------------- */
+
+.fbar__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.fbar__preset {
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+
+.fbar__preset:hover { border-color: var(--accent-border); color: var(--text-primary); }
+
+.fbar__preset--on {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--text-primary);
+}
+
+/* -- collections: the search box ---------------------------------------------- */
+
+.fbar__find {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+
+.fbar__find:focus-within { border-color: var(--accent); }
+
+.fbar__find-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--text-small);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fbar__pill--on,
+  .fbar__pop,
+  .fbar__clear,
+  .fbar__box svg { animation: none; }
+  .fbar__track-fill { transition: none; }
+}

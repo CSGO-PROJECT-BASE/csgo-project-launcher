@@ -1,0 +1,421 @@
+/* The 3D item preview window.
+
+   Dimmed rather than blurred, like the launcher's other windows: a
+   backdrop-filter is re-drawn every frame behind it, and the 3D view is
+   already drawing in front of it whenever the weapon turns. */
+
+.preview3d {
+  position: fixed;
+  inset: 0;
+  /* Above every other window, the trade confirmation's scrim (1000)
+     included: an item can be opened from inside that dialog. */
+  z-index: var(--z-inspect);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+}
+
+.preview3d__card {
+  width: min(1100px, 100%);
+  height: min(720px, calc(100vh - 2 * var(--space-8)));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+  animation: preview3d-in var(--motion-fast) var(--ease-out);
+}
+
+@keyframes preview3d-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview3d__card { animation: none; }
+}
+
+.preview3d__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--divider);
+}
+
+.preview3d__title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.preview3d__subtitle {
+  margin: var(--space-1) 0 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.preview3d__actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.preview3d__button,
+.preview3d__close {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+}
+
+.preview3d__close {
+  width: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.preview3d__button:hover,
+.preview3d__close:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+/* The way into the sticker studio (21 Oct 2026), on the player's own guns. */
+.preview3d__button--accent {
+  border-color: var(--accent-border);
+  background: var(--accent-wash);
+  color: var(--accent-text);
+}
+
+.preview3d__button--accent:hover {
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+}
+
+.preview3d__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
+}
+
+.preview3d__canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.preview3d__canvas:active { cursor: grabbing; }
+
+.preview3d__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.preview3d__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  text-align: center;
+  padding: var(--space-6);
+  pointer-events: none;
+}
+
+.preview3d__overlay--error strong {
+  color: var(--error);
+  font: var(--text-body, inherit);
+}
+
+.preview3d__spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--divider);
+  border-top-color: var(--accent);
+  animation: preview3d-spin var(--motion-long) var(--ease-linear) infinite;
+}
+
+@keyframes preview3d-spin {
+  to { transform: rotate(360deg); }
+}
+
+.preview3d__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--divider);
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.preview3d__note { color: var(--text-secondary); }
+.preview3d__note--warn { color: var(--warning); cursor: help; }
+
+/* -- the ownership strip ---------------------------------------------------
+
+   Bottom-left of the stage: the holder's face, folded; hover or focus
+   unfolds the hands the item passed through before, newest nearest. Faces
+   are buttons to the players' profiles. */
+
+.preview3d__owners {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-above);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-primary) 60%, transparent);
+  border: 1px solid var(--divider);
+  transition: background var(--motion-fast) var(--ease-out);
+}
+
+.preview3d__owners--open { background: color-mix(in srgb, var(--bg-primary) 85%, transparent); }
+
+.preview3d__hand {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.preview3d__hand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.preview3d__hand--owner .avatar,
+.preview3d__hand--owner .monogram { box-shadow: 0 0 0 2px var(--accent); }
+
+.preview3d__owners-count {
+  padding-inline-end: var(--space-1-5);
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.preview3d__owners-chain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width var(--motion-base) var(--ease-out), opacity var(--motion-fast) var(--ease-out);
+}
+
+.preview3d__owners-chain .avatar,
+.preview3d__owners-chain .monogram { opacity: 0.85; }
+.preview3d__owners-chain .preview3d__hand:hover .avatar,
+.preview3d__owners-chain .preview3d__hand:hover .monogram { opacity: 1; }
+
+.preview3d__owners--open .preview3d__owners-chain {
+  max-width: 640px;
+  padding-inline-end: var(--space-1);
+  opacity: 1;
+}
+
+.preview3d__owners--open .preview3d__owners-count { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .preview3d__owners-chain { transition: none; }
+}
+
+/* -- what the item is, read out (R2, 20 Oct 2026) ---------------------------
+
+   Under the view: the float on a ruler of the five wear bands, the needle
+   sweeping to it, the medal when it has one, and the stickers in their slots.
+   Band colours run green to red the way the game's wear bar does. */
+
+.inspect-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--divider);
+  background: var(--surface);
+}
+
+.float-ruler {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.float-ruler__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-2);
+  font: var(--text-label);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.float-ruler__medal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--text-caption);
+}
+
+.float-ruler__medal--gold { color: var(--medal-gold); }
+.float-ruler__medal--silver { color: var(--medal-silver); }
+.float-ruler__medal--bronze { color: var(--medal-bronze); }
+
+.float-ruler__track {
+  position: relative;
+  display: flex;
+  gap: var(--space-0-5);
+  height: 22px;
+}
+
+.float-ruler__band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  /* No minimum width: each band must be exactly its share of 0 to 1, or the
+     needle drifts into the wrong band. A label too long for its band is cut. */
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--band) 30%, var(--surface));
+  color: var(--text-secondary);
+  transition: background-color var(--motion-base) var(--ease-standard);
+}
+
+.float-ruler__band--fn { --band: var(--success); }
+.float-ruler__band--mw { --band: color-mix(in srgb, var(--success) 55%, var(--warning)); }
+.float-ruler__band--ft { --band: var(--warning); }
+.float-ruler__band--ww { --band: color-mix(in srgb, var(--warning) 50%, var(--error)); }
+.float-ruler__band--bs { --band: var(--error); }
+
+.float-ruler__band--on {
+  background: var(--band);
+  color: var(--text-on-light);
+}
+
+.float-ruler__band-label {
+  padding: 0 var(--space-1) var(--space-0-5);
+  white-space: nowrap;
+  font: var(--text-micro);
+}
+
+.float-ruler__needle {
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  width: 2px;
+  margin-inline-start: calc(-1 * var(--space-px));
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+  transition: inset-inline-start var(--motion-long) var(--ease-reel);
+}
+
+.sticker-slots {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sticker-slots__slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-inner);
+  background: var(--item-well);
+}
+
+.sticker-slots__slot img {
+  max-width: 56px;
+  max-height: 42px;
+}
+
+.sticker-slots__number {
+  position: absolute;
+  top: var(--space-0-5);
+  inset-inline-start: var(--space-1);
+  font: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.sticker-slots__blank {
+  padding: var(--space-1);
+  font: var(--text-micro);
+  color: var(--text-muted);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* The charm or sticker slab on the item (11 Dec 2026): its picture in a tile
+   like a sticker slot's, edged in the accent colour, and what it is beside it. */
+.charm-fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.charm-fact__tile {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-inner);
+  background: var(--item-well);
+}
+
+.charm-fact__tile img {
+  max-width: 56px;
+  max-height: 42px;
+}
+
+.charm-fact__words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.charm-fact__kind {
+  font: var(--text-micro);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.charm-fact__name {
+  font: var(--text-label);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-ruler__needle { transition: none; }
+}

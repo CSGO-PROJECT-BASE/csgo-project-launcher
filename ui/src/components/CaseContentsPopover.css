@@ -1,0 +1,150 @@
+/* What a case can drop, on hover in the shop (22 Oct 2026). The storage-unit
+   popover's material and placement; the reel's tiles, smaller, four across. */
+
+.case-peek {
+  position: fixed;
+  z-index: var(--z-menu);
+  max-height: min(78vh, 640px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+  pointer-events: none;
+  animation: case-peek-in var(--motion-fast) var(--ease-out);
+}
+
+.case-peek--left { animation-name: case-peek-in-left; }
+
+@keyframes case-peek-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes case-peek-in-left {
+  from { opacity: 0; transform: translateX(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.case-peek__eyebrow {
+  margin: 0;
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-overline);
+}
+
+.case-peek__name {
+  margin: 0 0 var(--space-1);
+  font: var(--text-label);
+  color: var(--text-primary);
+}
+
+.case-peek__status {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.case-peek__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* A big case (seventeen skins and the gold tile): five across, so the whole
+   list still fits without a scrollbar the pointer could never reach. */
+.case-peek__grid--dense { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.case-peek__tile {
+  --grade: var(--rarity-consumer);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  font: var(--text-micro);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+}
+
+.case-peek__tile--consumer { --grade: var(--rarity-consumer); }
+.case-peek__tile--industrial { --grade: var(--rarity-industrial); }
+.case-peek__tile--milspec { --grade: var(--rarity-milspec); }
+.case-peek__tile--restricted { --grade: var(--rarity-restricted); }
+.case-peek__tile--classified { --grade: var(--rarity-classified); }
+.case-peek__tile--covert { --grade: var(--rarity-covert); }
+.case-peek__tile--contraband { --grade: var(--rarity-contraband); }
+.case-peek__tile--gold { --grade: var(--rarity-gold); }
+
+.case-peek__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--item-well);
+  border-bottom: 3px solid var(--grade);
+}
+
+.case-peek__art img {
+  max-width: 90%;
+  max-height: 86%;
+  object-fit: contain;
+}
+
+/* The rare special tile: the first knife faded under the game's gold star. */
+.case-peek__art--rare img { opacity: 0.35; filter: saturate(0.4); }
+
+.case-peek__star {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-32);
+  line-height: var(--leading-none);
+  color: var(--rarity-gold);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--rarity-gold) 55%, transparent);
+}
+
+.case-peek__weapon,
+.case-peek__finish {
+  overflow: hidden;
+  padding-inline: var(--space-1-5);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.case-peek__weapon {
+  padding-top: var(--space-1);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.case-peek__finish {
+  padding-bottom: var(--space-1);
+  color: var(--text-secondary);
+}
+
+.case-peek__tile--rare .case-peek__weapon { color: var(--rarity-gold); white-space: normal; }
+
+.case-peek__kinds {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-peek { animation: none; }
+}

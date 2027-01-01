@@ -1,0 +1,125 @@
+/* Level, XP and Prestige on the profile, and Case Watch history (2 Nov 2026). */
+
+.progress-card {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* The prestige number in a round blue badge; a dash before the first prestige. */
+.progress-card__medal {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-24);
+  color: var(--text-on-accent);
+  background: radial-gradient(circle at 35% 30%, var(--accent-hover), var(--accent-fill));
+  border: 2px solid var(--accent-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.progress-card__headline {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-18);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.progress-card__prestige {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-text);
+  padding: var(--space-0-5) var(--space-2);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+}
+
+.progress-card__note {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-13);
+}
+
+.progress-card__rules { margin-top: var(--space-3); }
+
+.progress-bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary, var(--surface));
+  border: 1px solid var(--divider, var(--border));
+  overflow: hidden;
+}
+
+.progress-bar--thin {
+  height: 6px;
+  margin-top: var(--space-2);
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  transition: width 400ms ease;
+}
+
+.progress-bar__fill--overload { background: var(--warning); }
+
+.progress-overload { color: var(--warning); }
+
+/* Good in green, alright in blue, bad in red (the launcher's stats colours). */
+.stat--good { color: var(--success); }
+.stat--ok { color: var(--accent-text); }
+.stat--bad { color: var(--error); }
+
+.watch-table {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+}
+
+.watch-table th {
+  text-align: start;
+  color: var(--text-overline);
+  font-weight: var(--fw-semibold);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--divider, var(--border));
+}
+
+.watch-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line-hairline);
+  color: var(--text-secondary);
+}
+
+.watch-table__date {
+  margin-inline-start: var(--space-2);
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .watch-table th:nth-child(5),
+  .watch-table td:nth-child(5) {
+    display: none;
+  }
+  .progress-card__medal {
+    width: 48px;
+    height: 48px;
+    font-size: var(--fs-18);
+  }
+}

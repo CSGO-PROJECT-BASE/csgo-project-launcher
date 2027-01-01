@@ -1,0 +1,30 @@
+What is in this folder
+======================
+
+The pictures and the sound the launcher adds to every highlight clip.
+The pictures here are placeholders: put your own in, with the same names.
+
+intro_wipe.png
+    The long blue panel with the CS:GO Project mark on it. It crosses the
+    picture at the start of the clip and wipes the title card away.
+
+intro_whoosh.wav
+    The short rush of air and soft thump that goes with that panel. Delete
+    this file and clips are made without it.
+
+outro_curtain.png
+    The dark blue panel with the bright slanted edge. It sweeps in from the
+    left over the last moment of the highlight.
+
+outro_logo.png
+    The CS:GO Project mark, name and website. It rises into place once
+    the panel has covered the picture.
+
+To change the look or the sound, edit launcher\tools\make_clip_assets.py
+and run it (it needs Python with Pillow and numpy):
+
+    python tools\make_clip_assets.py assets assets\clip
+
+The title card itself is not a file. The launcher draws it for each clip
+(ui\src\clipCard.ts), because it carries the player's name, the map and
+what kind of clip it is.

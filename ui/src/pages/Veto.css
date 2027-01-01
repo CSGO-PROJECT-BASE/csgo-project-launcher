@@ -1,0 +1,479 @@
+/* Ported from draw_matchmaking: a turn indicator, the ban stepper, then the
+   map grid -- three across, as the GDI layout is. */
+
+/* The GDI header draws a countdown ring. Here the number carries it, in the
+   team's colour, which is the part that actually communicates whose clock is
+   running. */
+.turn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.turn__clock {
+  font: var(--text-numeral);
+  font-variant-numeric: tabular-nums;
+}
+
+.turn--team0 { color: var(--accent); }
+.turn--team1 { color: var(--warning); }
+.turn--ready { color: var(--success); }
+.turn--waiting { color: var(--text-secondary); }
+.turn--failed { color: var(--error); }
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.step {
+  min-width: 66px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+
+/* A completed slot is filled with the banning team's colour; the slot on the
+   clock is outlined in it. Same distinction the GDI stepper draws. */
+.step--done.step--team0,
+.step--decider.step--done { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--white); }
+.step--done.step--team1 { background: var(--warning); border-color: var(--warning); color: var(--bg-primary); }
+.step--active.step--team0 { border-color: var(--accent); color: var(--text-primary); }
+.step--active.step--team1 { border-color: var(--warning); color: var(--text-primary); }
+.step--decider { min-width: 92px; }
+
+.step-summary {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: var(--space-4) 0 0;
+}
+
+.step-summary--you { color: var(--accent); }
+
+.tiles {
+  /* 29 Nov 2026: smaller tiles, as many across as fit (four at the size the
+     launcher opens at), so the seven maps take two rows instead of three and
+     the team chat is on screen during a ban instead of below the fold. The
+     banned-map look is unchanged. */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 112px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: var(--surface-elevated);
+  text-align: start;
+  color: inherit;
+  font: inherit;
+}
+
+.tile__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A banned map is dimmed rather than removed: which maps went, and in what
+   order, is information the players are still reading. */
+.tile--banned .tile__art { filter: grayscale(1) brightness(0.45); }
+
+.tile__struck {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: var(--text-section);
+  letter-spacing: var(--tracking-label);
+  color: var(--error);
+}
+
+.tile__bar {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  /* The GDI bar is a flat alpha fill; a short gradient reads better over
+     photography without hiding more of the art. */
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg-primary) 92%, transparent), color-mix(in srgb, var(--bg-primary) 72%, transparent));
+}
+
+.tile__name {
+  font: var(--text-body);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile--banned .tile__name { color: var(--text-muted); }
+
+/* In the grid of small tiles (29 Nov 2026) the state word is set smaller so
+   the map's name is never cut short beside it. */
+.tiles .tile__name { font: var(--text-small); }
+.tiles .tile__state { font: var(--text-micro); letter-spacing: var(--tracking-small); }
+.tiles .tile__bar { padding: 0 var(--space-2); }
+
+.tile__state {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  white-space: nowrap;
+}
+
+.tile__state--open { color: var(--accent); }
+.tile__state--playing { color: var(--success); }
+.tile__state--team0 { color: var(--accent); }
+.tile__state--team1 { color: var(--warning); }
+
+/* Only a tile you can actually press looks pressable. */
+.tile--actionable { cursor: pointer; }
+.tile--actionable:hover { border-color: var(--accent); }
+.tile--actionable:disabled { cursor: default; opacity: 0.6; }
+
+.decider .tile {
+  height: 268px;
+  border-radius: var(--radius-panel);
+}
+
+.decider__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.decider__detail {
+  font: var(--text-body);
+  color: var(--text-secondary);
+  margin: 0;
+  min-width: 0;
+}
+
+/* CONNECT and its five-minute countdown, side by side. */
+.decider__connect {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.veto-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.veto-footer__note {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: 0;
+  flex: 1 1 320px;
+}
+
+
+/* The lineup rail, from draw_matchmaking_right_rail. It sits under the grid
+   rather than beside it: the veto tiles want the width, and the shell has no
+   right rail yet. */
+.lineups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--panel-gap);
+  align-items: start;
+}
+
+/* Your side keeps the accent (the panel tick already is); the opponents take
+   the enemy colour the turn indicator and ban chips use, so "us" and "them"
+   read the same way everywhere on this screen. The GDI rail makes the same
+   distinction with its two heading colours. */
+.lineup:not(.lineup--mine) .panel__tick { background: var(--warning); }
+
+.lineup__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.lineup__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 42px;
+  padding: 0 var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+}
+
+.lineup__name {
+  min-width: 0;
+  font: var(--text-small);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "Last 5" over the form dots, lined up with them on the right. */
+.lineup__head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: calc(var(--space-1) * -1);
+  padding: 0 var(--space-4);
+}
+.lineup__head .overline { color: var(--text-muted); }
+
+.lineup__you { color: var(--text-muted); }
+
+/* An anonymous seat: the numbered stand-in the host sends for an opponent. */
+.lineup__seat { color: var(--text-secondary); }
+
+.lineup__side {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+}
+
+/* Form: five dots, newest on the right. Green is a win, red a loss, grey a
+   draw, hollow a map not yet played. */
+.form {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.form__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.form__dot--win { background: var(--success); border-color: var(--success); }
+.form__dot--loss { background: var(--error); border-color: var(--error); }
+.form__dot--draw { background: var(--text-muted); border-color: var(--text-muted); }
+
+.lineup--mine .lineup__tag { color: var(--accent); }
+.lineup__tag { margin-inline-start: var(--space-2); color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .lineups { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------------------
+ * The turn clock: thirty blocks, one going out per second.
+ *
+ * See the TurnTimer docstring in Veto.tsx for why this is a single CSS
+ * animation rather than a JS tick. The short version: one compositor animation
+ * with `steps(30)` gives exactly one block per second, on the second, and
+ * renders this component once per turn instead of thirty times.
+ * ------------------------------------------------------------------------- */
+
+.vtimer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The two rows are stacked, so the lit one clips back across the empty one. */
+.vtimer__blocks {
+  position: relative;
+  display: flex;
+  gap: var(--space-0-5);
+}
+
+.vtimer__block {
+  width: 4px;
+  height: 16px;
+  border-radius: var(--radius-xs);
+  background: var(--rule);
+}
+
+.vtimer__lit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--space-0-5);
+  animation-name: veto-drain;
+  /* Thirty discrete jumps over the turn: one block, one second. `steps(30)`
+     is what makes this a countdown rather than a progress bar. */
+  animation-timing-function: steps(30);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  /* Duration and the negative start offset are set per turn, inline, because
+     only the component knows how far into the turn the page arrived. */
+}
+
+/* Clip-path rather than width or scaleX: shrinking the row's WIDTH squashes
+   the blocks inside it, and scaleX squashes them and their gaps. An inset clip
+   removes them from the right, leaving the ones still lit exactly the size
+   they were. */
+@keyframes veto-drain {
+  from { clip-path: inset(0 0 0 0); }
+  to   { clip-path: inset(0 100% 0 0); }
+}
+
+.vtimer--you .vtimer__block--on { background: var(--accent); }
+.vtimer--enemy .vtimer__block--on { background: var(--warning); }
+
+.vtimer__count {
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Motion off. The row must still show how much time is LEFT -- switching the
+   animation off alone would leave `fill-mode` unapplied and every block lit,
+   which is the one wrong answer. --veto-spent is the position the animation
+   would be at, set inline by the component, so the row is correct at the
+   moment it renders and simply stops moving between renders. The count beside
+   it is the readout either way. */
+@media (prefers-reduced-motion: reduce) {
+  .vtimer__lit {
+    animation: none;
+    clip-path: inset(0 var(--veto-spent, 0%) 0 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Team chat.
+ *
+ * Your team only -- the host never sends the other side's messages. A fixed
+ * height list that scrolls, so a chatty veto cannot push the lineups off the
+ * page, and a one-line box with Send beside it.
+ * ------------------------------------------------------------------------- */
+
+.team-chat { flex: none; }
+
+.team-chat__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3);
+  height: 200px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.team-chat__empty {
+  margin: auto;
+  font: var(--text-small);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.team-chat__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--text-body);
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.team-chat__time {
+  flex: none;
+  font: var(--text-caption);
+  color: var(--text-disabled);
+  font-variant-numeric: tabular-nums;
+}
+
+.team-chat__name {
+  flex: none;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--fw-bold);
+  color: var(--accent);
+}
+
+.team-chat__name::after { content: ':'; }
+
+.team-chat__line--you .team-chat__name { color: var(--text-secondary); }
+
+.team-chat__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.team-chat__form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.team-chat__input { flex: 1 1 auto; }
+
+.team-chat__count {
+  flex: none;
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.team-chat__closed {
+  margin: var(--space-3) 0 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* A Major best of 3 (10 Nov 2026): a picked map is kept bright and outlined in
+   the picking team's colour, because it is going to be played. */
+.tile--picked { box-shadow: inset 0 0 0 2px var(--accent); }
+.tile--picked .tile__state--team1 { color: var(--warning); }
+.decider--series {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.decider--series .tile { max-width: none; }
+@media (max-width: 760px) {
+  .decider--series { grid-template-columns: 1fr; }
+}
+.decider--series .tile { height: 190px; }

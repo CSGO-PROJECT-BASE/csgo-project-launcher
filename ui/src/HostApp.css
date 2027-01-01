@@ -1,0 +1,143 @@
+/* The community host's window.
+ *
+ * Deliberately short. Every colour, space, radius and type ramp here is a
+ * token from tokens.css -- the same ones the launcher uses -- so the host
+ * window cannot slowly become a second visual language nobody maintains.
+ * There is no new colour and no new font size in this file.
+ *
+ * The launcher's page layout lives in AppShell.css and is a three-column
+ * grid with a sidebar and a rail. None of that applies here: there is one
+ * column, there is nowhere to navigate to, and the window is expected to sit
+ * small in a corner of a machine that is doing a job rather than being
+ * looked at. So this is a header strip and a scrolling body, and nothing
+ * else. */
+
+.hostwin {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* No padding here on purpose. The strip below has to reach both window
+     edges so its background and its bottom rule are a full-width line; the
+     inset is applied inside the strip and inside the body instead. */
+}
+
+/* --- Title strip --------------------------------------------------------- */
+
+/* The whole strip is the drag handle. It is short on purpose: the launcher's
+   header is 96px because it carries a nav, a wallet and a profile menu. This
+   one carries a name and a verdict, so it gets the height that needs and
+   gives the rest to the page. */
+.hostwin__bar {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  /* The right inset is what the caption buttons cancel with their negative
+     margin, so they finish flush with the window edge -- the same trick, and
+     the same token, as the launcher's header. */
+  padding: var(--space-4) var(--outer-margin);
+  border-bottom: 1px solid var(--divider);
+  background: var(--bg-secondary);
+}
+
+/* A 3px accent tick, the same mark the panels carry beside their titles.
+   Reused rather than reinvented so the host window's one decorative element
+   is one the operator has already seen. */
+.hostwin__mark {
+  flex: none;
+  width: 3px;
+  height: 34px;
+  margin-top: var(--space-0-5);
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+}
+
+/* Takes the slack so nothing else in the strip has to. WindowControls
+   carries `margin-left: auto` of its own, and a second auto margin in the
+   same flex row would split the free space between the two rather than
+   pushing both to the end -- which is exactly the bug that puts a status
+   chip floating in the middle of a title bar. */
+.hostwin__titles {
+  flex: 1;
+  min-width: 0;
+  /* Nudged down so the brand line sits on the same optical baseline as the
+     caption buttons pinned to the top of the strip. */
+  margin-top: calc(var(--space-px) * -1);
+}
+
+.hostwin__title {
+  font: var(--text-section);
+  color: var(--text-primary);
+  margin: 0;
+  /* The window title is the one string worth being able to copy out of a
+     screenshot-free bug report. */
+  user-select: text;
+}
+
+.hostwin__subtitle {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  margin: var(--space-0-5) 0 0;
+}
+
+/* The verdict chip. Sits between the title and the caption buttons, and is
+   pushed hard right so it reads as a status readout rather than as part of
+   the brand lockup. It is the one thing on this window that can be taken in
+   without reading: an operator glances at the corner of a screen and either
+   sees green or does not. */
+.hostwin__state {
+  margin-top: var(--space-1);
+  flex: none;
+  font: var(--text-label);
+  letter-spacing: var(--tracking-small);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-inner);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+/* Tinted from the status colour rather than given a solid fill: a solid
+   green block in a dark UI reads as a button, and this cannot be pressed. */
+.hostwin__state--success {
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+}
+
+.hostwin__state--warning {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+}
+
+/* The caption row is pinned to the top of whatever strip holds it, and here
+   that strip has 16px of breathing room above the brand line. Cancelling it
+   for these three buttons puts them back on the window's very top edge,
+   which is where the mouse lands when somebody throws it at the corner to
+   close the window. Scoped to this window so the launcher is untouched. */
+.hostwin__bar .caption-buttons {
+  margin-top: calc(var(--space-4) * -1);
+}
+
+/* --- Body ---------------------------------------------------------------- */
+
+/* One scrolling column. Scrolling here is a compositor operation for the
+   same reason it is in the launcher's content column, which matters more on
+   a host than anywhere else: this window may be open for weeks on a machine
+   whose actual job is answering everyone else's requests, and a window that
+   repaints while nobody is watching is pure waste. */
+.hostwin__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  padding: var(--space-6) var(--outer-margin) var(--space-8);
+}
+
+/* The launcher animates each panel in on navigation. There is no navigation
+   here -- the page is built once and then sits there -- so there is nothing
+   to animate, and an entrance animation on a window that opens at boot would
+   only ever be seen by nobody. */

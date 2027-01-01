@@ -1,0 +1,273 @@
+/* Year recap (24 Dec 2026): the look the owner approved on the example cards.
+   Dark blue, one very big line, Fraunces, the bright blue clutch card and the
+   tilted blue line on the oopsies. A player page, so a gentle fade between
+   screens; none with Windows animations off. No glow here: that stays on
+   Start Game. */
+
+.year-recap {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: rgba(4, 7, 16, 0.78);
+}
+
+.year-recap__card {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  height: min(860px, 100%);
+  padding: clamp(24px, 5vh, 56px) clamp(24px, 5vw, 56px) var(--space-5);
+  background: #0b1020;
+  color: #f4f7ff;
+  border: 1px solid #1c2a4d;
+  border-radius: var(--radius-panel);
+  /* Fraunces has no Russian letters: those come from Sofia Sans, as in the rest of the launcher. */
+  font-family: 'Fraunces Soft', 'Sofia Sans', 'Segoe UI', 'Microsoft YaHei', 'Malgun Gothic', sans-serif;
+  overflow: hidden;
+}
+
+/* It takes focus when it opens (for the keys); the buttons keep their own focus ring. */
+.year-recap__card:focus {
+  outline: none;
+}
+
+.year-recap__card--blue {
+  background: #1557e0;
+  border-color: #2a6bf0;
+}
+
+.year-recap__brand {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  color: #f4f7ff;
+}
+
+.year-recap__brand span {
+  color: #0a84ff;
+}
+
+.year-recap__card--blue .year-recap__brand span {
+  color: #ffffff;
+}
+
+.year-recap__screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 0;
+  cursor: pointer;
+  animation: year-recap-in 260ms ease-out;
+}
+
+.year-recap__kicker {
+  margin: 0;
+  font-size: clamp(20px, 2.6vh, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #b6c3e0;
+}
+
+.year-recap__huge {
+  margin: 0;
+  font-size: clamp(96px, 18vh, 200px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.year-recap__big {
+  margin: 0;
+  font-size: clamp(40px, 7vh, 72px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.year-recap__big--blue,
+.year-recap__line--blue {
+  color: #3d9bff;
+}
+
+.year-recap__card--blue .year-recap__kicker,
+.year-recap__card--blue .year-recap__small {
+  color: #dce8ff;
+}
+
+/* The oopsies' second line leans, as on the example cards. Turned about its
+   left end, its right end rises by about 4% of the line's width, so the room
+   above grows with the text (0.6em is about 43px at the largest size): before
+   24 Dec 2026 the lean touched the line above ("guns." and "fell over"). */
+.year-recap__tilt {
+  transform: rotate(-4deg);
+  transform-origin: 0 50%;
+  margin: calc(var(--space-2) + 0.6em) 0 var(--space-4);
+}
+
+[dir='rtl'] .year-recap__tilt {
+  transform: rotate(4deg);
+  transform-origin: 100% 50%;
+}
+
+.year-recap__line {
+  margin: 0;
+  font-size: clamp(20px, 2.8vh, 30px);
+  line-height: 1.35;
+  color: #dbe4f7;
+}
+
+.year-recap__line--strong {
+  font-weight: 800;
+  color: #f4f7ff;
+}
+
+.year-recap__small {
+  margin: var(--space-3) 0 0;
+  font-size: clamp(14px, 1.8vh, 18px);
+  color: #93a3c6;
+}
+
+.year-recap__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(22px, 3.2vh, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Screen 8: three smaller oopsies, each with its second line in blue. */
+.year-recap__oopsies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-recap__oopsies li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 2px solid #2a3a63;
+}
+
+.year-recap__oopsie-first {
+  font-size: clamp(20px, 3vh, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.year-recap__oopsie-then {
+  font-size: clamp(17px, 2.4vh, 24px);
+  line-height: 1.3;
+  color: #3d9bff;
+}
+
+.year-recap__rows {
+  margin: var(--space-3) 0 0;
+}
+
+.year-recap__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 2px solid #2a3a63;
+  font-size: clamp(18px, 2.4vh, 26px);
+  color: #b6c3e0;
+}
+
+.year-recap__row dt {
+  margin: 0;
+}
+
+.year-recap__row dd {
+  margin: 0;
+  font-size: clamp(26px, 4vh, 42px);
+  font-weight: 800;
+  color: #ffffff;
+  text-align: end;
+}
+
+.year-recap__marks {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-3) 0;
+}
+
+.year-recap__mark {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2a3a63;
+}
+
+.year-recap__mark--on {
+  background: #3d9bff;
+}
+
+.year-recap__card--blue .year-recap__mark--on {
+  background: #ffffff;
+}
+
+.year-recap__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.year-recap__spacer {
+  flex: 1;
+}
+
+.year-recap__text-button {
+  padding: 0;
+  background: none;
+  border: none;
+  font: var(--text-small);
+  color: #93a3c6;
+  cursor: pointer;
+}
+
+.year-recap__card--blue .year-recap__text-button {
+  color: #dce8ff;
+}
+
+.year-recap__text-button:hover,
+.year-recap__text-button:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+@keyframes year-recap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-recap__screen {
+    animation: none;
+  }
+}

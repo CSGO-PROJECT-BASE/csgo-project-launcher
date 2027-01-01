@@ -1,0 +1,55 @@
+/* League matches at a set date and time (25 Oct 2026). */
+
+.sched__vs { color: var(--text-muted); }
+
+.sched__when {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sched__status--accepted,
+.sched__status--played { color: var(--success); }
+
+.sched__status--pending { color: var(--warning); }
+
+.sched__status--declined,
+.sched__status--withdrawn,
+.sched__status--called_off,
+.sched__status--missed,
+.sched__status--expired { color: var(--text-muted); }
+
+/* Agreed and on right now: the row the team should act on. */
+.sched--live {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-wash);
+}
+
+.sched--live .sched__status { color: var(--accent-text); font-weight: var(--fw-bold); }
+
+.sched--closed { opacity: 0.7; }
+
+.sched-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.sched-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sched-form__field--wide { flex: 1 1 220px; }
+
+.sched-form__field--wide .field { width: 100%; }
+
+.sched-form__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* The browser draws the date picker's icon; make it readable on the dark page. */
+.sched-form input[type='datetime-local'] { color-scheme: dark; }

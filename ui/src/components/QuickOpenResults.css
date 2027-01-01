@@ -1,0 +1,51 @@
+/* The quick-open results card. Everything structural comes from AfterMatch.css
+   (the overlay, the card, the drop grid); this only widens the card for a
+   long haul and styles what the after-match screen does not have. */
+
+.quick-open-results {
+  max-width: var(--dialog-lg);
+}
+
+.quick-open-results__banner {
+  min-height: 120px;
+  background: linear-gradient(135deg, var(--accent-wash, var(--tint-04)), transparent 70%);
+  border-bottom-color: var(--accent, var(--border));
+}
+
+.quick-open-results .aftermatch__body {
+  overflow-y: auto;
+}
+
+.quick-open-results__failures {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* 18 Oct 2026: the run's most valuable pulls as real item cards (padlock
+   included), five to a row on a wide card. */
+.quick-open-results__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Opened straight from the live screen (20 Oct 2026): the backdrop is
+   already up, so it stays put, and the card fades in while the live card
+   fades out over it. */
+.dialog-overlay--continued { animation: none; }
+
+.quick-open-results--continued {
+  animation: qo-results-in var(--motion-crossfade) var(--ease-out) both;
+}
+
+@keyframes qo-results-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}

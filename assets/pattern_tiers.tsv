@@ -1,0 +1,370 @@
+# CS:GO Project pattern tiers: the T1 to T4 badge on inventory cards.
+# Built from the doc "Rare Skin Patterns and Tiers" (7 Nov 2026) by
+# tools/make_pattern_tiers.py. Every tier is for that one skin only: Tier 1 is
+# the best placement that skin can get. A skin listed here takes its badge
+# from this file only; skins not listed keep the old price based badge.
+#
+# TAB separated, one group per line:
+#   seed   <skin>  <tier>  <label>  <pattern numbers, comma separated>
+#   phase  *       <tier>  <label>  <Doppler phases, comma separated>
+#   wear   <skin>  <tier>  <label>  <lowest wear>-<highest wear, not included>
+# <skin> is the name with no star, StatTrak, Souvenir or wear, e.g. "Karambit | Case Hardened".
+# A pattern number in two groups of one skin keeps the better tier.
+seed	AK-47 | Case Hardened	1	Blue gem	151,179,321,387,661,670,955
+seed	AK-47 | Case Hardened	1	Gold gem	219
+seed	AK-47 | Case Hardened	2	Blue gem	4,13,168,429,592,905
+seed	AK-47 | Case Hardened	2	Gold gem	473
+seed	AK-47 | Case Hardened	3	Blue gem	11,74,82,92,103,112,139,147,172,189,228,236,278,310,322,363,375,426,430,434,442,450,463,497,512,555,690,695,698,708,711,713,721,733,750,760,782,791,823,828,844,849,862,868,887,917,950,961,969,978,996
+seed	AK-47 | Case Hardened	3	Gold gem	538,784
+seed	AK-47 | Case Hardened	4	Blue gem	2,28,32,34,65,73,126,130,169,178,182,194,200,205,209,230,242,248,256,269,296,306,325,341,344,381,397,407,418,420,428,431,447,453,456,458,468,470,479,481,493,494,507,522,525,526,532,541,557,575,577,605,622,627,648,664,681,685,689,694,715,724,770,775,788,795,798,803,809,842,847,872,878,879,888,891,922,927,935,965,985,1000
+seed	AWP | Electric Hive	1	Max blue	23,138,185,262,273,385,436,598,851,853,902
+seed	AWP | Electric Hive	2	Max orange	42,54,96,117,143,253,354,376,384,540,611,697,767,835,894
+seed	AWP | Fade	2	Full fade (100 percent)	359,412,602,649
+seed	AWP | PAW	1	Gas mask	29,97,685,900
+seed	AWP | PAW	1	Gold cat	41,350
+seed	AWP | PAW	1	Gold cat with knife	212,628,737
+seed	AWP | PAW	1	Gold grenade	429,926,954
+seed	AWP | PAW	1	Stoner cat (red eyes)	420,788
+seed	AWP | PAW	2	Gas mask	62,75,120
+seed	AWP | PAW	2	Gold cat	19,35,177,531,581,624,644,675,744
+seed	AWP | PAW	2	Gold cat with knife	84,339,366,472,859,864
+seed	AWP | PAW	2	Gold grenade	3,4,26,38,53,63,73,78,103,122,156,158,163,182,186,216,232,234,247,270,279,307,334,347,411,430,463,467,575,749,819,891,917,952,957,961
+seed	AWP | PAW	2	Stoner cat (red eyes)	187,306
+seed	AWP | PAW	3	Gas mask	2,32,209,291,294,458,492,566,647,916,992
+seed	AWP | PAW	3	Gold cat	138,192,304,321,368,393,480,493,565,741,802,807,895,919,999
+seed	AWP | PAW	3	Gold cat with knife	114,319,322,396,406,509,559,804,830,977
+seed	AWP | POP AWP	1	Blue sus	951
+seed	AWP | POP AWP	1	Checkerboard	8,412,457,493,545,761,780,873,931
+seed	AWP | POP AWP	1	Circle	81,261,389,517,566,993
+seed	AWP | POP AWP	1	Curved rainbow	403,473,602,805,809
+seed	AWP | POP AWP	1	Max white	87,636,651,910,911
+seed	AWP | POP AWP	1	Picasso	126,146,230,344,607,621,649
+seed	AWP | POP AWP	1	Purple sus	209
+seed	AWP | POP AWP	1	Red sus	206,373,826,866
+seed	AWP | POP AWP	1	Straight rainbow	431,491,514,904,960
+seed	AWP | POP AWP	1	Vertical art	93,292,326,341,348,380,520,763
+seed	AWP | POP AWP	1	White sus	201,266,378,747,825,845,981
+seed	AWP | POP AWP	2	Checkerboard	150,448,593,705,736,909,930,958
+seed	AWP | POP AWP	2	Circle	510,829,837,862
+seed	AWP | POP AWP	2	Curved rainbow	252,354,614,656,941,976
+seed	AWP | POP AWP	2	Max white	205,834,856,914
+seed	AWP | POP AWP	2	Vertical art	147,356,428,521,714,742,793,832,874
+seed	AWP | POP AWP	3	Checkerboard	216,337,452,454,590,966,988
+seed	AWP | POP AWP	3	Circle	458,533,654,878
+seed	AWP | POP AWP	3	Curved rainbow	332,372,393,465,631,971
+seed	AWP | POP AWP	3	Max white	46,422,712,824,925
+seed	AWP | POP AWP	3	Vertical art	494,653,664,975
+seed	AWP | Sun in Leo	1	69 on the stock	8,138,277,498
+seed	AWP | Sun in Leo	1	Big centred purple sun	102,187
+seed	AWP | Sun in Leo	1	Small centred sun	976
+seed	AWP | Sun in Leo	1	Triple sun	420,712
+seed	AWP | Sun in Leo	2	69 on the stock	13,39,47,147,155,399,633
+seed	AWP | Sun in Leo	2	Big centred purple sun	82,146,190,255,308,379,457,648,664
+seed	AWP | Sun in Leo	2	Small centred sun	236,263,270,285,307,422,771,817,831,983,998
+seed	AWP | Sun in Leo	2	Triple sun	12,94,142,199,292,402
+seed	Bayonet | Case Hardened	1	Blue gem	151,179,555,592,670
+seed	Bayonet | Case Hardened	2	Blue gem	168,209,228,321,387,661,695,828,955,969
+seed	Bayonet | Case Hardened	3	Blue gem	4,13,82,103,112,137,202,281,325,363,430,493,512,532,537,617,678,710,715,733,750,760,790,791,797,823,844,868,872,887,894,905,922,996
+seed	Bayonet | Case Hardened	3	Gold gem	359,395,848
+seed	Bayonet | Crimson Web	1	Triple web	130,147,347,451,489
+seed	Bayonet | Marble Fade	1	Fire and Ice 1st max	412
+seed	Bayonet | Marble Fade	2	Fire and Ice 2nd max	16,146,241,359,393,541,602,649,688,701
+seed	Bayonet | Marble Fade	2	Fire and Ice 3rd max	152,281,292,344,628,673,743,777,792,994
+seed	Bayonet | Marble Fade	2	Fire and Ice 4th max	48,126,129,332,780,787,874,908,918,923
+seed	Bayonet | Marble Fade	2	Fire and Ice 5th max	182,204,252,457,522,578,652,660,685,705,736,832,988
+seed	Bayonet | Marble Fade	3	Fake Fire and Ice	9,27,90,110,125,183,195,203,232,254,329,351,372,397,404,441,448,459,473,483,537,561,590,626,632,647,710,727,753,756,785,805,809,818,869,909,930,941,962,976,980,989
+seed	Bayonet | Marble Fade	3	Fire and Ice 10th max	28,156,177,238,402,545,546,553,559,589,591,725,764,791,810,844,858,868,972,977
+seed	Bayonet | Marble Fade	3	Fire and Ice 6th max	112,230,340,356,444,452,471,607,621,631,761,773,873,876,982
+seed	Bayonet | Marble Fade	3	Fire and Ice 7th max	8,14,32,58,108,213,233,243,274,405,454,614,653,683,728,732,770,795,803,826,867,949
+seed	Bayonet | Marble Fade	3	Fire and Ice 8th max	5,178,188,202,337,378,406,461,539,696,702,854,966,971
+seed	Bayonet | Marble Fade	3	Fire and Ice 9th max	68,121,149,165,171,206,287,370,493,499,516,637,655,656,672,706,766,817,922,959,997
+seed	Bayonet | Slaughter	1	Diamond and double heart	2,285
+seed	Bayonet | Slaughter	1	Diamond and heart	7,37
+seed	Bayonet | Slaughter	1	Double diamond and heart	90,846
+seed	Bayonet | Slaughter	2	Dogbone	12,19
+seed	Bayonet | Slaughter	3	Butterfly	171
+seed	Bowie Knife | Case Hardened	1	Blue gem	182,398
+seed	Bowie Knife | Case Hardened	2	Blue gem	29,214,358,371,638,652,838
+seed	Bowie Knife | Case Hardened	3	Blue gem	74,147,208,256,282,283,330,335,407,457,494,499,598,629,713,720,721,749,768,782,839,858,868,885,891,902,913,917,919,928,964,965,989
+seed	Bowie Knife | Case Hardened	3	Gold gem	113,599
+seed	Bowie Knife | Crimson Web	1	Triple web	353,624
+seed	Bowie Knife | Slaughter	1	Angel	13,15,24
+seed	Bowie Knife | Slaughter	1	Phoenix	11,26,30
+seed	Bowie Knife | Slaughter	2	Dogbone	93,123
+seed	Bowie Knife | Slaughter	3	Clown face	81,105,199
+seed	Butterfly Knife | Case Hardened	1	Blue gem	29,182,398,494,652,838
+seed	Butterfly Knife | Case Hardened	2	Blue gem	73,147,214,283,330,371,638,721,749,839,868,881,891,917,919
+seed	Butterfly Knife | Case Hardened	3	Blue gem	61,74,92,108,112,130,194,248,256,282,306,335,358,407,411,424,457,458,488,499,510,522,618,629,664,694,702,703,713,720,776,782,798,803,809,811,853,858,902,913,924,928,964,965
+seed	Butterfly Knife | Case Hardened	3	Gold gem	75,599
+seed	Butterfly Knife | Slaughter	1	Heart	734
+seed	Butterfly Knife | Slaughter	2	Phoenix	3,57,91
+seed	Butterfly Knife | Slaughter	3	Butterfly	393
+seed	Butterfly Knife | Slaughter	3	Zebra	39,48,54
+seed	Classic Knife | Case Hardened	1	Blue gem	58,169,316,403,456,577,601,681
+seed	Classic Knife | Case Hardened	2	Blue gem	55,210,281,351,449,585,634,704,922
+seed	Classic Knife | Case Hardened	3	Blue gem	67,103,107,116,157,162,166,170,180,187,202,239,262,269,288,336,345,349,372,374,383,393,417,430,447,496,503,529,533,537,556,583,588,624,628,632,668,715,797,837,850,867,880,887,915,916,954
+seed	Classic Knife | Case Hardened	3	Gold gem	527,943
+seed	Classic Knife | Crimson Web	1	Triple web	107,847
+seed	Classic Knife | Slaughter	1	Angel	52,71,129
+seed	Desert Eagle | Emerald Jörmungandr	1	2 snakes	351,378,691
+seed	Desert Eagle | Emerald Jörmungandr	1	3 snakes	150,377,401,793,822
+seed	Desert Eagle | Emerald Jörmungandr	1	Back snake	127,251,381,525,838,887
+seed	Desert Eagle | Emerald Jörmungandr	1	Grip snake	239,757
+seed	Desert Eagle | Emerald Jörmungandr	1	Hammer heart	34
+seed	Desert Eagle | Emerald Jörmungandr	1	Hammer snake	58,467,626
+seed	Desert Eagle | Emerald Jörmungandr	1	Sticker snake	21,23,166,259,772,774,854
+seed	Desert Eagle | Emerald Jörmungandr	1	Tip snake	221,222,301,712,725,808,847,966
+seed	Desert Eagle | Emerald Jörmungandr	2	2 snakes	256,564,617,723,741
+seed	Desert Eagle | Emerald Jörmungandr	2	3 snakes	235,282,315,380
+seed	Desert Eagle | Emerald Jörmungandr	2	Back snake	91,125,549,717
+seed	Desert Eagle | Emerald Jörmungandr	2	Grip snake	189,337,457,707,852
+seed	Desert Eagle | Emerald Jörmungandr	2	Hammer snake	348,390,954
+seed	Desert Eagle | Emerald Jörmungandr	2	Sticker snake	323,526,541,662,784,890,935
+seed	Desert Eagle | Emerald Jörmungandr	2	Tip snake	200,452,609,713,814,947,967,970
+seed	Desert Eagle | Emerald Jörmungandr	3	2 snakes	393,428,631,689
+seed	Desert Eagle | Emerald Jörmungandr	3	3 snakes	400,580,812
+seed	Desert Eagle | Emerald Jörmungandr	3	Back snake	35,273,292,513,799
+seed	Desert Eagle | Emerald Jörmungandr	3	Grip snake	8,54,94,341,367,408
+seed	Desert Eagle | Emerald Jörmungandr	3	Hammer snake	26,291,952,957
+seed	Desert Eagle | Emerald Jörmungandr	3	Sticker snake	70,140,172,231,596,738
+seed	Desert Eagle | Emerald Jörmungandr	3	Tip snake	46,618,653,745,988
+seed	Desert Eagle | Heat Treated	1	Blue gem	69,148,490,704
+seed	Desert Eagle | Heat Treated	2	Blue gem	16,48,66,67,96,111,117,159,259,263,273,297,308,321,324,341,347,370,426,461,482,517,530,567,587,674,695,723,764,772,781,790,792,843,880,885,904,948,990
+seed	Desert Eagle | Heat Treated	3	Blue gem	109,116,134,158,168,225,288,338,354,356,365,386,406,433,441,483,537,542,592,607,611,651,668,673,696,701,730,743,820,846,856,857,870,876,882,898,900,925,942,946,951,953,970,998
+seed	Desert Eagle | Heat Treated	3	Gold gem	4,6,14,24,37,74,78,79,80,87,102,103,124,132,135,144,167,177,180,181,182,184,205,243,247,248,252,256,264,269,270,277,289,292,301,323,325,334,360,362,367,374,382,392,403,428,432,443,446,466,491,492,495,505,511,527,549,555,558,564,568,577,594,604,608,623,624,629,637,638,645,646,686,692,733,735,738,746,783,798,802,803,813,837,868,887,903,907,911,914,921,923,945,986,994
+seed	Desert Eagle | Heat Treated	3	Purple gem	29,31,33,43,72,85,88,99,104,105,128,133,136,139,140,146,156,172,174,176,189,216,217,249,265,290,293,310,311,322,339,340,343,363,395,404,411,437,449,451,453,458,463,487,496,509,532,550,572,574,598,599,605,606,614,621,627,631,653,666,667,672,683,707,710,717,727,734,740,750,766,778,795,800,804,806,811,815,816,817,839,842,848,849,850,862,877,891,913,926,927,944,952,969,971,989
+seed	Falchion Knife | Case Hardened	1	Blue gem	112,130,182,283,371,398,494,638,749,838,868,891,917
+seed	Falchion Knife | Case Hardened	2	Blue gem	38,61,73,116,194,214,282,330,335,488,510,522,547,575,630,631,652,664,694,721,770,798,803,809,841,881,885,902,919,964,989
+seed	Falchion Knife | Case Hardened	3	Blue gem	29,42,74,92,256,262,269,273,322,334,375,407,411,414,426,453,499,528,598,618,642,702,713,717,768,776,808,811,823,839,844,846,853,854,858,893,905,913,916,924,928,965
+seed	Falchion Knife | Case Hardened	3	Gold gem	279,386,926
+seed	Falchion Knife | Slaughter	1	Diamond	302
+seed	Falchion Knife | Slaughter	2	Zebra	25,32,39
+seed	Five-SeveN | Case Hardened	1	Blue gem	278,363,670,690,768,868
+seed	Five-SeveN | Case Hardened	2	Blue gem	13,103,126,151,273,321,344,387,396,434,468,555,557,592,661,770,823,844,872,879,905,927,955
+seed	Five-SeveN | Case Hardened	3	Blue gem	4,14,61,112,168,174,179,180,187,189,215,262,325,333,381,383,413,414,426,428,429,430,447,456,497,512,526,532,577,627,628,632,648,685,689,700,715,724,750,791,795,809,828,849,862,874,887,888,902,922,935,948,969,985
+seed	Five-SeveN | Case Hardened	4	Blue gem	9,28,29,55,67,74,81,82,87,92,101,121,122,136,137,147,148,149,159,169,172,182,193,198,200,203,208,209,214,227,235,236,242,249,261,286,310,316,319,322,332,349,358,371,372,389,390,397,398,407,436,442,450,453,459,463,466,470,499,500,508,515,525,528,531,547,558,571,575,588,589,598,612,630,631,635,638,642,643,645,647,658,667,681,702,713,720,723,733,743,749,753,760,782,788,797,808,814,833,838,839,841,843,846,853,854,877,878,889,919,921,924,938,961,964,970,975,979,989
+seed	Five-SeveN | Heat Treated	1	Blue gem	48,67,111,148,159,259,263,273,297,308,321,341,347,426,461,482,517,530,567,704,723,790,792,843,885,904,948,990
+seed	Five-SeveN | Heat Treated	2	Blue gem	16,66,69,96,117,324,332,356,370,386,406,441,483,490,542,587,651,674,695,764,772,781,820,856,880,882,953
+seed	Five-SeveN | Heat Treated	3	Blue gem	109,116,158,168,225,288,354,364,365,433,537,592,607,611,668,673,696,730,846,876,900,942,951,998
+seed	Five-SeveN | Heat Treated	3	Purple gem	31,33,35,43,72,86,91,99,104,105,133,136,140,146,172,174,176,206,213,215,216,217,242,249,254,265,287,293,310,339,363,437,446,487,509,528,529,535,548,550,572,582,598,605,627,653,666,667,672,683,707,710,713,727,740,766,768,778,795,806,811,842,848,862,896,926,927,938,944,952,969,985,989
+seed	Five-SeveN | Heat Treated	4	Blue gem	7,44,113,114,120,134,142,202,316,338,375,402,430,481,510,524,525,562,591,649,701,721,752,826,857,870,898,946,964,970
+seed	Five-SeveN | Kami	1	Kami face	662,909
+seed	Five-SeveN | Kami	2	Kami face	376,403,411,452,459,462,479,487,534,537,570,628,631,657,673,700,840,878,887,906,932,988
+seed	Five-SeveN | Nightshade	1	Heart shape on the back	708
+seed	Flip Knife | Case Hardened	1	Blue gem	151,321,555,592,661,670
+seed	Flip Knife | Case Hardened	2	Blue gem	103,168,179,363,387,750,760,823,828,844,868,955,969
+seed	Flip Knife | Case Hardened	3	Blue gem	4,13,28,112,137,169,189,209,228,278,325,429,430,456,479,526,532,577,628,681,689,690,695,715,733,768,770,791,872,878,879,887,905,922,961,996
+seed	Flip Knife | Case Hardened	3	Gold gem	731
+seed	Flip Knife | Marble Fade	1	Fire and Ice 1st max	412
+seed	Flip Knife | Marble Fade	2	Fire and Ice 2nd max	16,146,241,359,393,541,602,649,688,701
+seed	Flip Knife | Marble Fade	2	Fire and Ice 3rd max	152,281,292,344,628,673,743,777,792,994
+seed	Flip Knife | Marble Fade	2	Fire and Ice 4th max	48,126,129,332,780,787,874,908,918,923
+seed	Flip Knife | Marble Fade	2	Fire and Ice 5th max	182,204,252,457,522,578,652,660,685,705,736,832,988
+seed	Flip Knife | Marble Fade	3	Fake Fire and Ice	9,27,90,110,125,183,195,203,232,254,329,351,372,397,404,441,448,459,473,483,537,561,590,626,632,647,710,727,753,756,785,805,809,818,869,909,930,941,962,976,980,989
+seed	Flip Knife | Marble Fade	3	Fire and Ice 10th max	28,156,177,238,402,545,546,553,559,589,591,725,764,791,810,844,858,868,972,977
+seed	Flip Knife | Marble Fade	3	Fire and Ice 6th max	112,230,340,356,444,452,471,607,621,631,761,773,873,876,982
+seed	Flip Knife | Marble Fade	3	Fire and Ice 7th max	8,14,32,58,108,213,233,243,274,405,454,614,653,683,728,732,770,795,803,826,867,949
+seed	Flip Knife | Marble Fade	3	Fire and Ice 8th max	5,178,188,202,337,378,406,461,539,696,702,854,966,971
+seed	Flip Knife | Marble Fade	3	Fire and Ice 9th max	68,121,149,165,171,206,287,370,493,499,516,637,655,656,672,706,766,817,922,959,997
+seed	Flip Knife | Slaughter	1	Diamond	2
+seed	Flip Knife | Slaughter	1	Diamond and heart	483
+seed	Galil AR | Kami	1	Kami face	234,411,620,761,888,983
+seed	Galil AR | Kami	2	Kami face	120,248,505,542,702,721,868,903
+seed	Galil AR | Kami	3	Kami face	130,152,282,300,306,494,576,638,777
+seed	Galil AR | Phoenix Blacklight	1	Phoenix on the body	289,419,432,619,729,755,963,978
+seed	Galil AR | Phoenix Blacklight	1	Two full phoenix heads	819
+seed	Galil AR | Phoenix Blacklight	2	Phoenix on the grip	169,303,475,573,643,893
+seed	Galil AR | Sandstorm	1	Purple	178,583,739,761
+seed	Galil AR | Sandstorm	1	Tan	774,783,786
+seed	Galil AR | Sandstorm	1	White	352,449,555,873
+seed	Glock-18 | Fade	2	Full fade (100 percent)	575,636,763,897
+seed	Glock-18 | Grinder	1	All black top, looks like an AK-47 Slate	916
+seed	Glock-18 | Moonrise	1	Centre star	58,59,66,90,102,224,601,628,694,706,837,864
+seed	Glock-18 | Moonrise	2	Back star	31,38,95,121,281,355,385,484,617,630,667,737,913
+seed	Glock-18 | Moonrise	2	Front star	19,109,142,165,194,237,302,403,475,487,509,800,958
+seed	Gut Knife | Case Hardened	1	Blue gem	60,125,567,962
+seed	Gut Knife | Case Hardened	2	Blue gem	140,165,171,215,232,384,591,644,723,724,756,799,870,939,974,977,997
+seed	Gut Knife | Case Hardened	3	Blue gem	40,50,66,86,175,218,245,350,388,477,540,552,662,691,729,730,785,806,836,953,971
+seed	Gut Knife | Case Hardened	3	Gold gem	837
+seed	Gut Knife | Crimson Web	1	Triple web	100,163,339,359,765
+seed	Gut Knife | Marble Fade	1	Fire and Ice 1st max	412
+seed	Gut Knife | Marble Fade	2	Fire and Ice 2nd max	16,146,241,359,393,541,602,649,688,701
+seed	Gut Knife | Marble Fade	2	Fire and Ice 3rd max	152,281,292,344,628,673,743,777,792,994
+seed	Gut Knife | Marble Fade	2	Fire and Ice 4th max	48,126,129,332,780,787,874,908,918,923
+seed	Gut Knife | Marble Fade	2	Fire and Ice 5th max	182,204,252,457,522,578,652,660,685,705,736,832,988
+seed	Gut Knife | Marble Fade	3	Fake Fire and Ice	9,27,90,110,125,183,195,203,232,254,329,351,372,397,404,441,448,459,473,483,537,561,590,626,632,647,710,727,753,756,785,805,809,818,869,909,930,941,962,976,980,989
+seed	Gut Knife | Marble Fade	3	Fire and Ice 10th max	28,156,177,238,402,545,546,553,559,589,591,725,764,791,810,844,858,868,972,977
+seed	Gut Knife | Marble Fade	3	Fire and Ice 6th max	112,230,340,356,444,452,471,607,621,631,761,773,873,876,982
+seed	Gut Knife | Marble Fade	3	Fire and Ice 7th max	8,14,32,58,108,213,233,243,274,405,454,614,653,683,728,732,770,795,803,826,867,949
+seed	Gut Knife | Marble Fade	3	Fire and Ice 8th max	5,178,188,202,337,378,406,461,539,696,702,854,966,971
+seed	Gut Knife | Marble Fade	3	Fire and Ice 9th max	68,121,149,165,171,206,287,370,493,499,516,637,655,656,672,706,766,817,922,959,997
+seed	Hand Wraps | Overprint	1	Arrow	52,122,162,307,308,658,679,891,892
+seed	Hand Wraps | Overprint	1	Flower	60,117,118,127,196,197,292,295,313,361,362,774,786,850,857,879
+seed	Hand Wraps | Overprint	1	Polygon	64,341,427,544,564,611,641,671,806,807,810
+seed	Hand Wraps | Overprint	1	Polygon and arrow together	25,42,53,63,163,192,303,309,381,428,429,485,494,517,545,590,715,733,805,819,843,887,975
+seed	Hand Wraps | Overprint	2	Arrow	92,161,183,441,462,954
+seed	Hand Wraps | Overprint	2	Polygon	33,133,187,251,367,602,623,788,815,919,924,937,945
+seed	Hand Wraps | Overprint	3	Arrow	37,71,81,182,237,288,289,402,463,841,875,916,952
+seed	Hand Wraps | Overprint	3	Polygon	148,224,348,675,789,869,877
+seed	Huntsman Knife | Case Hardened	1	Blue gem	29,618,652,721
+seed	Huntsman Knife | Case Hardened	2	Blue gem	112,130,248,283,306,371,494,505,575,576,638,702,770,798,838,881,891,917
+seed	Huntsman Knife | Case Hardened	3	Blue gem	34,56,61,72,73,108,147,153,182,255,330,428,458,488,497,510,609,629,631,703,707,741,749,839,844,858,867,868,919,927
+seed	Huntsman Knife | Case Hardened	3	Gold gem	41,759
+seed	Huntsman Knife | Crimson Web	1	Triple web	169,532,934
+seed	Huntsman Knife | Slaughter	1	Clown face	1,18,78
+seed	Hydra Gloves | Case Hardened	1	Blue gem	221,310,399,505,829
+seed	Hydra Gloves | Case Hardened	2	Blue gem	31,71,79,113,116,119,179,184,240,282,294,314,348,392,442,483,562,566,608,834,932,941
+seed	Hydra Gloves | Case Hardened	3	Blue gem	2,5,9,17,18,25,28,75,95,133,143,155,175,198,297,319,327,369,461,500,524,575,584,601,612,656,706,746,779,791,804,814,818,836,867,882,922,931,974,975,988
+seed	Karambit | Case Hardened	1	Blue gem	73,269,321,387,442,507,776,853,902,955
+seed	Karambit | Case Hardened	2	Blue gem	4,74,82,130,179,182,273,282,341,375,377,453,470,494,510,541,661,664,670,698,713,721,798,809,823,828,838,868,891,905,917
+seed	Karambit | Case Hardened	3	Blue gem	11,20,30,34,92,112,139,202,236,256,262,283,306,310,322,330,371,398,407,420,429,463,515,522,555,575,580,598,631,632,638,711,770,782,803,811,841,844,856,888,914,916,919,965,989
+seed	Karambit | Case Hardened	3	Gold gem	231,388,896,939
+seed	Karambit | Case Hardened	4	Blue gem	25,28,32,38,103,106,116,138,151,152,177,185,187,194,244,259,265,278,284,286,323,325,334,335,363,381,401,405,418,424,426,432,434,450,468,490,497,499,509,588,595,615,622,643,652,655,689,690,694,695,708,727,749,775,791,793,797,800,839,849,852,875,879,913,928,935,942,945,953,961,974,985
+seed	Karambit | Crimson Web	1	Centred web	10,21,59,60,86,92,112,148,162,172,189,235,251,257,309,310,324,334,377,390,411,453,460,461,515,526,532,571,629,689,779,786,803,813,842,904,911,958,964,977,983
+seed	Karambit | Crimson Web	2	Centred web	16,17,19,22,30,32,40,43,48,52,54,113,117,123,125,133,215,231,233,242,245,379,388,397,412,421,423,464,485,506,520,544,550,614,619,627,662,687,699,716,718,723,724,740,746,815,818,821,832,914,932,934,940,948,962,965
+seed	Karambit | Crimson Web	3	Centred web	3,5,20,33,41,44,46,55,57,70,85,99,107,110,111,246,252,255,263,266,273,275,281,284,288,498,501,503,504,511,512,513,886
+seed	Karambit | Fade	2	Full fade (100 percent)	412
+seed	Karambit | Marble Fade	1	Fire and Ice 1st max	412
+seed	Karambit | Marble Fade	2	Fire and Ice 2nd max	16,146,241,359,393,541,602,649,688,701
+seed	Karambit | Marble Fade	2	Fire and Ice 3rd max	152,281,292,344,628,673,743,777,792,994
+seed	Karambit | Marble Fade	2	Fire and Ice 4th max	48,126,129,332,780,787,874,908,918,923
+seed	Karambit | Marble Fade	2	Fire and Ice 5th max	182,204,252,457,522,578,652,660,685,705,736,832,988
+seed	Karambit | Marble Fade	3	Fake Fire and Ice	9,27,90,110,125,183,195,203,232,254,329,351,372,397,404,441,448,459,473,483,537,561,590,626,632,647,710,727,753,756,785,805,809,818,869,909,930,941,962,976,980,989
+seed	Karambit | Marble Fade	3	Fire and Ice 10th max	28,156,177,238,402,545,546,553,559,589,591,725,764,791,810,844,858,868,972,977
+seed	Karambit | Marble Fade	3	Fire and Ice 6th max	112,230,340,356,444,452,471,607,621,631,761,773,873,876,982
+seed	Karambit | Marble Fade	3	Fire and Ice 7th max	8,14,32,58,108,213,233,243,274,405,454,614,653,683,728,732,770,795,803,826,867,949
+seed	Karambit | Marble Fade	3	Fire and Ice 8th max	5,178,188,202,337,378,406,461,539,696,702,854,966,971
+seed	Karambit | Marble Fade	3	Fire and Ice 9th max	68,121,149,165,171,206,287,370,493,499,516,637,655,656,672,706,766,817,922,959,997
+seed	Karambit | Slaughter	1	Diamond	986,997
+seed	Karambit | Slaughter	1	Heart	147
+seed	Karambit | Slaughter	2	Kitty	212,864
+seed	Kukri Knife | Case Hardened	1	Blue gem	112,494,575,618,652,770,838,844,868,891,917
+seed	Kukri Knife | Case Hardened	2	Blue gem	38,61,130,182,283,330,371,468,510,629,631,638,664,702,721,798,841,881
+seed	Kukri Knife | Case Hardened	3	Blue gem	14,29,34,73,74,92,116,194,248,256,262,273,282,306,334,335,347,375,398,411,414,426,442,453,488,499,505,522,528,547,576,612,630,643,657,694,698,708,711,713,749,768,776,788,808,809,811,823,853,854,858,883,885,902,916,919,961,985,989
+seed	M9 Bayonet | Case Hardened	1	Blue gem	417,601
+seed	M9 Bayonet | Case Hardened	2	Blue gem	58,349,403,406,503,523
+seed	M9 Bayonet | Case Hardened	3	Blue gem	59,107,113,150,202,224,239,281,345,346,430,449,585,610,698,715,750,837,897,915,959
+seed	M9 Bayonet | Case Hardened	3	Gold gem	471,739,787
+seed	M9 Bayonet | Crimson Web	1	Triple web	333,411,469,553,651
+seed	M9 Bayonet | Slaughter	1	Heart	55
+seed	M9 Bayonet | Slaughter	2	Angel	9,25,33
+seed	M9 Bayonet | Slaughter	2	Phoenix	3,35,210
+seed	M9 Bayonet | Slaughter	3	Clown face	133,189
+seed	M9 Bayonet | Slaughter	3	Zebra	211,214,228
+seed	MAC-10 | Case Hardened	1	Blue gem	114,239,349,406,503,667
+seed	MAC-10 | Case Hardened	2	Blue gem	295,313,609,807,904
+seed	MAC-10 | Case Hardened	3	Blue gem	285,292,293
+seed	MAC-10 | Last Dive	1	Skull in the centre	386
+seed	MP5-SD | Lab Rats	1	Red rat on the handguard	55,361,404,510,514,552,570,572,771,777,835,939,990
+seed	MP5-SD | Lab Rats	2	Mama rat on the handguard	103,115,124,182,234,334,360,403,447,463,467,546,577,598,605,773,952
+seed	MP5-SD | Lab Rats	2	Red rat above the trigger	44,343,450,471,625,640,736
+seed	MP5-SD | Lab Rats	3	Mama rat on the silencer	87,95,135,194,320,409,694,758,913,983,984
+seed	MP5-SD | Lab Rats	3	Red rat on the left handguard	66,104,119,255,298,379,519,558,706,899
+seed	MP5-SD | Lab Rats	3	Red rat on the silencer	133,174,297,310,424,479,554,590,616,689,845,927,979
+seed	MP5-SD | Lab Rats	4	Red fade	59,212,237,369,446,462,740,797,800,859,864
+seed	MP7 | Amberline	1	All gold	46,47,101,135,152,193,308,379,392,397,483,608,639,643,842,855,882,899,914
+seed	MP7 | Amberline	1	All white	26,41,63,78,130,148,158,164,182,209,234,269,286,296,337,350,382,423,435,526,543,553,581,613,644,705,731,773,890,917,959
+seed	MP7 | Amberline	2	All gold	10,87,118,119,132,161,189,205,218,255,257,274,276,301,309,404,405,408,409,416,445,452,477,498,504,512,517,519,552,556,558,597,609,618,649,665,669,680,697,711,718,726,727,730,745,758,777,804,808,826,850,852,856,875,927,940,953,983,984,985,998
+seed	MP7 | Amberline	2	All white	35,53,83,106,175,177,210,251,270,317,334,390,410,442,469,474,494,603,650,666,776,891
+seed	MP7 | Amberline	3	All white	20,50,80,115,163,318,353,354,368,380,387,393,401,431,451,493,507,524,535,538,546,576,598,605,624,674,678,698,749,751,752,756,778,793,798,870,915,935,955,969,982
+seed	MP7 | Amberline	3	White and gold	6,16,28,32,144,146,154,166,176,184,242,264,293,314,341,348,351,364,373,389,440,453,455,456,473,528,557,574,584,640,645,658,820,848,908,916,941,976,992
+seed	Navaja Knife | Case Hardened	1	Blue gem	74,182,273,371,398,401,407,638,713,720,749,838,839,919
+seed	Navaja Knife | Case Hardened	2	Blue gem	30,139,282,283,321,322,332,335,358,420,424,453,463,515,598,632,635,773,782,797,798,809,811,877,891,902,913,917,928,965,975,989
+seed	Navaja Knife | Case Hardened	3	Blue gem	29,67,73,92,136,185,194,214,256,265,269,284,330,341,377,387,418,460,466,490,494,499,507,510,522,615,630,642,655,664,694,727,776,793,808,846,847,853,868,884,889,905,942,974
+seed	Navaja Knife | Case Hardened	3	Gold gem	36
+seed	Navaja Knife | Slaughter	1	Dogbone	132,880
+seed	Nomad Knife | Case Hardened	1	Blue gem	55,169,187,316,403,447,456,577,628,681,704,850,922
+seed	Nomad Knife | Case Hardened	2	Blue gem	13,14,166,180,210,262,281,336,351,383,429,442,496,529,556,583,588,634,668,698,700,797,872,880,916
+seed	Nomad Knife | Case Hardened	3	Blue gem	10,58,67,91,103,151,168,170,179,202,212,227,235,239,286,294,325,345,363,372,387,393,449,516,525,533,547,558,585,624,632,640,648,719,723,750,776,818,828,853,879,887,902,915,935,954,955
+seed	Nomad Knife | Case Hardened	3	Gold gem	39,263,912
+seed	P2000 | Acid Etched	1	Smiley face on the back	782
+seed	P2000 | Granite Marbleized	1	Hamster face on the back	125
+seed	Paracord Knife | Case Hardened	1	Blue gem	58,169,316,403,456,577,681
+seed	Paracord Knife | Case Hardened	2	Blue gem	55,180,239,281,345,351,447,449,583,585,601,634,668,704,922
+seed	Paracord Knife | Case Hardened	3	Blue gem	67,88,103,116,157,166,170,176,187,202,210,262,269,288,336,349,372,374,383,417,430,496,503,507,525,529,533,556,588,628,632,669,797,812,837,850,880,887,899,915,916,954,959
+seed	Paracord Knife | Case Hardened	3	Gold gem	521,927
+seed	Shadow Daggers | Case Hardened	1	Blue gem	56,417,505,609,866
+seed	Shadow Daggers | Case Hardened	2	Blue gem	176,576,657,707,771,830
+seed	Shadow Daggers | Case Hardened	3	Blue gem	602
+seed	Skeleton Knife | Case Hardened	1	Blue gem	58,169,316,403,456,577,681
+seed	Skeleton Knife | Case Hardened	2	Blue gem	55,180,210,262,281,345,351,447,449,556,583,668,704,850,880,922
+seed	Skeleton Knife | Case Hardened	3	Blue gem	14,67,103,116,157,166,170,187,202,239,294,336,372,383,429,442,496,503,516,525,529,533,547,585,588,601,624,628,632,634,698,700,797,837,915,916,954
+seed	Skeleton Knife | Case Hardened	3	Gold gem	834,914,943
+seed	Specialist Gloves | Crimson Kimono	1	Max red	458,515,559,560,684,692,699,932
+seed	Specialist Gloves | Crimson Kimono	2	Max red	6,79,80,115,208,215,241,290,330,385,402,491,498,698,721,753,841,842,866,958,968
+seed	Specialist Gloves | Crimson Kimono	3	Max grey	117,118,127,197,221,230,292,295,298,313,361,417,449,583,705,713,738,760,771,777,786,795,812,813,817,850,879,896,921,989,990
+seed	Specialist Gloves | Crimson Kimono	3	Max red	26,37,52,81,91,92,102,129,130,147,152,155,182,183,184,205,209,224,232,233,285,305,317,329,357,394,447,467,497,516,576,587,591,592,655,656,679,731,875,881,891,892,916,930,931,952,953,954,957,973
+seed	Specialist Gloves | Crimson Kimono	4	Max red	1,2,3,32,36,45,62,67,71,78,90,101,122,123,151,161,162,185,228,237,257,279,288,306,307,333,334,335,347,410,440,441,442,461,462,463,556,575,577,590,601,602,613,647,657,658,732,742,748,789,797,845,914,915,923,924,925,955,956,979,985,996
+seed	Specialist Gloves | Crimson Kimono	5	Max red	24,25,47,68,72,121,164,167,168,186,187,207,212,236,250,251,260,269,280,289,324,325,339,348,365,381,397,466,485,527,545,553,598,646,663,680,686,709,715,718,726,727,728,749,754,788,848,885,893,906,926,933,937,940,945,976,977,978,995
+seed	Stiletto Knife | Case Hardened	1	Blue gem	182,494,713
+seed	Stiletto Knife | Case Hardened	2	Blue gem	74,92,112,139,321,322,398,407,453,664,721,798,838,868,891,905,917,965
+seed	Stiletto Knife | Case Hardened	3	Blue gem	11,29,73,82,130,147,194,208,214,242,244,248,256,269,273,278,282,283,330,332,335,341,358,371,375,387,420,442,463,470,507,510,522,632,638,670,694,720,749,770,776,782,788,803,809,811,839,842,846,853,913,919,928,964
+seed	Stiletto Knife | Case Hardened	3	Gold gem	268,895
+seed	Survival Knife | Case Hardened	1	Blue gem	58,169,281,316,403,456,577,681,704
+seed	Survival Knife | Case Hardened	2	Blue gem	55,180,210,351,447,449,556,583,585,601,628,634,668,850,880,922
+seed	Survival Knife | Case Hardened	3	Blue gem	67,103,157,162,166,170,179,187,202,239,262,286,288,336,345,349,372,383,387,393,429,430,496,516,529,533,588,624,632,698,700,797,812,837,867,872,887,915,916,954
+seed	Survival Knife | Case Hardened	3	Gold gem	159,927
+seed	Talon Knife | Case Hardened	1	Blue gem	10,55,180,222,241,316,528,602,837,899,923
+seed	Talon Knife | Case Hardened	2	Blue gem	3,14,56,80,114,116,170,176,185,199,283,299,311,345,351,357,365,379,468,501,506,570,576,583,609,657,707,805,807,819,866
+seed	Talon Knife | Case Hardened	3	Blue gem	18,19,46,58,95,111,130,137,186,203,291,328,367,374,456,473,488,491,505,516,533,599,621,658,660,669,693,749,761,798,815,830,873,883,891,941,960,976
+seed	Talon Knife | Case Hardened	3	Gold gem	119,757,802,834,852,895,993
+seed	UMP-45 | Minotaur's Labyrinth	1	Minotaur near the centre	9,256
+seed	Ursus Knife | Case Hardened	1	Blue gem	112,494,575,618,652,770
+seed	Ursus Knife | Case Hardened	2	Blue gem	130,283,330,371,468,510,629,702,721,798,838,844,868,881,891,917
+seed	Ursus Knife | Case Hardened	3	Blue gem	14,38,56,61,73,108,116,182,188,248,256,282,306,334,347,375,411,414,426,442,488,497,505,522,528,547,576,612,630,631,638,643,657,658,664,694,749,776,808,811,823,841,853,854,858,883,902,916,919,961,985,989
+seed	Ursus Knife | Case Hardened	3	Gold gem	425
+seed	Ursus Knife | Crimson Web	1	Triple web	35
+seed	XM1014 | XOXO	1	Berry	66,274,393,606,671
+seed	XM1014 | XOXO	1	Black sign	204,330,733
+seed	XM1014 | XOXO	1	Black smiley	110,498,549,637
+seed	XM1014 | XOXO	1	Burn It Down	320,369
+seed	XM1014 | XOXO	1	Cyan glyph	242,398,623,755,970
+seed	XM1014 | XOXO	1	Life	200,509,896
+seed	XM1014 | XOXO	1	Live Your Life	94,301,347,764,992
+seed	XM1014 | XOXO	1	Mohawk	289,475,519,737
+seed	XM1014 | XOXO	1	Orange sign	522,626
+seed	XM1014 | XOXO	1	Pink mesh	16,51,218,372,443
+seed	XM1014 | XOXO	1	Pink smiley	65,326,643
+seed	XM1014 | XOXO	1	Skull	178,579,766
+seed	XM1014 | XOXO	1	Smoothie	1,618,873,915
+seed	XM1014 | XOXO	1	XXX	31,394,511,684,814
+seed	XM1014 | XOXO	1	Yeah Right	652,775,919
+seed	XM1014 | XOXO	2	Berry	68,112,142,237
+seed	XM1014 | XOXO	2	Black sign	4,593
+seed	XM1014 | XOXO	2	Black smiley	467,541,645,773
+seed	XM1014 | XOXO	2	Burn It Down	345,357,822
+seed	XM1014 | XOXO	2	Cyan glyph	244,267,476
+seed	XM1014 | XOXO	2	Live Your Life	19,83,492
+seed	XM1014 | XOXO	2	Mohawk	311,617
+seed	XM1014 | XOXO	2	Orange sign	512,654
+seed	XM1014 | XOXO	2	Pink mesh	220,255,282,569,977
+seed	XM1014 | XOXO	2	Pink smiley	659,833
+seed	XM1014 | XOXO	2	Skull	135,225,547,818,864
+seed	XM1014 | XOXO	2	Smoothie	34,61,401,763,781
+seed	XM1014 | XOXO	2	XXX	532,702,713,791
+seed	XM1014 | XOXO	2	Yeah Right	235,328
+seed	XM1014 | XOXO	3	Berry	415,494,975
+seed	XM1014 | XOXO	3	Black sign	636,726
+seed	XM1014 | XOXO	3	Black smiley	42,234,316,395,422
+seed	XM1014 | XOXO	3	COX graffiti	558,948
+seed	XM1014 | XOXO	3	Cyan glyph	166,171,567,806,942
+seed	XM1014 | XOXO	3	JVC graffiti	101,560
+seed	XM1014 | XOXO	3	Live Your Life	107,111,575,740,841
+seed	XM1014 | XOXO	3	Mohawk	784,935
+seed	XM1014 | XOXO	3	PUNK graffiti	352,697,708,926
+seed	XM1014 | XOXO	3	Pink mesh	81,280,313,711,730
+seed	XM1014 | XOXO	3	Pink smiley	323
+seed	XM1014 | XOXO	3	SMILE graffiti	413,463,631
+seed	XM1014 | XOXO	3	Skull	7,307,526,546,573
+seed	XM1014 | XOXO	3	Smoothie	160,306,801,820,885
+seed	XM1014 | XOXO	3	TOX graffiti	701
+seed	XM1014 | XOXO	3	W graffiti	297,373,723,792
+seed	XM1014 | XOXO	3	XXX	471,497,736,798
+seed	XM1014 | XOXO	3	Yeah Right	99,250
+phase	*	1	Gem	Sapphire,Ruby,Black Pearl,Emerald
+phase	*	3	Phase 2 or 4	Phase 2,Phase 4
+phase	*	4	Phase 1 or 3	Phase 1,Phase 3
+wear	AWP | Asiimov	1	Blackiimov	0.98-1.00
+wear	AWP | Asiimov	2	Blackiimov	0.95-0.98
+wear	AWP | Asiimov	3	Blackiimov	0.90-0.95
+wear	AWP | Asiimov	4	Pseudo Blackiimov	0.85-0.90

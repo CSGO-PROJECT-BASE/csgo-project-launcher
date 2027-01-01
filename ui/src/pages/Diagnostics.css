@@ -1,0 +1,82 @@
+/* The looks of Diagnostics.tsx. */
+
+.diag { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; }
+
+.diag__row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.diag__row dt { margin: 0; }
+.diag__row dd { margin: 0; font: var(--text-small); color: var(--text-primary); }
+
+.diag__value--success { color: var(--success); }
+.diag__value--warning { color: var(--warning); }
+.diag__value--muted { color: var(--text-muted); }
+
+.diag__detail { color: var(--text-secondary); }
+
+
+/* Build stamps and URLs are read character by character, not scanned — the
+   mono face stops a lowercase l and a 1 looking alike in a bug report. */
+.diag__value--mono {
+  font: var(--text-code);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Long values (URLs, error text) wrap; baseline alignment would drag the
+   label down to the last line, so those rows align to the top instead. */
+.diag__row--wide { align-items: start; }
+
+/* --- Stage 9 measurement tables ------------------------------------------ */
+
+.diag__scroll { overflow-x: auto; margin-top: var(--space-4); }
+
+.diag__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.diag__table th {
+  text-align: end;
+  font: var(--text-label);
+  color: var(--text-overline);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  padding: 0 var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--divider);
+}
+
+.diag__table th:first-child,
+.diag__table td:first-child { text-align: start; }
+
+.diag__table td {
+  text-align: end;
+  color: var(--text-secondary);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.diag__table-name {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.diag__failures { color: var(--error); font-family: var(--font-ui); }
+
+/* The Backend row carries a control as well as a value, so it lays out as a
+   row rather than as plain text. --wide gives it the full column; this puts
+   the button at the far end of it. */
+.diag__backend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}

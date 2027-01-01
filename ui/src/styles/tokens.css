@@ -1,0 +1,289 @@
+/* ---------------------------------------------------------------------------
+ * Design tokens — R2 "Tighten + CS:GO detail" (20 Oct 2026).
+ *
+ * The launcher keeps its navy surfaces, its blue accent and its rounded
+ * panels. What changed :
+ *   - every value a stylesheet uses now comes from here; stylelint
+ *     (ui/stylelint.config.mjs) refuses raw colours, sizes, radii, shadows,
+ *     durations and z-indexes anywhere else;
+ *   - text tiers pass WCAG AA on every surface;
+ *   - rarity and quality colours are the game's own (items_game.txt);
+ *   - motion follows Panorama: 0.25 s ease-in-out for state changes;
+ *   - reading text is Sofia Sans, headings stay Fraunces Soft.
+ *
+ * Every name the launcher used before is kept, so no var() had to change
+ * meaning; new names are additions.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* --- Surfaces ----------------------------------------------------------- */
+  --bg-primary: #0b0e13;
+  --bg-secondary: #11161e;
+  --surface: #141a23;
+  --surface-elevated: #1a212c;
+  --surface-hover: #1f2733;
+  /* The game's item well: a soft grey-blue lamp behind the weapon. */
+  --item-well: radial-gradient(circle at 50% 45%, #2a3242, #141a23);
+
+  /* --- Lines -------------------------------------------------------------- */
+  --border: #232b36;
+  --divider: #1c232d;
+  --rule: #1c232d;
+  --line-control: #2f3a4a;
+  --line-hairline: rgba(255, 255, 255, 0.07);
+
+  /* --- Accent ------------------------------------------------------------- */
+  --accent: #4e82ff;            /* marks, selection, focus */
+  --accent-hover: #6394ff;
+  --accent-active: #3f73f0;
+  --accent-wash: #18243c;
+  --accent-border: #2f4c8c;
+  --accent-fill: #3a6ae6;       /* filled buttons: white text 4.8:1 */
+  --accent-fill-hover: #3565de;
+  --accent-text: #7aa2ff;       /* the accent used as text: 7.0:1 */
+  --focus-ring: #7aa2ff;
+  --go-fill: #2e8b4a;           /* the game's green ACCEPT: white text 4.3:1 at 18 px bold */
+  --go-fill-hover: #278443;
+
+  /* --- Text --------------------------------------------------------------- */
+  --text-primary: #f2f5f9;
+  --text-secondary: #b4bdcc;    /* 9.2:1 on --surface */
+  --text-muted: #8a95a8;        /* 5.8:1 (was #6d7889, 3.9:1) */
+  --text-disabled: #5c6676;
+  --text-overline: #8b97b0;     /* 6.0:1 (was 4.4:1 at 11 px) */
+  --text-on-accent: #ffffff;
+  --text-on-light: #0b0e13;     /* text on the gold / white chips */
+
+  /* --- Status ------------------------------------------------------------- */
+  --success: #3bcb73;
+  --success-wash: #12281d;
+  --success-line: #1f5b3a;
+  --warning: #f5b74e;
+  --warning-wash: #2e2414;
+  --error: #e34b57;
+  --error-text: #ff8a93;
+  --error-wash: #2a1a1f;
+  --error-line: #5a2a30;
+  --info: #50b4ff;
+  --window-close: #c42b1c;      /* Windows' own close-button red */
+
+  /* --- Grenades on the match radar (one colour per type) ------------------ */
+  --nade-flash: #f3f0d2;
+  --nade-smoke: #9aa6b8;
+  --nade-fire: #f08a3c;
+  --nade-he: #e34b57;
+
+  /* --- Rarity: the game's own (items_game.txt "colors") -------------------- */
+  --rarity-consumer: #b0c3d9;
+  --rarity-industrial: #5e98d9;
+  --rarity-milspec: #4b69ff;
+  --rarity-restricted: #8847ff;
+  --rarity-classified: #d32ce6;
+  --rarity-covert: #eb4b4b;
+  --rarity-contraband: #e4ae39;
+  --rarity-gold: #ffd700;
+  /* The same grades used AS TEXT, lifted just far enough for 4.5:1. */
+  --rarity-milspec-text: #6a83ff;
+  --rarity-restricted-text: #9d66ff;
+  --rarity-classified-text: #d93fe9;
+  /* Qualities (items_game.txt "qualities") */
+  --quality-stattrak: #cf6a32;
+  --quality-souvenir: #ffd700;
+
+  /* --- Teams and medals --------------------------------------------------- */
+  --team-ct: #b5d4ee;
+  --team-ct-wash: #1c2c3c;
+  --team-t: #ead18a;
+  --team-t-wash: #362d16;
+  --medal-gold: #e8b445;
+  --medal-gold-wash: #33280f;
+  --medal-silver: #c2ccda;
+  --medal-silver-wash: #232a33;
+  --medal-bronze: #cd8149;
+  --medal-bronze-wash: #33210f;
+
+  /* --- Pure black and white, and fixed strengths of them ------------------ */
+  --black: #000000;
+  --white: #ffffff;
+  --shade-20: rgba(0, 0, 0, 0.2);
+  --shade-30: rgba(0, 0, 0, 0.3);
+  --shade-40: rgba(0, 0, 0, 0.4);
+  --shade-50: rgba(0, 0, 0, 0.5);
+  --shade-60: rgba(0, 0, 0, 0.6);
+  --shade-70: rgba(0, 0, 0, 0.7);
+  --shade-80: rgba(0, 0, 0, 0.8);
+  --tint-04: rgba(255, 255, 255, 0.04);
+  --tint-08: rgba(255, 255, 255, 0.08);
+  --tint-12: rgba(255, 255, 255, 0.12);
+  --tint-20: rgba(255, 255, 255, 0.2);
+  --tint-40: rgba(255, 255, 255, 0.4);
+  --tint-70: rgba(255, 255, 255, 0.7);
+  --backdrop: rgba(6, 9, 14, 0.72); /* the one dialog backdrop */
+
+  /* --- Spacing: 4 px scale, plus the 1/2/6 px steps fine detail needs ----- */
+  --space-px: 1px;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* --- Radius ------------------------------------------------------------- */
+  --radius-panel: 14px;
+  --radius-control: 10px;
+  --radius-inner: 8px;
+  --radius-small: 4px;
+  --radius-xs: 2px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --radius-window: 8px;
+
+  /* --- Elevation ---------------------------------------------------------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-nav: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-popover: 0 12px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --ring-accent: 0 0 0 2px var(--accent);
+  --ring-surface: 0 0 0 2px var(--surface);
+  --text-shadow-hard: 1px 1px 2px #000000; /* Panorama's hard text shadow */
+
+  /* --- Layers (low to high) ----------------------------------------------- */
+  --z-below: -1;
+  --z-raised: 1;
+  --z-above: 2;
+  --z-dialog: 200;
+  --z-guide: 250;
+  --z-overlay: 260;             /* after-match drops */
+  --z-inspect: 300;
+  --z-menu: 500;                /* dropdowns open from inside dialogs too */
+  --z-match-found: 900;         /* nothing may cover a ready check */
+  --z-toast: 950;
+
+  /* --- Motion (Panorama: 0.25 s ease-in-out for state) -------------------- */
+  --motion-instant: 0ms;
+  --motion-fast: 120ms;
+  --motion-base: 250ms;
+  --motion-slow: 400ms;
+  --motion-crossfade: 600ms;    /* one screen handing over to the next */
+  --motion-long: 900ms;
+  --motion-tick: 1000ms;        /* one clock second (ready-check ring) */
+  --motion-pulse: 1500ms;
+  --motion-ambient: 4000ms;
+  --motion-drift: 90s;
+  --motion-reveal: 6000ms;      /* the unbox reel, Valve's own */
+  /* The redesign's effects layer (15 Nov 2026, styles/effects.css). */
+  --motion-stagger: 70ms;       /* gap between panels arriving in turn */
+  --motion-draw: 1300ms;        /* a chart line drawing itself */
+  --motion-glow: 2800ms;        /* the main button's slow glow */
+  --motion-shine: 4500ms;       /* the shine sweeping across the main button */
+  --motion-kenburns: 24s;       /* a map picture drifting behind a panel */
+  /* The rank up on the after-match card (18 Nov 2026). */
+  --motion-rank-inflate: 1600ms; /* the old rank swelling up before it pops */
+  --motion-rank-drop: 1500ms;    /* the new rank dropping in and bouncing to rest */
+  --ease-standard: ease-in-out;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);   /* Panorama curve__ease-out-cubic */
+  --ease-back: cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Panorama curve__ease-out-back */
+  --ease-reel: cubic-bezier(0.075, 0.82, 0.165, 1);  /* Panorama case reel */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19); /* falling: slow, then fast */
+
+  /* --- Type --------------------------------------------------------------- */
+  --font-ui: 'Sofia Sans', 'Segoe UI', 'Microsoft YaHei', 'Noto Sans', system-ui, sans-serif;
+  --font-label: 'Sofia Sans Semi Condensed', var(--font-ui);
+  --font-display: 'Fraunces Soft', Georgia, 'Segoe UI', 'Microsoft YaHei', serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-normal: 1.45;
+  --tracking-small: 0.03em;
+  --tracking-label: 0.08em;
+
+  --text-brand: 700 26px/1.1 var(--font-display);
+  --text-title: 700 28px/1.2 var(--font-display);
+  --text-page: 700 24px/1.2 var(--font-display);
+  --text-dialog: 700 20px/1.25 var(--font-display);
+  --text-h2: var(--text-dialog); /* the name nine dialogs already ask for */
+  --text-metric: 700 26px/1.15 var(--font-display);
+  --text-section: 700 17px/1.3 var(--font-display);
+  --text-numeral: 700 19px/1.2 var(--font-ui);
+  --text-body: 400 15px/1.45 var(--font-ui);
+  --text-small: 400 14px/1.4 var(--font-ui);
+  --text-label: 700 13px/1.3 var(--font-ui);
+  --text-button: 700 14px/1 var(--font-ui);
+  --text-caption: 400 13px/1.4 var(--font-ui);
+  --text-eyebrow: 800 12px/1.2 var(--font-label);
+  --text-micro: 800 11px/1.2 var(--font-label);
+  --text-item-weapon: 700 15px/1.25 var(--font-ui);
+  --text-item-finish: 400 15px/1.25 var(--font-ui);
+  --text-code: 400 13px/1.5 var(--font-mono);
+
+  /* --- Component geometry ------------------------------------------------- */
+  --panel-padding: var(--space-6);
+  --panel-gap: var(--space-5);
+  --control-height: 40px;
+  --control-height-lg: 48px;
+  --row-height: 44px;
+  --dialog-sm: 440px;
+  --dialog-md: 640px;
+  --dialog-lg: 880px;
+  --dialog-xl: 980px;
+  --dialog-wide: 1180px;
+  --item-tile: 192px;           /* the game's tile width */
+  --item-well-height: 121px;    /* the game's image well */
+  --item-rarity-bar: 4px;
+  --reel-needle: #b1af2d;       /* Panorama warningColor */
+
+  /* Shell layout */
+  --sidebar-width: 248px;
+  --rail-width: 320px;
+  --header-height: 96px;
+  --outer-margin: var(--space-8);
+}
+
+/* Reduced motion: every token-driven duration collapses; long reveals become
+   a short cross-fade (components check the media query for their own JS). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+    --motion-slow: 0.01ms;
+    --motion-crossfade: 0.01ms;
+    --motion-long: 0.01ms;
+    --motion-pulse: 0.01ms;
+    --motion-ambient: 0.01ms;
+    --motion-reveal: 400ms;
+    --motion-stagger: 0ms;
+    --motion-draw: 0.01ms;
+    --motion-rank-inflate: 0.01ms;
+    --motion-rank-drop: 0.01ms;
+  }
+}

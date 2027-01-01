@@ -1,0 +1,105 @@
+/* The Team page. */
+
+.team__notice {
+  margin: 0 0 var(--space-3);
+}
+
+.team-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.team-head__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.team-head__name {
+  margin: 0;
+  font: var(--text-title, 600 20px/1.2 inherit);
+  color: var(--text-primary);
+}
+
+.team-head__tag {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.team-head__badge {
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
+
+.team-head__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.team__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.team__form--danger {
+  border-color: var(--error);
+}
+
+.team__field {
+  min-width: 0;
+}
+
+.team__field--grow {
+  flex: 1 1 220px;
+}
+
+.team__field--tag {
+  width: 8ch;
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+}
+
+.team__hint {
+  flex: 1 1 100%;
+  margin: 0;
+  white-space: normal;
+}
+
+.team__reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team__reasons .notice {
+  margin: 0;
+}
+
+.team__leave {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.team-head__standing {
+  font-variant-numeric: tabular-nums;
+}

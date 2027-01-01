@@ -1,0 +1,114 @@
+/*
+ * The "come and play" card (18 Nov 2026, second round): part of the layout,
+ * never drawn over anything. In the side column it is one more card at the
+ * top; when the window is too narrow for the side column (1180px and under,
+ * see AppShell.css) the same thing shows as a slim strip above the page.
+ */
+
+.idle-nudge {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'pulse text'
+    'actions actions';
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface-elevated);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-panel);
+  animation: idle-nudge-in var(--motion-base) var(--ease-out);
+}
+
+@keyframes idle-nudge-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* The strip: one line, buttons on the right. Only when the side column is gone. */
+.idle-nudge--strip {
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'pulse text actions';
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+.idle-nudge--strip .idle-nudge__reward { display: inline; margin-inline-start: var(--space-2); }
+.idle-nudge--strip .idle-nudge__body { display: inline; }
+
+@media (min-width: 1181px) {
+  .idle-nudge--strip { display: none; }
+}
+@media (max-width: 1180px) {
+  .idle-nudge--rail { display: none; }
+}
+
+.idle-nudge__pulse {
+  grid-area: pulse;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-border);
+}
+
+/* One soft ring going out, so the card is noticed without flashing. */
+.idle-nudge__pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-border);
+  animation: idle-nudge-ring 2.4s var(--ease-out) infinite;
+}
+
+@keyframes idle-nudge-ring {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+.idle-nudge__count {
+  font-size: var(--fs-18);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.idle-nudge__text {
+  grid-area: text;
+  min-width: 0;
+}
+
+.idle-nudge__title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-16);
+}
+
+.idle-nudge__body,
+.idle-nudge__reward {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-14);
+}
+
+.idle-nudge__reward {
+  margin-top: var(--space-1);
+  color: var(--text-primary);
+}
+
+.idle-nudge__error {
+  margin-top: var(--space-2);
+}
+
+.idle-nudge__actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-nudge,
+  .idle-nudge__pulse::after {
+    animation: none;
+  }
+}

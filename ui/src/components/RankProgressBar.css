@@ -1,0 +1,119 @@
+/* The next rank bar (23 Dec 2026). Calm: launcher blue, no glow, one short
+   move after a match. Logical sides (inline start and end) so Arabic, which
+   reads right to left, gets the bar filling from the right. */
+
+.rank-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  min-width: 0;
+}
+
+.rank-bar__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  min-width: 0;
+}
+
+.rank-bar__mode {
+  flex: none;
+  min-width: 3.5em;
+}
+
+.rank-bar__tier {
+  flex: none;
+  font: 700 15px/1.2 var(--font-display);
+  letter-spacing: 0.01em;
+}
+.rank-bar__tier--next {
+  opacity: 0.75;
+}
+
+.rank-bar__track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 48px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.rank-bar__fill,
+.rank-bar__gain,
+.rank-bar__lost {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+}
+.rank-bar__fill {
+  inset-inline-start: 0;
+  background: var(--accent);
+  transition: width var(--motion-slow) var(--ease-out);
+}
+/* What this match added: a lighter blue on the end of the fill. */
+.rank-bar__gain {
+  background: var(--accent-text);
+  animation: cs-fade-in var(--motion-base) var(--ease-out) var(--motion-slow) backwards;
+}
+/* What this match took away: a faint red where the fill used to reach. */
+.rank-bar__lost {
+  background: var(--error-line);
+}
+
+.rank-bar--top .rank-bar__fill {
+  background: var(--accent-text);
+}
+
+.rank-bar__delta {
+  flex: none;
+  font: var(--text-numeral);
+  font-size: 15px;
+}
+.rank-bar__delta--up { color: var(--success); }
+.rank-bar__delta--down { color: var(--error-text); }
+
+.rank-bar__note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.rank-bar__win {
+  margin-inline-start: var(--space-2, 8px);
+  color: var(--accent-text);
+}
+
+/* Placements: one small block per match, 10 in all. */
+.rank-bar__steps {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 3px;
+  min-width: 0;
+}
+.rank-bar__step {
+  flex: 1 1 0;
+  height: 8px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-hover);
+}
+.rank-bar__step--done {
+  background: var(--accent);
+}
+
+.rank-bar--compact .rank-bar__tier { font-size: 13px; }
+.rank-bar--compact .rank-bar__track,
+.rank-bar--compact .rank-bar__step { height: 6px; }
+.rank-bar--compact .rank-bar__note { font-size: 12px; }
+
+/* Small windows: the note can wrap under itself, the row never overflows. */
+@media (max-width: 720px) {
+  .rank-bar__mode { min-width: 0; }
+  .rank-bar__win { display: block; margin-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-bar__fill { transition: none; }
+  .rank-bar__gain { animation: none; }
+}

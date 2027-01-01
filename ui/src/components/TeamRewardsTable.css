@@ -1,0 +1,88 @@
+/* The League's prize tables (8 Oct 2026), drawn on the ladder's
+   own table styles: the Leaderboard's and the Major's Rewards tabs. */
+
+.trw__note {
+  margin: 0 0 var(--space-3);
+}
+
+.trw .trw__note:last-child {
+  margin: var(--space-3) 0 0;
+}
+
+.ladder.trw th,
+.ladder.trw td {
+  padding-inline-start: var(--space-3);
+  padding-inline-end: var(--space-3);
+  vertical-align: middle;
+}
+
+/* The chips sit in a wrapper, not on the cell itself: a flex table cell
+   stretched every chip to the row's full height, so the pill hung below
+   its text (8 Oct 2026). */
+.trw__cases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.trw__case {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  font: var(--text-small);
+  line-height: var(--leading-none);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.trw__money {
+  width: 120px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trw__none {
+  color: var(--text-disabled);
+}
+
+.trw__item-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trw__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-primary);
+}
+
+.trw__qty,
+.trw__st {
+  flex: none;
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trw__st {
+  color: var(--warning, var(--medal-gold));
+}
+
+.trw__item-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

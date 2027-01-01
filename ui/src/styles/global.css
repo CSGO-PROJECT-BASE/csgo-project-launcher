@@ -1,0 +1,628 @@
+/* The base look: page, buttons, dialogs. */
+
+@import './tokens.css';
+@import './fonts.css';
+@import './motion.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* A dark app (29 Nov 2026): tick boxes, date pickers, number boxes and
+   scroll bars that the browser engine draws itself come out dark to match,
+   instead of bright white Windows boxes. */
+:root { color-scheme: dark; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: var(--text-body);
+  /* Let the engine render text normally. No transforms, no synthetic weights,
+   * no manual letter-spacing on body copy — the whole point of moving off GDI
+   * was to stop fighting the text renderer. */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  /* The window chrome is drawn by the app, so nothing here should be
+   * selectable or draggable by default; opt in per element instead. */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  /* Never fake a weight or a slant, anywhere. Fraunces Soft answers every
+   * weight from 100 to 900 (fonts.css), so nothing should ever need
+   * synthesising; inherited from body this makes
+   * that a guarantee for every element rather than for a list of classes. */
+  font-synthesis: none;
+  -webkit-font-synthesis: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Rounded inner corners.
+ *
+ * Windows rounds the outer window corners. Since 2 Nov 2026 the page fills
+ * the whole window (it used to sit 8px in, behind a resize gutter that showed
+ * as a dark band), so clipping it to the same 8px rounding makes its corners
+ * follow the window's own rounded corners exactly.
+ *
+ * Clipped on body rather than #root so pop-ups drawn straight into body
+ * (menus, dialogs) are rounded off the same way.
+ *
+ * Maximised there is no gutter and no rounding on the window, so the clip is
+ * taken off (the class is set by followMaximisedState in window.ts).
+ * ------------------------------------------------------------------------- */
+body {
+  clip-path: inset(0 round var(--radius-window));
+}
+
+html.window--maximised body {
+  clip-path: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Resize edges (added 2 Nov 2026).
+ *
+ * The page now fills the whole window, so it has to catch presses on the
+ * window's edges itself (addResizeEdges in window.ts). Invisible strips, above
+ * everything, with the matching resize pointer. Gone when maximised.
+ * ------------------------------------------------------------------------- */
+/* stylelint-disable -- the window's own edges are physical (left is left
+   even in Arabic) and sit above everything, on purpose (29 Nov 2026). */
+.window-edge {
+  position: fixed;
+  z-index: 2147483647;
+  background: transparent;
+}
+.window-edge--top    { top: 0;    left: 12px; right: 12px; height: 5px; cursor: ns-resize; }
+.window-edge--bottom { bottom: 0; left: 12px; right: 12px; height: 5px; cursor: ns-resize; }
+.window-edge--left   { left: 0;   top: 12px; bottom: 12px; width: 5px;  cursor: ew-resize; }
+.window-edge--right  { right: 0;  top: 12px; bottom: 12px; width: 5px;  cursor: ew-resize; }
+.window-edge--top-left     { top: 0;    left: 0;  width: 12px; height: 12px; cursor: nwse-resize; }
+.window-edge--top-right    { top: 0;    right: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+.window-edge--bottom-left  { bottom: 0; left: 0;  width: 12px; height: 12px; cursor: nesw-resize; }
+.window-edge--bottom-right { bottom: 0; right: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+html.window--maximised .window-edge {
+  display: none;
+}
+/* stylelint-enable */
+
+/* ---------------------------------------------------------------------------
+ * Form controls inherit the page's type.
+ *
+ * The UA stylesheet gives <button>, <input>, <select> and <textarea> their own
+ * font (`-webkit-small-control`: the system face at 13.33px) and resets
+ * letter-spacing and line-height, and none of that inherits from body. Every
+ * control that sets `font:` itself is unaffected; this catches the ones that
+ * do not -- the chevron glyph in a pill, the emoji in the inventory lock, a
+ * checkbox's label gap -- and the next control somebody adds without one,
+ * which would otherwise be the one element on its page in Segoe UI.
+ * ------------------------------------------------------------------------- */
+button, input, select, textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+ * Images are never draggable.
+ *
+ * The window is frameless and several regions of it (the header strip, the
+ * whole sign-in card) are drag handles that hand the mouse to the native move
+ * loop. An <img> inside one of those regions has a browser behaviour that fires
+ * FIRST: HTML5 image drag, which starts a ghost-image drag-and-drop and eats
+ * the pointerdown. The symptom is the one reported on the sign-in screen --
+ * "dragging just ghost-drags the image" -- and it is not fixable from the
+ * pointer handler, because by then the drag has already begun.
+ *
+ * Set globally rather than per image: there is no image anywhere in this
+ * launcher that should be draggable, and the next one added would have the
+ * same bug. The `draggable={false}` attributes in the components are the
+ * matching half — this rule kills the ghost image, the attribute kills the
+ * dragstart event itself.
+ * ------------------------------------------------------------------------- */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The client's signature label treatment: uppercase, tracked, quiet.
+ * Used for section eyebrows, tabs, tags and stat captions. */
+.overline {
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-overline);
+}
+
+/* Every page needs a way to say "there is nothing here, and that is fine".
+   It lived in Diagnostics.css and was used by three pages, which only worked
+   because Diagnostics is imported eagerly. */
+.empty-state { display: flex; flex-direction: column; gap: var(--space-2); }
+.empty-state__title { color: var(--text-secondary); margin: 0; }
+.empty-state__detail { font: var(--text-small); color: var(--text-muted); margin: 0; }
+/* A way out of an empty page: Go to the Shop, Open Stats (29 Nov 2026). */
+.empty-state__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* ---------------------------------------------------------------------------
+ * Shared primitives.
+ *
+ * These were written in Friends.css, and then used by Admin, Inventory,
+ * TradeCompose, TradeCenter, Play, Veto, PartyCard and AccountCard -- .notice
+ * by eight files, .field by four. They only worked because App.tsx imports
+ * Friends eagerly, which is the same accident .empty-state was moved here for.
+ * A primitive used by more than the page that named it belongs to the app.
+ *
+ * The rules below are moved verbatim; the only addition is the two .notice
+ * tones the Admin panel needed (a positive tone existed nowhere, because until
+ * now every notice was either neutral or a warning).
+ * ------------------------------------------------------------------------- */
+
+/* draw_field's web counterpart. The body sets user-select:none for the custom
+   window chrome, so anything the player types into has to opt back in. */
+.field {
+  height: var(--control-height-lg);
+  min-width: 0;
+  padding: 0 var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font: var(--text-body);
+  user-select: text;
+  cursor: text;
+}
+
+.field::placeholder { color: var(--text-disabled); }
+.field:focus { border-color: var(--accent); outline: none; }
+
+/* The same room round the words in every box (30 Dec 2026). A one-line box
+   centres its words, 12px above and below; a large box needs that said, or
+   the words stick to the top edge. A list gets 4 extra pixels and an arrow
+   on the very edge from the browser, so it is drawn here instead. The
+   :where() keeps these as weak as .field, so a page's own rule still wins. */
+.field:where(textarea) { padding-block: var(--space-3); }
+
+.field:where(select) {
+  --field-side: var(--space-4);
+  appearance: none;
+  padding-inline: var(--field-side) calc(var(--field-side) + var(--space-5));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238a95a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 3.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--field-side) center;
+}
+
+[dir='rtl'] .field:where(select) { background-position-x: left var(--field-side); }
+
+.notice {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: var(--space-4) 0 0;
+}
+
+.notice--warning { color: var(--warning); }
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+/* The GDI friends panel grew its own scrollbar and a "showing 1-6 of 20" line
+   because it had to draw and hit-test the rows itself. Here the list is a real
+   scroll container, so the count in the panel subtitle is the whole story. */
+.rows--scroll {
+  max-height: 336px;
+  overflow-y: auto;
+  /* Room for the scrollbar so rows do not shift when one appears. */
+  padding-inline-end: var(--space-1);
+}
+
+/* Flex rather than the three-column grid it arrived as. The grid assumed every
+   row had a leading avatar: a row with only text and actions put its text in
+   the fixed column and its buttons in the flexible one, which is not a layout
+   anyone would choose. Flex makes the leading element optional and gives the
+   identical result where one is present, because the avatar sets flex: none. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  /* Wraps rather than overflowing.
+   *
+   * A friends row is an avatar, a name and up to three buttons. In a
+   * MAXIMISED window that fits on one line and always has; in a windowed one
+   * the content column is around 600px and it does not -- the buttons used to
+   * push past the panel's right edge and the page grew a horizontal
+   * scrollbar, which is the one thing a page in a fixed-size window must
+   * never do. Wrapping puts the actions on their own line instead. */
+  flex-wrap: wrap;
+  /* Never shrink below the content.
+   *
+   * `.rows` is a flex column and `.rows--scroll` caps it at 336px, so every
+   * row was a flex item in a container shorter than its children -- and flex
+   * items shrink by default. They were squashed to exactly this min-height
+   * and their contents spilled out: the fourth line of a ban row ("Banned by
+   * ... on ...") was painted below the row's own bottom border and read as
+   * missing, and the Unban button sat 2px past that border, which is what it
+   * looked like -- a button not quite inside its box. The min-height is the
+   * floor for a SHORT row, not a ceiling for a tall one, and only
+   * flex-shrink: 0 says so. */
+  flex-shrink: 0;
+}
+
+/* The text block is what gives way when the row is tight: it can ellipsis, and
+   a button cannot. The 160px basis is about a readable name -- below that the
+   row wraps rather than squeezing the name to nothing. */
+.row__text {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.row__name {
+  font: var(--text-body);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row__meta {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A meta line that is a sentence, not a label: it wraps instead of being cut
+   off with "..." (sweep of 8 Oct 2026 -- help lines and notes were losing
+   their ends). */
+.row__meta--wrap {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.row__meta--mono {
+  font-family: var(--font-mono);
+  user-select: text;
+}
+
+.row__note {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* `margin-left: auto` keeps the actions right-aligned on a single line and,
+   once the row wraps, hands them the full width of the second line rather than
+   leaving them stranded under the avatar. */
+.row__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+
+/* draw_presence_badge: a coloured dot and the label, nothing more. */
+.presence {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+.presence__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.presence--online .presence__dot { color: var(--success); }
+.presence--busy .presence__dot { color: var(--accent); }
+.presence--away .presence__dot { color: var(--warning); }
+.presence--offline .presence__dot { color: var(--text-disabled); }
+
+.notice--positive { color: var(--success); }
+.notice--neutral { color: var(--text-secondary); }
+
+/* A pressed-state button used where a checkbox would be a checkbox: report
+   reasons, the grants StatTrak switch, the grants scope tabs. Written for the
+   report form and immediately needed by the grants panel, which is the usual
+   sign a rule belongs to the app rather than to a page. */
+.toggle {
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+}
+
+.toggle:hover { background: var(--surface-hover); }
+
+.toggle--on {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* A player's name, used as the way to their profile. Styled as text rather
+   than as a button: a list of twenty names is a list, and twenty buttons is a
+   toolbar. The affordance is the hover, which is what the GDI rows do too. */
+.player-link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-link:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------
+ * Who a player is, by the colour of their name (5 Oct 2026, flair.ts).
+ *
+ * Staff green; Supporter blue and Supporter+ gold, the two colours those
+ * memberships have on the website's Shop. Here rather than in a page's own
+ * file because a name is drawn on nearly every page. Marked !important on
+ * purpose: lists set their own name colour (and a hover colour), and who the
+ * player is has to win over all of them without a rule per list.
+ * ------------------------------------------------------------------------- */
+/* stylelint-disable-next-line declaration-no-important -- who the player is wins over every list's name colour (see above) */
+.flair-name--staff { color: var(--success) !important; }
+/* stylelint-disable-next-line declaration-no-important -- who the player is wins over every list's name colour (see above) */
+.flair-name--supporter { color: var(--accent-hover) !important; }
+/* stylelint-disable-next-line declaration-no-important -- who the player is wins over every list's name colour (see above) */
+.flair-name--plus { color: var(--warning) !important; }
+
+.flair-badge {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: var(--space-px) var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-11);
+  line-height: var(--leading-tight);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-small);
+  white-space: nowrap;
+}
+.flair-badge--staff { color: var(--success); }
+.flair-badge--supporter { color: var(--accent-hover); }
+.flair-badge--plus { color: var(--warning); }
+
+/* ---------------------------------------------------------------------------
+ * Item rarity.
+ *
+ * The edge colour on a card and the colour of its rarity label -- one pair per
+ * rarity, keyed off the rarity NAME the launcher sends.
+ *
+ * These lived in Inventory.css and are now used by the Shop's cards as well.
+ * Same rule as .notice and .field above: a primitive used by more than the page
+ * that named it belongs to the app, and leaving it in Inventory.css would have
+ * meant the Shop only rendered correctly because something else imported that
+ * file first.
+ *
+ * Rarity is carried by ONE edge rather than by tinting the whole card: a full
+ * grid of tinted cards is unreadable, which is the same conclusion the GDI
+ * client reached.
+ * ------------------------------------------------------------------------- */
+/* --card-edge carries the colour as a variable as well, so a page that wants
+   to reuse it (the profile showcase's glow) reads it off the card instead of
+   keeping a second copy of this table. */
+.card { --card-edge: var(--border); }
+.card--consumer { --card-edge: var(--rarity-consumer); }
+.card--industrial { --card-edge: var(--rarity-industrial); }
+.card--milspec { --card-edge: var(--rarity-milspec); }
+.card--restricted { --card-edge: var(--rarity-restricted); }
+.card--classified { --card-edge: var(--rarity-classified); }
+.card--covert { --card-edge: var(--rarity-covert); }
+.card--contraband { --card-edge: var(--rarity-contraband); }
+.card--gold { --card-edge: var(--rarity-gold); }
+
+.card__rarity { font: var(--text-small); }
+.card__rarity--consumer { color: var(--rarity-consumer); }
+.card__rarity--industrial { color: var(--rarity-industrial); }
+.card__rarity--milspec { color: var(--rarity-milspec-text); }
+.card__rarity--restricted { color: var(--rarity-restricted-text); }
+.card__rarity--classified { color: var(--rarity-classified-text); }
+.card__rarity--covert { color: var(--rarity-covert); }
+.card__rarity--contraband { color: var(--rarity-contraband); }
+.card__rarity--gold { color: var(--rarity-gold); font-weight: var(--fw-bold); }
+
+/* Rank tier colours. Shared by the ladder and the profile page, keyed off the
+   tier NAME the Elo host sends rather than off a rating threshold decided here. */
+.rank-tier--star { color: var(--rarity-contraband); }
+.rank-tier--a { color: var(--rarity-industrial); }
+.rank-tier--b { color: var(--rarity-milspec-text); }
+.rank-tier--c { color: var(--rarity-consumer); }
+.rank-tier--d { color: var(--rarity-restricted-text); }
+.rank-tier--e { color: var(--text-muted); }
+
+/* ---------------------------------------------------------------------------
+ * Scrollbars — accent, app-wide.
+ *
+ * Thin (8px track, a 4px thumb once the transparent border is subtracted),
+ * fully rounded, and on the accent rather than on a grey: a scrollbar is the
+ * one chrome element that says where you are in a long list, and a
+ * near-invisible grey thumb on a near-black track said nothing.
+ *
+ * The border is `transparent` with `background-clip: padding-box` rather than
+ * a solid --bg-primary: panels are --surface, so a thumb bordered in the page
+ * background drew a dark outline against every panel it scrolled inside.
+ * ------------------------------------------------------------------------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  background-clip: padding-box;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:active { background: var(--accent-active); background-clip: padding-box; }
+
+/* Firefox / the standard property, for `npm run dev` in a real browser. */
+* { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Tab strips.
+ *
+ * Lived in Play.css until the Admin page grew one: seven stacked cards, going
+ * on nine, is a page nobody scrolls to the bottom of. Two pages using one
+ * control is the point at which its rules stop belonging to either of them --
+ * and a page-scoped stylesheet is only loaded when that page is, so leaving
+ * them there would have meant Admin's tabs being unstyled until somebody
+ * visited Play first.
+ * ------------------------------------------------------------------------- */
+/* Play's tab strip. The classic client's PlayTab enum, as a row of controls. */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: var(--space-3);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+}
+
+.tab:hover { background: var(--surface); color: var(--text-primary); }
+
+/* The current tab keeps its colour while the mouse is still over it: the
+   hover rule above used to win, so a tab looked unselected right after it
+   was clicked (8 Oct 2026). */
+.tab--current,
+.tab--current:hover {
+  background: var(--accent-wash);
+  color: var(--accent-text);
+}
+
+.tab__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+ * The dialog (20 Oct 2026).
+ *
+ * One frame for every window that opens over the launcher: the trade-up
+ * contract, quick open, quick sell, clear inventory, auctions, after-match.
+ * It used to be the after-match card's frame, borrowed by name; those
+ * windows now say what they are. One backdrop (no blur: a backdrop-filter
+ * over the whole window is redrawn every frame behind it), one layer, one
+ * width scale, the raised surface, and Panorama's short drop-in.
+ * ------------------------------------------------------------------------- */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--backdrop);
+  animation: cs-fade-in var(--motion-base) var(--ease-standard);
+}
+/* After-match and quick-open results sit above the first-run guide. */
+.dialog-overlay--top { z-index: var(--z-overlay); }
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--dialog-md);
+  max-height: calc(100vh - var(--space-12));
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-dialog);
+  animation: cs-dialog-in var(--motion-base) var(--ease-standard);
+}
+.dialog--sm { max-width: var(--dialog-sm); }
+.dialog--lg { max-width: var(--dialog-lg); }
+
+/* Rarity as text, anywhere (the grades that are too dark on navy use their
+   lifted tints). */
+.rarity-text--consumer { color: var(--rarity-consumer); }
+.rarity-text--industrial { color: var(--rarity-industrial); }
+.rarity-text--milspec { color: var(--rarity-milspec-text); }
+.rarity-text--restricted { color: var(--rarity-restricted-text); }
+.rarity-text--classified { color: var(--rarity-classified-text); }
+.rarity-text--covert { color: var(--rarity-covert); }
+.rarity-text--contraband { color: var(--rarity-contraband); }
+.rarity-text--gold { color: var(--rarity-gold); }
+
+/* Small glyphs (components/Icon.tsx) sit on the text baseline's middle. */
+.icon { flex: none; display: inline-block; vertical-align: -0.15em; }
+
+/* Read by screen readers, not drawn. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The reason box for lifting a ban (11 Dec 2026, LiftBanButton.tsx). */
+.lift-ban {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.lift-ban .field {
+  width: 260px;
+  max-width: 100%;
+}

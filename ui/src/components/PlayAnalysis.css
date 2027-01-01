@@ -1,0 +1,31 @@
+/* A player's recent play next to the community average. See PlayAnalysis.tsx. */
+.panalysis { display: flex; flex-direction: column; gap: var(--space-4); }
+.panalysis__calls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+.panalysis__call {
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+.panalysis__call .overline { margin: 0 0 var(--space-2); }
+.panalysis__line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-1) 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+/* Rating on each recent map, oldest first; full height is a rating of 2. */
+.panalysis__trend { display: flex; align-items: flex-end; gap: var(--space-1); height: 48px; }
+.panalysis__bar { flex: 1 1 0; max-width: 18px; border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+.panalysis__bar--won { background: var(--accent); }
+.panalysis__bar--lost { background: var(--text-disabled); }
+.panalysis__map { text-transform: capitalize; }
+.panalysis .stat-table th.stat-table__num,
+.panalysis .stat-table td.stat-table__num { width: 84px; }

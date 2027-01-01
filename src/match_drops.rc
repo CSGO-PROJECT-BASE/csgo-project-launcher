@@ -1,0 +1,7 @@
+// What can drop at the end of a match (match_drops.hpp), built into the host so
+// it can never be missing or out of step. Only in the host and admin programs.
+MATCH_DROPS_PRICES      RCDATA "..\\host_data\\match_drops\\price_sheet.tsv"
+MATCH_DROPS_EXCLUSIONS  RCDATA "..\\host_data\\match_drops\\drop_exclusions.cfg"
+MATCH_DROPS_SKINS       RCDATA "..\\host_data\\match_drops\\skin_collections.tsv"
+MATCH_DROPS_COLLECTIONS RCDATA "..\\host_data\\match_drops\\drop_collections.cfg"
+MATCH_DROPS_GHOST_HUNT  RCDATA "..\\host_data\\match_drops\\ghosthunt_skins.txt"

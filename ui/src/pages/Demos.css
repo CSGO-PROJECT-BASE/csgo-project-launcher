@@ -1,0 +1,146 @@
+/* The Demos page (10 Nov 2026): the picked recording on top (its map, what
+   it is, Watch in game, and the clip bar), then the list in a grid below,
+   the same shape as the Clips page. */
+
+.demos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.demos__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* The map picture as a wide banner, darkened at the bottom for the words. */
+.demos__hero {
+  position: relative;
+  min-height: 168px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--divider);
+  background: var(--bg-secondary);
+}
+
+.demos__hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.demos__hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--shade-70), transparent 75%);
+}
+
+.demos__hero-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-height: 168px;
+  padding: var(--space-4) var(--space-5);
+}
+
+.demos__hero-text p { margin: 0; }
+.demos__hero-over { display: flex; gap: var(--space-1-5); flex-wrap: wrap; }
+.demos__hero-title {
+  margin: 0;
+  font: var(--fw-bold) var(--fs-24)/var(--leading-tight) var(--font-ui);
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+.demos__hero-facts { font: var(--fw-medium) var(--fs-14)/var(--leading-tight) var(--font-ui); color: var(--white); opacity: 0.88; }
+
+.demos__tag {
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-inner);
+  background: var(--accent-fill);
+  color: var(--white);
+}
+
+.demos__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.demos__hint { margin: 0; }
+
+.demos__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.demos__search { flex: 0 1 280px; min-width: 180px; }
+
+.demos__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-2);
+}
+
+.demos__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.demos__item:hover { border-color: var(--accent-border); }
+.demos__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.demos__item--on { border-color: var(--accent); background: var(--accent-wash); }
+
+.demos__thumb {
+  position: relative;
+  flex: 0 0 88px;
+  height: 50px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+.demos__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.8; }
+
+/* A red dot on a recording the game is still writing. */
+.demos__live {
+  position: absolute;
+  top: var(--space-1);
+  inset-inline-end: var(--space-1);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--error);
+  box-shadow: 0 0 0 2px var(--shade-70);
+}
+
+.demos__item-text { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
+.demos__item-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.demos__item-tag {
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  font: var(--fw-semibold) var(--fs-12)/var(--leading-tight) var(--font-ui);
+  color: var(--accent-text);
+}

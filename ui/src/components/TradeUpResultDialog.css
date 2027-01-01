@@ -1,0 +1,85 @@
+/* A contract's result (18 Oct 2026): one big card on a stage lit in its
+   rarity colour. The overlay and the card frame are AfterMatch.css's. */
+
+.tu-result {
+  max-width: var(--dialog-sm);
+}
+
+.tu-result__head {
+  padding: var(--space-4) var(--space-6) var(--space-1);
+  text-align: center;
+}
+
+.tu-result__title {
+  margin: 0;
+  font: var(--text-section);
+}
+
+.tu-result__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6) var(--space-2);
+  background: radial-gradient(circle at 50% 40%, var(--result-glow, var(--tint-08)), transparent 65%);
+}
+
+.tu-result__card {
+  width: 280px;
+  animation: tu-result-in var(--motion-slow) var(--ease-back);
+}
+
+@keyframes tu-result-in {
+  from { opacity: 0; transform: scale(0.85) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tu-result__card { animation: none; }
+}
+
+.tu-result__from {
+  margin: 0;
+  text-align: center;
+}
+
+.tu-result--consumer { --result-glow: color-mix(in srgb, var(--rarity-consumer) 30%, transparent); }
+.tu-result--industrial { --result-glow: color-mix(in srgb, var(--rarity-industrial) 30%, transparent); }
+.tu-result--milspec { --result-glow: color-mix(in srgb, var(--rarity-milspec) 30%, transparent); }
+.tu-result--restricted { --result-glow: color-mix(in srgb, var(--rarity-restricted) 30%, transparent); }
+.tu-result--classified { --result-glow: color-mix(in srgb, var(--rarity-classified) 30%, transparent); }
+.tu-result--covert { --result-glow: color-mix(in srgb, var(--rarity-covert) 30%, transparent); }
+.tu-result--contraband { --result-glow: color-mix(in srgb, var(--rarity-contraband) 30%, transparent); }
+.tu-result--gold { --result-glow: color-mix(in srgb, var(--rarity-gold) 35%, transparent); }
+
+/* What the contract cost against what came out (R2, 20 Oct 2026). */
+.tu-result__value {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  width: 280px;
+  margin: var(--space-2) 0 0;
+}
+
+.tu-result__value div {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+}
+
+.tu-result__value dt { margin: 0 0 var(--space-0-5); }
+
+.tu-result__value dd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  margin: 0;
+  font: var(--text-label);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tu-result__change { font: var(--text-caption); font-weight: var(--fw-bold); }
+.tu-result__change--up { color: var(--success); }
+.tu-result__change--down { color: var(--error-text); }

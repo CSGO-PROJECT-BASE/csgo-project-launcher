@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Served from a virtual host by the native shell, so everything is
+         same-origin and no remote code is ever loaded.
+
+         img-src is the one exception, and it is an ALLOW-LIST of Steam's own
+         CDNs rather than a wildcard: item artwork and avatars live there, and
+         the launcher hands this page URLs it resolved itself. Everything else
+         stays 'self' -- in particular connect-src, so the page cannot talk to
+         any of these hosts, only display images from them.
+
+         connect-src's one addition is https://csgoproject.preview: the
+         launcher's own second virtual host, mapped to the 3D item preview's
+         cache of models and textures it extracted from the game (never a
+         network address).
+
+         media-src names https://csgoproject.clips: the launcher's third
+         virtual host, mapped to the game's own clips folder so the Clips page
+         can play the videos made on this PC (7 Oct 2026). Without it the
+         video is blocked and nothing says why.
+
+         Item artwork was missing on the first build because cdn.steamstatic.com
+         was not here. Nothing errored: the <img> was blocked, onError fired,
+         and every card fell through to its "No image" plate. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://cdn.steamstatic.com https://community.akamai.steamstatic.com https://community.cloudflare.steamstatic.com https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.fastly.steamstatic.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://csgoproject.preview; media-src 'self' https://csgoproject.clips"
+    />
+    <title>CS:GO Project</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

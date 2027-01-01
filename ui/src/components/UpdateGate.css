@@ -1,0 +1,161 @@
+/* The pre-sign-in gate. Shares the sign-in screen's furniture deliberately --
+   same backdrop, same card, same lockup -- because it is the same moment in
+   the launcher's startup and should not look like a different application. */
+
+.gate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-8);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.gate__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.8);
+}
+
+.gate__caption { position: absolute; top: 0; inset-inline-end: 0; z-index: var(--z-above); }
+.gate__caption .caption-buttons { margin-inline-end: 0; }
+
+.gate__panel {
+  position: relative;
+  z-index: var(--z-raised);
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.gate__mark { width: 56px; height: 56px; object-fit: contain; margin-bottom: var(--space-2); }
+
+/* --- The loader ----------------------------------------------------------
+   One rotating arc over a static track. Transform only, so it runs on the
+   compositor; a spinner that costs main-thread time on a screen whose whole
+   job is "please wait" would be doing the opposite of its job. */
+.gate__loader { width: 44px; height: 44px; }
+.gate__loader svg { width: 100%; height: 100%; animation: gate-spin var(--motion-long) var(--ease-linear) infinite; }
+
+.gate__loader-track {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 3;
+}
+
+/* A quarter of the circumference (2πr ≈ 119 at r=19), so the arc reads as
+   motion rather than as a ring that might not be turning. */
+.gate__loader-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 30 119;
+}
+
+@keyframes gate-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion gets a static three-quarter ring rather than a spinner. The
+   words say what is happening; the ring is decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .gate__loader svg { animation: none; }
+  .gate__loader-arc { stroke-dasharray: 90 119; }
+}
+
+.gate__title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.gate__title--stale { color: var(--warning); }
+
+.gate__detail {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.gate__files {
+  align-self: stretch;
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  text-align: start;
+}
+
+.gate__file-list {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font: var(--text-code);
+  color: var(--text-muted);
+  /* Selectable: the reason anyone reads this list is to paste it somewhere. */
+  user-select: text;
+  word-break: break-all;
+}
+
+.gate__file-more { color: var(--text-disabled); font-family: var(--font-ui); }
+
+.gate__versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-self: stretch;
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.gate__versions > div { display: flex; flex-direction: column; gap: var(--space-1); }
+.gate__versions dd { margin: 0; font: var(--text-body); color: var(--text-primary); }
+
+.gate__action { align-self: stretch; height: var(--control-height-lg); margin-top: var(--space-4); }
+/* Under "Update now": what happens next, or why it did not start. */
+.gate__run-note { margin: var(--space-2) 0 0; font: var(--text-small); color: var(--text-secondary); text-align: center; }
+.gate__run-note--failed { color: var(--error); }
+
+/* A quiet way out of a gate. Set as text rather than as a button: the primary
+   action is the one that gets a button, and a row of equal-weight buttons on a
+   screen with one right answer is a screen that has not decided. */
+.gate__secondary {
+  margin-top: var(--space-2);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  font: var(--text-caption);
+  cursor: pointer;
+}
+
+.gate__secondary:hover { color: var(--text-secondary); text-decoration: underline; }
+
+/* The admin-only escape from the gate. Quiet on purpose: it is a hatch for
+   whoever is developing the launcher, not an option to reach for so a warning
+   goes away. The sentence under it says what proceeding actually means. */
+.gate__override {
+  max-width: 42ch;
+  font: var(--text-caption);
+  color: var(--text-muted);
+  text-align: center;
+  margin: var(--space-2) 0 0;
+}

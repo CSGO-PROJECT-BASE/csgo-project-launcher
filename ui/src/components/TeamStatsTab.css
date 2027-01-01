@@ -1,0 +1,104 @@
+/* The Stats tab of a team page. */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.stat-grid__cell {
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.stat-grid__cell--wide {
+  grid-column: 1 / -1;
+}
+
+.stat-grid dt {
+  margin: 0 0 var(--space-1);
+}
+
+.stat-grid dd {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-18)/var(--leading-tight) var(--font-ui);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.stat-table {
+  width: 100%;
+  /* Fixed layout: the numeric columns get the same width in every table on
+     the page (your team, opponents, the season table), so the K of one
+     board sits under the K of the other. The player column takes the rest. */
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: var(--text-small);
+}
+
+.stat-table th {
+  text-align: start;
+  padding: 0 var(--space-3) var(--space-2);
+  color: var(--text-overline);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-table td {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--divider);
+  color: var(--text-secondary);
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Numbers: right-aligned, tabular, one fixed width for header and cell alike
+   -- the header rule above is more specific than a bare class, hence the
+   element in the selector here. */
+.stat-table th.stat-table__num,
+.stat-table td.stat-table__num {
+  width: 68px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-table th.stat-table__num--wide,
+.stat-table td.stat-table__num--wide {
+  width: 96px;
+}
+
+.stat-table__row--former td {
+  color: var(--text-muted);
+}
+
+.stat-table__role {
+  margin-inline-start: var(--space-1);
+}
+
+.stat-table__note {
+  margin: var(--space-2) 0 0;
+}
+
+/* The team Players table: its headings are words ("Kills / deaths",
+   "K/D ratio"), so they may wrap onto two lines instead of being cut, and
+   sit on the bottom line so the numbers stay under them. Scoped, because
+   the scoreboards share .stat-table (8 Oct 2026). */
+.stat-table--wrap-heads th {
+  vertical-align: bottom;
+}
+
+.stat-table--wrap-heads th.stat-table__num {
+  white-space: normal;
+  overflow-wrap: normal;
+}

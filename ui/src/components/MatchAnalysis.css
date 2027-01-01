@@ -1,0 +1,800 @@
+/* The analysis of one map, under its scoreboard. See MatchAnalysis.tsx. */
+
+.manalysis {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+.manalysis__note { margin: 0; }
+
+.manalysis__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.manalysis__title { margin: 0; }
+
+.manalysis__tabs { display: inline-flex; gap: var(--space-1); flex-wrap: wrap; }
+.manalysis__tab,
+.manalysis__chip {
+  height: 30px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.manalysis__tab:hover,
+.manalysis__chip:hover { background: var(--surface-hover); }
+.manalysis__tab--on,
+.manalysis__chip--on {
+  border-color: var(--accent-border);
+  background: var(--accent-wash);
+  color: var(--text-primary);
+}
+.manalysis__chip--other { border-style: dashed; }
+/* The nine view tabs (8 Oct 2026): a row of their own under the heading,
+   each stretching to share the width, with a little less padding. They fit
+   on one row in a normal window; "Review" used to drop onto a second line
+   by itself. When a language's words are longer they still wrap, and the
+   rows stay filled edge to edge. */
+.manalysis__head .manalysis__tabs { display: flex; flex: 1 1 100%; }
+.manalysis__head .manalysis__tab { flex: 1 1 auto; padding: 0 var(--space-2); max-width: none; }
+.manalysis__picker { display: flex; gap: var(--space-1-5); flex-wrap: wrap; }
+
+.manalysis__block { display: flex; flex-direction: column; gap: var(--space-2); }
+.manalysis__block > .overline { margin: 0; }
+.manalysis__table { min-width: 640px; }
+
+/* The scoreboard of the analysis: six columns of figures, each wide enough
+   for its heading and its figures to be read in full. A heading that is still
+   too long goes onto a second line instead of being cut off with dots.
+   8 Oct 2026: it was eight columns and 1010 pixels wide, so in a normal window
+   the last three sat off the right edge of a box that scrolled sideways. The
+   multi-kills and clutches moved to the Duels tab, and the six left fit. */
+.manalysis__table--board { min-width: 520px; }
+.manalysis table.stat-table.manalysis__table--board th {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  vertical-align: bottom;
+  line-height: var(--leading-tight);
+}
+.manalysis table.stat-table.manalysis__table--board th.stat-table__num,
+.manalysis table.stat-table.manalysis__table--board td.stat-table__num { width: 82px; }
+/* The figures carry the colour, so they are a little heavier to be read. */
+.manalysis table.stat-table.manalysis__table--board td.stat-table__num { font-weight: var(--fw-semibold); }
+.manalysis .stat-table th.stat-table__num,
+.manalysis .stat-table td.stat-table__num { width: 84px; }
+.manalysis__row { cursor: pointer; }
+.manalysis__row:hover td { background: var(--surface-hover); }
+.manalysis__row--on td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+.manalysis__facts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* The figures sit along the bottom of each row of tiles, however many lines
+   the headings above them take (8 Oct 2026). */
+.manalysis__facts .stat-grid__cell { display: flex; flex-direction: column; justify-content: space-between; }
+.manalysis__clutches { margin: 0; }
+
+.manalysis__how { color: var(--text-muted); font: var(--text-small); }
+.manalysis__how summary { cursor: pointer; color: var(--text-secondary); }
+.manalysis__how p { margin: var(--space-2) 0 0; max-width: 78ch; }
+
+/* One figure beside the community average. */
+.mrows { display: flex; flex-direction: column; container-type: inline-size; }
+.mrows__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.3fr) 84px minmax(90px, 1.4fr) minmax(120px, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--divider);
+  font: var(--text-small);
+}
+.mrows__row:first-child { border-top: 0; }
+.mrows__label { color: var(--text-secondary); }
+.mrows__value {
+  font: var(--fw-semibold) var(--fs-15)/var(--leading-tight) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  text-align: end;
+}
+/* 8 Oct 2026: the track had the very colour of the match plate behind it,
+   so a short bar floated with nothing to say how far it could go. It now has
+   a track of its own and a clearer line down the middle (the average). */
+.mrows__bar {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-small);
+  background: var(--surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.mrows__bar::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(50% - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--text-muted);
+}
+.mrows__fill { position: absolute; top: 0; bottom: 0; }
+.mrows__fill--up { background: var(--success); }
+.mrows__fill--down { background: var(--error); }
+/* A figure about style, not merit: its bar is not coloured. */
+.mrows__fill--plain { background: var(--text-disabled); }
+.mrows__avg { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@container (max-width: 620px) {
+  .mrows__row { grid-template-columns: minmax(110px, 1fr) 76px; }
+  .mrows__bar, .mrows__avg { grid-column: 1 / -1; }
+}
+
+/* The map round by round: a bar for the picked player's round swing, a dot
+   for who took the round, the round number and the player's kills.
+   8 Oct 2026: a grid with one column per round (MatchAnalysis.tsx sets the
+   count), so every round shares one row instead of the last few wrapping;
+   the first column says what the two lines of numbers are. */
+.mrounds { display: grid; gap: var(--space-0-5); align-items: start; }
+.mrounds__legend,
+.mrounds__round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+  min-width: 0;
+  padding: var(--space-0-5) 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: var(--text-muted);
+  font: var(--fs-11)/var(--leading-none) var(--font-ui);
+  cursor: pointer;
+}
+.mrounds__round:hover { background: var(--surface-hover); }
+.mrounds__round--on { border-color: var(--accent-border); background: var(--accent-wash); }
+.mrounds__plot { display: flex; align-items: flex-end; justify-content: center; height: 30px; width: 100%; }
+.mrounds__bar { width: min(12px, 70%); min-height: 2px; border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+.mrounds__bar--up { background: var(--success); }
+.mrounds__bar--down { background: var(--error); }
+.mrounds__dot { width: 8px; height: 8px; border-radius: 50%; }
+.mrounds__dot--won { background: var(--accent); }
+.mrounds__dot--lost { background: var(--text-disabled); }
+.mrounds__kills { color: var(--text-primary); min-height: 11px; }
+.mrounds__legend {
+  align-items: flex-end;
+  padding-inline-end: var(--space-2);
+  color: var(--text-muted);
+  font: var(--fs-10)/var(--leading-none) var(--font-ui);
+  white-space: nowrap;
+  cursor: default;
+}
+.mrounds__legend .mrounds__kills { color: var(--text-muted); }
+.mrounds__legend .mrounds__dot { visibility: hidden; }
+
+.mrounds__detail { display: flex; flex-direction: column; gap: var(--space-2); }
+.mrounds__detail p { margin: 0; }
+.mrounds__feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-0-5); }
+.mrounds__feed li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-inner);
+  font: var(--text-small);
+}
+.mrounds__kill--mine { background: var(--accent-wash); }
+.mrounds__kill--died { background: var(--surface-elevated); }
+.mrounds__time { font-family: var(--font-ui); color: var(--text-muted); width: 36px; }
+.mrounds__weapon { color: var(--text-muted); }
+.mrounds__t { color: var(--medal-gold); }
+.mrounds__ct { color: var(--accent); }
+
+/* --- Round two: tabs that scroll, comparisons, the map views -------------- */
+
+.manalysis__tabs { max-width: 100%; }
+.manalysis__against { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.mrows__beats { display: block; font-size: var(--fs-11); color: var(--text-muted); }
+.mrows__beats.mdetail__up { color: var(--success); }
+.mrows__beats.mdetail__down { color: var(--error); }
+
+/* A small switch: one of a few choices. */
+.achoice {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+.achoice__option {
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  background: none;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.achoice__option:first-child { border-inline-start: 0; }
+.achoice__option:hover { background: var(--surface-hover); }
+.achoice__option--on { background: var(--accent-wash); color: var(--text-primary); }
+
+/* The small "Watch" button that opens the replay at a moment. */
+.awatch {
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  font: var(--fw-semibold) var(--fs-11)/var(--leading-none) var(--font-ui);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.awatch:hover:not(:disabled) { background: var(--accent-fill); color: var(--white); border-color: var(--accent-fill-hover); }
+.awatch:disabled { opacity: 0.4; cursor: default; }
+.awatch--inline { margin-inline-start: auto; }
+.mrounds__detail p .awatch--inline { margin-inline-start: var(--space-2); }
+
+/* Where bullets landed, and head to head. */
+.ahits, .aversus { display: flex; flex-direction: column; gap: var(--space-1-5); max-width: 560px; }
+.ahits__row, .aversus__row {
+  display: grid;
+  grid-template-columns: 150px minmax(60px, 1fr) 56px;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.ahits__bar, .aversus__bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-small);
+  background: var(--surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.ahits__bar span { background: var(--accent); border-radius: var(--radius-small); }
+.ahits__n, .aversus__score { text-align: end; font-family: var(--font-ui); color: var(--text-primary); }
+.aversus__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aversus__won { background: var(--success); }
+.aversus__lost { background: var(--error); }
+
+/* The map from above, with a drawing surface over it. */
+.aradar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--divider);
+  background: var(--bg-primary);
+  overflow: hidden;
+  user-select: none;
+}
+.aradar--none { display: flex; align-items: center; justify-content: center; aspect-ratio: 3; }
+.aradar__picture, .aradar__draw, .aradar__heat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aradar__picture { opacity: 0.85; }
+.aradar__heat { pointer-events: none; }
+.aradar__floors { position: absolute; inset-inline-start: 8px; bottom: 8px; display: flex; gap: var(--space-1); }
+
+.amap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.amap__main { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; max-width: 620px; }
+.amap__controls { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.amap__caption { margin: 0; min-height: 18px; }
+.amap__side { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.amap__side .overline { margin: 0; }
+@container (max-width: 780px) {
+  .amap { grid-template-columns: minmax(0, 1fr); }
+}
+
+.amap__dot { stroke: color-mix(in srgb, var(--black) 55%, transparent); stroke-width: 2; cursor: pointer; }
+.amap__dot--kill { fill: var(--success); }
+.amap__dot--death { fill: var(--error); }
+.amap__link { stroke: var(--white); stroke-width: 2; stroke-dasharray: 8 6; opacity: 0.8; }
+
+.aplace {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(60px, 1.2fr) 48px;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.aplace__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aplace__bars { display: flex; flex-direction: column; gap: var(--space-0-5); }
+.aplace__bar { height: 4px; border-radius: var(--radius-xs); min-width: 1px; }
+.aplace__bar--kills { background: var(--success); }
+.aplace__bar--deaths { background: var(--error); }
+.aplace__count { text-align: end; font-family: var(--font-ui); }
+
+/* Grenades: the colour of each kind is used on the map and in the list. */
+.anade--flash { --nade: var(--nade-flash); }
+.anade--he { --nade: var(--error); }
+.anade--smoke { --nade: var(--nade-smoke); }
+.anade--fire { --nade: var(--nade-fire); }
+.anade--decoy { --nade: var(--text-muted); }
+.anade { cursor: pointer; }
+.anade__path { stroke: var(--nade); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.55; }
+.anade__from { fill: var(--nade); opacity: 0.6; }
+.anade__land { fill: var(--nade); stroke: var(--shade-60); stroke-width: 2; }
+.anade--on .anade__path { opacity: 1; stroke-width: 3; }
+.anade--dim { opacity: 0.18; }
+
+.anades { display: flex; flex-direction: column; max-height: 520px; overflow-y: auto; }
+.anades__row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1-5) var(--space-2);
+  border-top: 1px solid var(--divider);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.anades__row:first-child { border-top: 0; }
+.anades__row:hover { background: var(--surface-hover); }
+.anades__row--on { background: var(--accent-wash); }
+.anades__type { width: 10px; height: 10px; border-radius: 50%; background: var(--nade); }
+.anades__what, .anades__result { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anades__result { text-align: end; }
+
+/* The 2D replay. */
+.areplay { display: flex; flex-direction: column; gap: var(--space-3); outline: none; }
+.areplay__rounds { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.areplay__round {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--text-disabled);
+  border-radius: var(--radius-small);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  font: var(--fs-11)/var(--leading-none) var(--font-ui);
+  cursor: pointer;
+}
+.areplay__round--won { border-bottom-color: var(--accent); color: var(--text-secondary); }
+.areplay__round:hover { background: var(--surface-hover); }
+.areplay__round--on { background: var(--accent-wash); border-color: var(--accent-border); color: var(--text-primary); }
+
+.areplay__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(220px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+/* The list stays beside the map down to a narrow column, then goes under it
+   (8 Oct 2026). It used to share a 780px rule with the heat map that came
+   before these columns in the file and so never took effect. */
+@container (max-width: 560px) {
+  .areplay__stage { grid-template-columns: minmax(0, 1fr); }
+}
+.areplay__map { min-width: 0; }
+
+.areplay__player { stroke: var(--shade-70); stroke-width: 2.5; }
+.areplay__player--t { fill: var(--medal-gold); }
+.areplay__player--ct { fill: var(--accent); }
+.areplay__player--blind { fill: var(--white); }
+.areplay__look { stroke-width: 4; stroke-linecap: round; }
+.areplay__look--t { stroke: var(--medal-gold); }
+.areplay__look--ct { stroke: var(--accent); }
+.areplay__ring { fill: none; stroke: var(--white); stroke-width: 2.5; }
+.areplay__carrier { fill: none; stroke: var(--error); stroke-width: 3; stroke-dasharray: 5 4; }
+.areplay__name {
+  fill: var(--white);
+  font: var(--fw-semibold) var(--fs-16) var(--font-ui);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--black) 85%, transparent);
+  stroke-width: 4px;
+}
+.areplay__dead line { stroke-width: 4; stroke-linecap: round; }
+.areplay__dead--t line { stroke: var(--medal-gold); }
+.areplay__dead--ct line { stroke: var(--accent); }
+.areplay__smoke { fill: color-mix(in srgb, var(--text-secondary) 55%, transparent); stroke: color-mix(in srgb, var(--medal-silver) 60%, transparent); stroke-width: 2; }
+.areplay__fire { fill: color-mix(in srgb, var(--nade-fire) 40%, transparent); stroke: color-mix(in srgb, var(--nade-fire) 80%, transparent); stroke-width: 2; }
+.areplay__flash { fill: none; stroke: var(--white); stroke-width: 5; }
+.areplay__he { fill: color-mix(in srgb, var(--error) 25%, transparent); stroke: var(--error); stroke-width: 4; }
+.areplay__trail { fill: none; stroke: var(--nade); stroke-width: 2; opacity: 0.6; }
+.areplay__bomb { fill: var(--error); stroke: var(--black); stroke-width: 2; }
+.areplay__bomb-pulse { fill: none; stroke: var(--error); stroke-width: 3; opacity: 0.6; }
+
+.areplay__feed {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  pointer-events: none;
+}
+.areplay__kill {
+  display: flex;
+  gap: var(--space-1-5);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  font: var(--fw-semibold) var(--fs-12)/var(--leading-tight) var(--font-ui);
+}
+.areplay__kill-weapon { color: var(--text-muted); font-weight: var(--fw-regular); }
+
+.areplay__side { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.areplay__team { display: flex; flex-direction: column; gap: var(--space-0-5); }
+.areplay__head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 calc(-1 * var(--space-2));
+  padding: 0 var(--space-2) 0 calc(var(--space-2) * 2 + var(--space-2));
+}
+/* Name with the gun under it, then the health: its figure over a short bar. */
+.areplay__row {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.areplay__row--you { background: var(--surface-elevated); }
+.areplay__row--dead { opacity: 0.4; }
+.areplay__pip { width: 8px; height: 8px; border-radius: 50%; }
+.areplay__pip--t { background: var(--medal-gold); }
+.areplay__pip--ct { background: var(--accent); }
+.areplay__who-block { display: flex; flex-direction: column; min-width: 0; line-height: var(--leading-tight); }
+.areplay__who, .areplay__gun { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.areplay__gun { color: var(--text-muted); font-size: var(--fs-11); min-height: 13px; }
+.areplay__health { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); }
+.areplay__hp { height: 4px; border-radius: var(--radius-xs); background: var(--surface-elevated); overflow: hidden; }
+.areplay__hp span { display: block; height: 100%; background: var(--success); }
+.areplay__hp-n { text-align: end; font-family: var(--font-ui); font-size: var(--fs-11); line-height: var(--leading-none); min-height: 11px; }
+.areplay__facts { margin: 0; }
+
+.areplay__controls { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.areplay__play {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent-fill);
+  color: var(--white);
+  font-size: var(--fs-13);
+  cursor: pointer;
+}
+.areplay__play:hover { background: var(--accent-fill-hover); }
+.areplay__time { font: var(--fs-12)/var(--leading-none) var(--font-ui); color: var(--text-secondary); min-width: 86px; }
+.areplay__bar {
+  position: relative;
+  flex: 1 1 220px;
+  height: 14px;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  cursor: pointer;
+  touch-action: none;
+}
+.areplay__bar-fill { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; border-radius: var(--radius-inner); background: var(--accent-border); }
+.areplay__bar-end { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-muted); }
+.areplay__mark { position: absolute; top: 2px; width: 4px; height: 8px; margin-inline-start: calc(var(--space-0-5) * -1); border-radius: var(--radius-xs); pointer-events: none; }
+.areplay__mark--t { background: var(--medal-gold); }
+.areplay__mark--ct { background: var(--accent-hover); }
+
+/* Review: mistakes and highlights. */
+.areview { display: flex; flex-direction: column; gap: var(--space-4); }
+/* 8 Oct 2026: the two lists go one above the other unless each gets 340px,
+   and the round and time sit above the words rather than beside them. In
+   two narrow columns with the time beside it, a moment ran to five lines. */
+.areview__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--space-4); }
+.areview__column { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.areview__column .overline { margin: 0 0 var(--space-1); }
+.areview__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'when watch' 'text watch';
+  align-items: center;
+  gap: var(--space-0-5) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border-inline-start: 3px solid var(--error);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.areview__item--good { border-inline-start-color: var(--success); }
+.areview__when { grid-area: when; font: var(--fs-11)/var(--leading-tight) var(--font-ui); color: var(--text-muted); white-space: nowrap; }
+.areview__text { grid-area: text; }
+.areview__item .awatch { grid-area: watch; }
+
+.abest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(100deg, var(--accent-wash), var(--surface-elevated));
+}
+.abest--locked { border-color: var(--divider); background: var(--bg-secondary); }
+.abest__label { margin: 0 0 var(--space-1); color: var(--accent-hover); }
+.abest__title { margin: 0 0 var(--space-0-5); font: var(--fw-bold) var(--fs-20)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.abest__text p { margin: 0; }
+.abest__lock { max-width: 60ch; }
+.abest__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+.abest__clip { margin: calc(-1 * var(--space-2)) 0 0; }
+
+/* The after-match coach (2 Nov 2026, rebuilt 18 Nov 2026, AnalysisCoach.tsx).
+   Calm stack: one card after another, each rising in turn. The --motion-*
+   tokens collapse under reduced motion, so nothing here needs its own query. */
+.acoach { display: flex; flex-direction: column; gap: var(--space-4); }
+.acoach > * { animation: cs-rise var(--motion-slow) var(--ease-out) backwards; }
+.acoach > :nth-child(2) { animation-delay: var(--motion-stagger); }
+.acoach > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+.acoach > :nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+.acoach > :nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+.acoach > :nth-child(n + 6) { animation-delay: calc(var(--motion-stagger) * 5); }
+.acoach p { margin: 0; }
+
+.acoach__hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5, var(--space-4));
+  border-radius: var(--radius-inner);
+  background: linear-gradient(110deg, var(--accent-wash), var(--bg-secondary) 60%);
+  border-inline-start: 4px solid var(--accent);
+}
+.acoach__hero--great, .acoach__hero--good {
+  border-inline-start-color: var(--success);
+  background: linear-gradient(110deg, var(--success-wash), var(--bg-secondary) 60%);
+}
+.acoach__hero--tough, .acoach__hero--rough {
+  border-inline-start-color: var(--error);
+  background: linear-gradient(110deg, var(--error-wash), var(--bg-secondary) 60%);
+}
+.acoach__heroTop { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.acoach__verdict { font: var(--fw-bold) var(--fs-28)/var(--leading-tight) var(--font-display, var(--font-ui)); color: var(--text-primary); }
+.acoach__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.acoach-chip {
+  padding: var(--space-1) var(--space-2-5, var(--space-2));
+  border-radius: var(--radius-pill);
+  font: var(--fw-semibold) var(--fs-12)/var(--leading-tight) var(--font-ui);
+  border: 1px solid var(--divider);
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  animation: cs-pop var(--motion-slow) var(--ease-back) backwards;
+  animation-delay: calc(var(--motion-stagger) * 2);
+}
+.acoach-chip--good { color: var(--success); border-color: var(--success-line); background: var(--success-wash); }
+.acoach-chip--bad { color: var(--error-text, var(--error)); border-color: var(--error-line); background: var(--error-wash); }
+.acoach__speech {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 78ch;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--divider);
+  font: var(--text-body);
+  color: var(--text-secondary);
+}
+.acoach__speech p:first-child { color: var(--text-primary); }
+
+.acoach__follow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+}
+.acoach__follow .overline { grid-column: 1 / -1; }
+.acoach__followWhat { font: var(--fw-semibold) var(--fs-16)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.acoach__followNumbers { font: var(--text-small); color: var(--text-secondary); grid-column: 1; }
+.acoach__followSay { grid-column: 2; grid-row: 2 / span 2; align-self: center; font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui); }
+.acoach__follow--met { border-color: var(--success-line); }
+.acoach__follow--met .acoach__followSay, .acoach__follow--better .acoach__followSay { color: var(--success); }
+.acoach__follow--same .acoach__followSay { color: var(--accent-hover); }
+.acoach__follow--worse .acoach__followSay { color: var(--error-text, var(--error)); }
+
+.acoach__focus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(100deg, var(--accent-wash), var(--surface-elevated, var(--bg-secondary)));
+}
+.acoach__focus--clear { border-color: var(--success-line); background: var(--success-wash); }
+.acoach__focusLabel { color: var(--accent-hover); }
+.acoach__focusText { font: var(--fw-bold) var(--fs-20)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.acoach__focusRow, .acoach__itemRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.acoach__facts { display: flex; flex-direction: column; gap: var(--space-0-5); font: var(--text-small); color: var(--text-secondary); }
+.acoach-goal {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-fill);
+  color: var(--white);
+  font: var(--fw-semibold) var(--fs-13)/var(--leading-tight) var(--font-ui);
+}
+.acoach-goal--small { padding: var(--space-0-5) var(--space-2); font-size: var(--fs-12); background: transparent; color: var(--accent-hover); border: 1px solid var(--accent-border); }
+.acoach-usual { font: var(--text-small); color: var(--text-secondary); }
+
+.acoach-bar { display: inline-flex; align-items: center; gap: var(--space-2); }
+.acoach-bar__track { display: inline-flex; gap: var(--space-0-5); }
+.acoach-bar__cell { width: 8px; height: 8px; border-radius: var(--radius-xs); background: color-mix(in srgb, var(--text-secondary) 28%, transparent); }
+.acoach-bar__cell--on { animation: cs-pop var(--motion-base) var(--ease-out) backwards; }
+.acoach-bar--good .acoach-bar__cell--on { background: var(--success); }
+.acoach-bar--mid .acoach-bar__cell--on { background: var(--accent); }
+.acoach-bar--bad .acoach-bar__cell--on { background: var(--error); }
+.acoach-bar__label { font: var(--text-small); color: var(--text-secondary); }
+
+.acoach__list { gap: var(--space-2); }
+.acoach__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding: var(--space-2-5, var(--space-2)) var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border-inline-start: 3px solid var(--error);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  transition: transform var(--motion-base) var(--ease-standard), background-color var(--motion-base) var(--ease-standard);
+}
+.acoach__item:hover { transform: translateX(2px); background: var(--surface-elevated, var(--bg-secondary)); }
+/* Good items are green (the rule above comes after .areview__item--good). */
+.acoach__item.areview__item--good { border-inline-start-color: var(--success); }
+.acoach__item--urgent { background: var(--error-wash); }
+.acoach__text { color: var(--text-primary); font: var(--fw-medium) var(--fs-14)/var(--leading-normal) var(--font-ui); }
+.acoach__tip { color: var(--text-secondary); font: var(--text-small); }
+.acoach__tip .overline { margin-inline-end: var(--space-1); }
+.acoach__moments { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.acoach__moment { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+.acoach__rounds, .acoach__plan { display: flex; flex-direction: column; gap: var(--space-2); }
+.acoach__roundsRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-3); }
+.acoach-round {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border-top: 3px solid var(--success);
+}
+.acoach-round--worst { border-top-color: var(--error); }
+.acoach-round__line { font: var(--fw-semibold) var(--fs-16)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.acoach-round__why { font: var(--text-small); color: var(--text-secondary); }
+.acoach-round .awatch { margin-top: var(--space-1); }
+
+.acoach__plan {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px dashed var(--divider);
+}
+.acoach__routineButtons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.acoach__plan .acoach__planSub { margin-top: var(--space-2); font: var(--fw-semibold) var(--fs-13)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.acoach__drills { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); counter-reset: drill; }
+.acoach__drill { display: flex; align-items: baseline; gap: var(--space-3); font: var(--text-small); color: var(--text-primary); }
+.acoach__drillTime {
+  flex: none;
+  min-width: 56px;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-pill);
+  text-align: center;
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  font-weight: var(--fw-semibold);
+}
+.acoach__drill--match::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+
+@media (max-width: 640px) {
+  .acoach__follow { grid-template-columns: 1fr; }
+  .acoach__followSay { grid-column: 1; grid-row: auto; }
+  .acoach__verdict { font-size: var(--fs-24); }
+}
+
+/* Entries and trades (2 Nov 2026, EntriesTrades.tsx). */
+/* 18 Nov 2026: the shared 68px number column cut "Opening duels", "Trade
+   kills" and "1 / 17 · 6%" down to dots. This table's number columns are wide
+   enough for their own words, and the table scrolls sideways before it
+   squashes. */
+.stat-table.etrades { min-width: 760px; }
+.stat-table.etrades th.stat-table__num,
+.stat-table.etrades td.stat-table__num { width: 150px; }
+.etrades td:first-child { font-weight: var(--fw-semibold); color: var(--text-primary); }
+.etrades tbody tr:last-child td { border-top: 1px solid var(--divider, var(--border)); }
+.etrades__compare { margin-top: var(--space-2); }
+
+/* 22 Dec 2026, the personal coach: role lines, up to three points, the role
+   question. Calm: no glow, no movement beyond the page's own. */
+.acoach__roles { display: flex; flex-direction: column; gap: var(--space-1); }
+.acoach__role { margin: 0; font: var(--text-small); color: var(--text-secondary); }
+.acoach__roleSide { font-weight: var(--fw-semibold); color: var(--text-primary); margin-inline-end: var(--space-1); }
+.acoach__point {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-subtle, var(--accent-border));
+  background: var(--surface-elevated, var(--bg-secondary));
+}
+.acoach__point:first-of-type { border-color: var(--accent-border); }
+.acoach__point--praise { border-color: var(--success-line); background: var(--success-wash); }
+.acoach__pointLead { color: var(--accent-hover); margin: 0; }
+.acoach__pointPraise { margin: 0; font: var(--fw-semibold) var(--fs-16, var(--fs-13))/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.acoach__pointText { margin: 0; font: var(--fw-bold) var(--fs-16, var(--fs-13))/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.acoach__pointRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.acoach__check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px dashed var(--accent-border);
+  font: var(--text-small);
+  color: var(--text-primary);
+}
+.acoach__check p { margin: 0; }
+.acoach__more { align-self: flex-start; }
+
+/* 22 Dec 2026, Stats page "My role" (MyRolePanel). Admin-free player page: calm, no glow. */
+.myrole { display: flex; flex-direction: column; gap: var(--space-3); }
+.myrole__side { display: flex; flex-direction: column; gap: var(--space-1); }
+.myrole__label { font: var(--fw-semibold) var(--fs-13)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.myrole__select { max-width: 320px; }
+.myrole__igl { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--text-small); color: var(--text-primary); }
+
+/* 22 Dec 2026: points after the first, one line each until clicked. */
+.acoach__pointShort {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-subtle, var(--accent-border));
+  background: var(--surface-elevated, var(--bg-secondary));
+  color: var(--text-primary);
+  font: var(--text-small);
+  cursor: pointer;
+}
+.acoach__pointShort:hover { border-color: var(--accent-border); }
+.acoach__pointShort--praise { border-color: var(--success-line); }
+/* Coach check (22 Dec 2026): the rough-day line before the one fix, and a point repeated from last map. */
+.acoach__roughNote { margin: 10px 0 4px; color: var(--text-secondary); font-style: italic; }
+.acoach__point--still { opacity: 0.85; }
+.acoach__point--still .acoach__pointText { margin-bottom: 2px; }

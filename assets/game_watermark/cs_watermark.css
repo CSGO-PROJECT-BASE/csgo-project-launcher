@@ -1,0 +1,452 @@
+/* CS:GO Project: the watermark in the top left of the game (28 Sep 2026).
+   Colours and font are the launcher's: CS:GO in white (#f2f5f9), PROJECT
+   in the launcher blue (#4e82ff), both lines in Fraunces Soft (29 Sep 2026):
+   the wordmark as CSBrand (bold, cut down to its letters), the name as
+   CSText (bold, every letter). The font files are
+   csgo/panorama/fonts/csgoproject-brand.ttf and csgoproject-text.ttf.
+
+   Family names are written WITHOUT quotes: a quoted name is not matched and
+   the text falls back to the game's own font (seen 29 Sep 2026). Valve's own
+   sheets write multi-word names such as Stratum2 Regular Monodigit bare. */
+
+.cs-watermark
+{
+	flow-children: down;
+	horizontal-align: left;
+	vertical-align: top;
+	width: fit-children;
+	height: fit-children;
+	opacity: 0.9;
+}
+
+.cs-watermark--hud
+{
+	margin-left: 18px;
+	margin-top: 10px;
+}
+
+/* The main menu has a 96px wide bar of buttons down its left edge. */
+.cs-watermark--menu
+{
+	margin-left: 114px;
+	margin-top: 16px;
+}
+
+.cs-watermark--off
+{
+	visibility: collapse;
+}
+
+.cs-watermark__brand
+{
+	flow-children: right;
+}
+
+.cs-watermark__word
+{
+	font-family: CSBrand, Stratum2;
+	font-weight: normal;
+	font-size: 22px;
+	color: #f2f5f9;
+	text-shadow-fast: 1px 1px #000000aa;
+}
+
+.cs-watermark__word--strike
+{
+	color: #4e82ff;
+	margin-left: 7px;
+}
+
+.cs-watermark__name
+{
+	font-family: CSText, notosans, Stratum2;
+	font-weight: normal;
+	font-size: 14px;
+	color: #f2f5f9;
+	opacity: 0.85;
+	margin-top: 1px;
+	text-shadow-fast: 1px 1px #000000aa;
+}
+
+.cs-watermark--noname .cs-watermark__name
+{
+	visibility: collapse;
+}
+
+.cs-watermark--menu .cs-watermark__word
+{
+	font-size: 26px;
+}
+
+.cs-watermark--menu .cs-watermark__name
+{
+	font-size: 16px;
+}
+
+/* THE DEATH BANNER (29 Nov 2026): "This match is being played on CS:GO
+   PROJECT", low in the middle of the screen for 4 seconds after the player
+   dies in a live match. Made by cs_watermark.js (see "THE DEATH BANNER"
+   there). Sizes are in the HUD's own units, where the screen is 1080 high.
+
+   To make it bigger or smaller, change the font sizes, the padding and the
+   divider height together. To move it up or down, change margin-bottom. */
+
+.cs-dthb
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+	margin-bottom: 128px;
+	width: fit-children;
+	height: fit-children;
+	background-color: #0b111cf0;
+	opacity: 0;
+	transform: translateY( 10px );
+	transition-property: opacity, transform;
+	transition-duration: 0.3s;
+	transition-timing-function: ease-out;
+}
+
+.cs-dthb--off
+{
+	visibility: collapse;
+}
+
+.cs-dthb--in
+{
+	opacity: 1;
+	transform: translateY( 0px );
+}
+
+.cs-dthb__content
+{
+	flow-children: right;
+	padding: 8px 22px 8px 22px;
+}
+
+.cs-dthb__small
+{
+	flow-children: down;
+	vertical-align: center;
+}
+
+.cs-dthb__line
+{
+	horizontal-align: right;
+	font-family: CSText, notosans, Stratum2;
+	font-weight: normal;
+	font-style: italic;
+	font-size: 15px;
+	color: #9fb4d6;
+}
+
+.cs-dthb__divider
+{
+	width: 1px;
+	height: 30px;
+	vertical-align: center;
+	margin-left: 14px;
+	margin-right: 14px;
+	background-color: #4e82ffb3;
+}
+
+.cs-dthb__wordmark
+{
+	flow-children: right;
+	vertical-align: center;
+	/* 1 Dec 2026: the brand font keeps room under its letters for tails that
+	   capitals never use, so CS:GO PROJECT sat about 4px high in the box
+	   (seen in the game). This puts it in the middle. */
+	margin-top: 4px;
+}
+
+.cs-dthb__word
+{
+	font-family: CSBrand, Stratum2;
+	font-weight: normal;
+	font-size: 26px;
+	color: #f2f5f9;
+}
+
+.cs-dthb__word--strike
+{
+	color: #4e82ff;
+	margin-left: 7px;
+}
+
+/* The border: four thin blue sides that grow one after another, starting
+   at the top left corner and going round counter-clockwise. Each side is
+   pinned to the corner it starts from, so it grows away from it. */
+
+.cs-dthb__edge
+{
+	background-color: #4e82ff;
+	transition-duration: 0.25s;
+	transition-timing-function: linear;
+}
+
+.cs-dthb__edge--left
+{
+	horizontal-align: left;
+	vertical-align: top;
+	width: 2px;
+	height: 0%;
+	transition-property: height;
+	transition-delay: 0.2s;
+}
+
+.cs-dthb__edge--bottom
+{
+	horizontal-align: left;
+	vertical-align: bottom;
+	width: 0%;
+	height: 2px;
+	transition-property: width;
+	transition-delay: 0.45s;
+}
+
+.cs-dthb__edge--right
+{
+	horizontal-align: right;
+	vertical-align: bottom;
+	width: 2px;
+	height: 0%;
+	transition-property: height;
+	transition-delay: 0.7s;
+}
+
+.cs-dthb__edge--top
+{
+	horizontal-align: right;
+	vertical-align: top;
+	width: 0%;
+	height: 2px;
+	transition-property: width;
+	transition-delay: 0.95s;
+}
+
+.cs-dthb--draw .cs-dthb__edge--left,
+.cs-dthb--draw .cs-dthb__edge--right
+{
+	height: 100%;
+}
+
+.cs-dthb--draw .cs-dthb__edge--bottom,
+.cs-dthb--draw .cs-dthb__edge--top
+{
+	width: 100%;
+}
+
+/* THE WARM-UP ROUTINE PANEL (29 Nov 2026): which drill the player is on and
+   how far through it, top middle of the screen while a routine from the
+   launcher's Warm-up page runs on a local game. Made by cs_watermark.js (see
+   "WARM-UP ROUTINES" there). To move it down or up, change margin-top. */
+
+.cs-rt
+{
+	horizontal-align: center;
+	vertical-align: top;
+	margin-top: 96px;
+	width: 340px;
+	height: fit-children;
+	flow-children: down;
+	padding: 10px 16px 10px 16px;
+	background-color: #0b111ce6;
+	border: 1px solid #4e82ff66;
+	border-radius: 4px;
+	transition-property: background-color, border;
+	transition-duration: 0.4s;
+	transition-timing-function: ease-out;
+}
+
+/* A new drill has started: two seconds brighter (cs_watermark.js), in place
+   of the game's centre message with its red "Alert" heading. */
+.cs-rt--new
+{
+	background-color: #16264af2;
+	border: 2px solid #4e82ff;
+}
+
+.cs-rt--off
+{
+	visibility: collapse;
+}
+
+.cs-rt__head
+{
+	width: 100%;
+	height: fit-children;
+}
+
+.cs-rt__brand
+{
+	horizontal-align: left;
+	font-family: CSText, notosans, Stratum2;
+	font-weight: bold;
+	font-size: 13px;
+	letter-spacing: 2px;
+	color: #4e82ff;
+}
+
+.cs-rt__step
+{
+	horizontal-align: right;
+	font-family: CSText, notosans, Stratum2;
+	font-size: 13px;
+	letter-spacing: 1px;
+	color: #9fb4d6;
+}
+
+.cs-rt__title
+{
+	margin-top: 4px;
+	font-family: CSText, notosans, Stratum2;
+	font-weight: bold;
+	font-size: 19px;
+	color: #f2f5f9;
+}
+
+.cs-rt__track
+{
+	margin-top: 8px;
+	width: 100%;
+	height: 5px;
+	background-color: #ffffff1f;
+	border-radius: 2px;
+}
+
+.cs-rt__fill
+{
+	width: 0%;
+	height: 100%;
+	background-color: #4e82ff;
+	border-radius: 2px;
+	transition-property: width;
+	transition-duration: 0.25s;
+	transition-timing-function: linear;
+}
+
+.cs-rt--done .cs-rt__fill
+{
+	background-color: #3ecf8e;
+}
+
+.cs-rt__line
+{
+	margin-top: 7px;
+	font-family: CSText, notosans, Stratum2;
+	font-size: 16px;
+	color: #f2f5f9;
+}
+
+.cs-rt__hint
+{
+	margin-top: 3px;
+	font-family: CSText, notosans, Stratum2;
+	font-size: 12px;
+	color: #9fb4d680;
+}
+
+/* The routine's buttons on the pause menu (Esc), bottom middle. */
+
+.cs-rtm
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+	margin-bottom: 70px;
+	width: fit-children;
+	height: fit-children;
+	flow-children: down;
+	padding: 12px 18px 14px 18px;
+	background-color: #0b111cf0;
+	border: 1px solid #4e82ff66;
+	border-radius: 4px;
+}
+
+.cs-rtm--off
+{
+	visibility: collapse;
+}
+
+.cs-rtm__title
+{
+	horizontal-align: center;
+	font-family: CSText, notosans, Stratum2;
+	font-weight: bold;
+	font-size: 14px;
+	letter-spacing: 2px;
+	color: #4e82ff;
+}
+
+.cs-rtm__row
+{
+	margin-top: 9px;
+	flow-children: right;
+}
+
+.cs-rtm__btn
+{
+	margin-left: 5px;
+	margin-right: 5px;
+	padding: 8px 18px 8px 18px;
+	background-color: #1a2740;
+	border: 1px solid #4e82ff80;
+	border-radius: 3px;
+}
+
+.cs-rtm__btn:hover
+{
+	background-color: #4e82ff;
+}
+
+.cs-rtm__btn Label
+{
+	font-family: CSText, notosans, Stratum2;
+	font-size: 17px;
+	color: #f2f5f9;
+}
+
+/* The same three buttons when they sit in the pause menu's own side bar
+   (NEXT, RESTART, END under a small WARM-UP heading). */
+
+.cs-rtn
+{
+	width: 100%;
+	height: fit-children;
+	flow-children: down;
+	margin-top: 10px;
+	padding-top: 8px;
+	border-top: 1px solid #4e82ff80;
+}
+
+.cs-rtn__title
+{
+	horizontal-align: center;
+	font-family: CSText, notosans, Stratum2;
+	font-weight: bold;
+	font-size: 11px;
+	letter-spacing: 1px;
+	color: #4e82ff;
+}
+
+.cs-rtn__col
+{
+	width: 100%;
+	flow-children: down;
+	margin-top: 4px;
+}
+
+.cs-rtn .cs-rtm__btn
+{
+	width: 100%;
+	height: 38px;
+	margin: 3px 0px 3px 0px;
+	padding: 0px;
+}
+
+.cs-rtn .cs-rtm__btn Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-size: 12px;
+	font-weight: bold;
+}

@@ -1,0 +1,153 @@
+/* Ported from draw_settings: one panel per group, each a labelled row of
+   controls with the explanation underneath. The GDI version measured the fixed
+   launch-option chip with GetTextExtentPoint32A and dropped it when the window
+   got narrow; here it is an inline element that wraps, which is the same
+   intent expressed by the layout rather than by arithmetic. */
+
+.field-label {
+  display: block;
+  font: var(--text-label);
+  color: var(--text-secondary);
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.field-label:first-child { margin-top: var(--space-2); }
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settings-row .field { flex: 1 1 260px; }
+
+/* The required flags. A chip, not a field: they are applied to every launch and
+   are not the player's to edit. */
+.settings-fixed {
+  flex: none;
+  padding: 0 var(--space-3);
+  height: var(--control-height-lg);
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+  font: var(--text-caption);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.settings-hint {
+  font: var(--text-small);
+  color: var(--text-muted);
+  margin: var(--space-3) 0 0;
+}
+
+.settings-preview {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.settings-preview__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.settings-preview__line code {
+  font: var(--text-code);
+  color: var(--text-primary);
+  user-select: text;
+  /* Breaks between options where it can, inside one only when it must
+     (8 Oct 2026); break-all split "-novid" into "-novi" / "d". */
+  overflow-wrap: anywhere;
+}
+
+/* An option moves to the next line whole; only one longer than the line
+   itself is broken. */
+.settings-preview__piece {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* The options field in the same typeface as the fixed options beside it and
+   the full line under it (8 Oct 2026), so the three read as one command. */
+.settings-row .settings-args { font: var(--text-code); }
+
+.settings-preview__note {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  margin: var(--space-2) 0 0;
+}
+
+/* A pending correction is the interesting half, so it takes the accent. */
+.settings-preview__note--fix { color: var(--accent); }
+
+.settings-row--sound { gap: var(--space-4); }
+
+/* The volume groove. A real range input rather than a hand-drawn track: the
+   GDI version had to own its own hit area because it was painting pixels, and
+   an input already handles the pointer, the keyboard and focus. */
+.slider {
+  flex: 1 1 200px;
+  min-width: 140px;
+  height: 28px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider:disabled { cursor: default; }
+
+.slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-elevated);
+  border: 1px solid var(--divider);
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(var(--space-2) * -1);
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--accent);
+}
+
+.slider:disabled::-webkit-slider-thumb { border-color: var(--text-muted); }
+
+.settings-volume {
+  flex: none;
+  min-width: 56px;
+  font: var(--text-body);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row of links to each section, at the top of the page (29 Nov 2026). */
+.settings-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.settings-jump__link {
+  padding: var(--space-1-5) var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.settings-jump__link:hover { color: var(--text-primary); border-color: var(--accent); }

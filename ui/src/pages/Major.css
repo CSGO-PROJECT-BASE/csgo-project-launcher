@@ -1,0 +1,73 @@
+/* The Major page (10 Oct 2026): the prize pool strip above the tabs. */
+
+.major__pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent-border, var(--divider));
+  border-radius: var(--radius-inner);
+}
+
+.major__pool-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  flex: 0 0 auto;
+}
+
+.major__pool-amount {
+  font: var(--text-dialog);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.major__pool-note {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+/* The Major as it happens (10 Nov 2026). */
+.major__headline {
+  margin: 0 0 var(--space-4);
+}
+
+.major__mine,
+.major__times,
+.major__admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-panel);
+  background: var(--bg-secondary);
+}
+
+.major__next {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.major__play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.major__admin {
+  margin-top: var(--space-4);
+}
+
+.major__admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}

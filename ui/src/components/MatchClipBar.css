@@ -1,0 +1,82 @@
+/* "Make a video clip", above the scoreboard of a match (MatchClipBar.tsx). */
+
+.clipbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(100deg, var(--accent-wash), var(--surface-elevated));
+}
+
+.clipbar--locked {
+  border-color: var(--divider);
+  background: var(--bg-secondary);
+}
+
+.clipbar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.clipbar__text { min-width: 0; flex: 1 1 320px; }
+.clipbar__text p { margin: 0; }
+.clipbar__label { margin: 0 0 var(--space-1); color: var(--accent-hover); }
+.clipbar__title { font: var(--fw-bold) var(--fs-18)/var(--leading-tight) var(--font-ui); color: var(--text-primary); }
+.clipbar__line { margin-top: var(--space-0-5); max-width: 80ch; }
+
+.clipbar__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.clipbar__progress {
+  height: 4px;
+  border-radius: var(--radius-xs);
+  background: var(--divider);
+  overflow: hidden;
+}
+
+.clipbar__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  transition: width var(--motion-slow) var(--ease-standard);
+}
+
+/* Before the filming has a figure: a short bar sliding along. */
+.clipbar__progress-fill--waiting {
+  width: 30%;
+  animation: clipbar-slide var(--motion-pulse) var(--ease-standard) infinite alternate;
+}
+
+@keyframes clipbar-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(233%); }
+}
+/* Right to left: the bar starts on the right and slides left. */
+[dir='rtl'] .clipbar__progress-fill--waiting { animation-name: clipbar-slide-rtl; }
+@keyframes clipbar-slide-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(-233%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clipbar__progress-fill--waiting { animation: none; width: 100%; opacity: 0.5; }
+}
+
+.clipbar__video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-inner);
+  background: var(--black);
+}

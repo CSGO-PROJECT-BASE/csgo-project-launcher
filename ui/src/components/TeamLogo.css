@@ -1,0 +1,26 @@
+/* A team logo, or the tag on a plate when there is none. */
+
+.team-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  object-fit: cover;
+  user-select: none;
+}
+
+.team-logo--sm { width: 28px; height: 28px; font-size: var(--fs-10); }
+.team-logo--md { width: 44px; height: 44px; font-size: var(--fs-13); }
+.team-logo--lg { width: 96px; height: 96px; font-size: var(--fs-24); border-radius: var(--radius-control); }
+
+.team-logo--plate {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  color: var(--accent);
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+}

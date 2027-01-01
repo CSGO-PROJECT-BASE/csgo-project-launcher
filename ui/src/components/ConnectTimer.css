@@ -1,0 +1,35 @@
+/* The connect countdown beside the CONNECT button. Reads as a clock first --
+   big tabular numerals -- with a quiet caption under it saying what running out
+   costs. Tone shifts from calm to warning to failed as the window closes. */
+
+.ctimer {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ctimer__count {
+  font: var(--text-metric);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-none);
+  color: var(--text-primary);
+}
+
+.ctimer__label {
+  font: var(--text-small);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ctimer--urgent .ctimer__count {
+  color: var(--warning, var(--medal-gold));
+}
+
+.ctimer--expired .ctimer__count {
+  color: var(--error, var(--error-text));
+}
+
+.ctimer--expired .ctimer__label {
+  color: var(--error, var(--error-text));
+}

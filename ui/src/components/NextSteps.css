@@ -1,0 +1,71 @@
+/* Three steps with a numeric marker each -- the client's recurring "technical"
+   plate motif, used sparingly. */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps__item { display: flex; gap: var(--space-3); }
+
+/* --- The numerals --------------------------------------------------------
+ * These were set in `.overline`, which is why they never looked centred. Two
+ * things in that class fight a centred glyph in a 18px box:
+ *
+ *   letter-spacing: 0.08em  — tracking is applied AFTER the last character as
+ *     well as between characters, so the glyph plus its trailing space is what
+ *     gets centred, and the digit itself lands ~0.5px left of centre.
+ *   line-height: 1.3        — 14.3px of line box inside an 18px circle, whose
+ *     half-leading is then split against the digit's own asymmetric bearings.
+ *
+ * Neither is fixable with a magic offset, because both scale with the font;
+ * the fix is to stop borrowing a label style for a number. The marker now has
+ * its own type: --font-ui at line-height 1 with no tracking (see the numeral
+ * note in tokens.css), tabular figures so 1/2/3 occupy identical widths, and
+ * flex centring on both axes.
+ *
+ * `border-radius: 50%` rather than --radius-inner: at 20px, an 8px radius is a
+ * rounded square, and these read as circles everywhere they are described. */
+.steps__marker {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-px);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+
+  font: var(--text-eyebrow);
+  line-height: var(--leading-none);
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  /* The number is accent blue. */
+  color: var(--accent);
+}
+
+.steps__text { display: flex; flex-direction: column; min-width: 0; }
+
+.steps__title {
+  font: var(--text-small);
+  color: var(--text-primary);
+}
+
+.steps__detail {
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* A first-week step that is done. */
+.steps__marker--done {
+  color: var(--success);
+  border-color: var(--success);
+}

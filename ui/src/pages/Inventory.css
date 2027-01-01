@@ -1,0 +1,295 @@
+/* Ported from draw_inventory, with one structural change: the GDI grid pages
+   twenty items at a time because a thousand cards cannot be drawn per frame.
+   This one virtualises instead, so pagination is gone -- it was a workaround
+   for the renderer, not something a player wanted. */
+
+.inventory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  gap: var(--space-3);
+}
+
+/* Two rows and slimmer padding (8 Oct 2026): the toolbar used to be three
+   rows inside a full panel's padding and took 190px, which at the smaller
+   window sizes left room for one row of cards. */
+.inv-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.inv-bar__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.inv-bar__search { flex: 1 1 260px; height: var(--control-height); }
+
+.inv-bar__select { flex: 0 0 auto; height: var(--control-height); }
+
+.inv-bar__select--currency { min-width: 88px; }
+.inv-bar__select--page { min-width: 108px; }
+
+.inv-bar__row--meta { gap: var(--space-2) var(--space-4); }
+
+/* Counts on the left, buttons on the right, on ONE row while they fit: the
+   count and the total stack in two short lines, about a button's height, so
+   the buttons have the width. */
+.inv-bar__summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inv-bar__count {
+  white-space: nowrap;
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-bar__total {
+  white-space: nowrap;
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-bar__total strong { color: var(--success); font-weight: var(--fw-bold); }
+.inv-bar__pending { color: var(--text-muted); }
+
+.inv-bar__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font: var(--text-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* The tools row (10 Oct 2026): the selection's buttons on the left, the
+   inventory-wide tools on the right. Both groups wrap independently and
+   the row itself wraps when the two together do not fit, so a button is
+   never clipped at the panel's edge. */
+.inv-bar__row--tools {
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-4);
+}
+
+.inv-bar__selection {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.inv-bar__selection:empty { display: none; }
+
+.inv-bar__actions {
+  margin-inline-start: auto;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.inv-bar__row--meta .inv-bar__toggle {
+  margin-inline-start: auto;
+}
+
+/* A button's words stay on one line; when there are more buttons than room,
+   the row wraps instead (8 Oct 2026). Squeezed, every label broke in two --
+   "Clear / inventory", "Quick / open...". Slightly shorter than a page's
+   main buttons, as they are toolbar controls. */
+/* Full control height (10 Oct 2026): the 34px toolbar size clipped the
+   descenders of every label ("Clear inventory..." lost its bottom). The
+   bar is a little taller for it; the words are whole. */
+.inv-bar__actions .btn,
+.inv-bar__selection .btn,
+.inv-bar__find .btn,
+.inv-selbar .btn {
+  height: var(--control-height);
+  padding: 0 var(--space-4);
+  line-height: var(--leading-none);
+  white-space: nowrap;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+/* The scroll container is the page's, not the shell's: the toolbar stays put
+   while a thousand items move under it. */
+.inv-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the scrollbar so the grid does not shift when it appears. */
+  padding-inline-end: var(--space-2);
+}
+
+.inv-spacer { position: relative; }
+
+.inv-grid {
+  display: grid;
+  /* Kept in step with CARD_GAP in Inventory.tsx (the virtual rows' pitch). */
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.inv-empty { padding: var(--space-8) 0; }
+
+/* A storage unit's card sits in a hover/focus trigger; the wrapper is a plain
+   grid cell so the card is laid out exactly as an unwrapped one. */
+.inv-unit { position: relative; min-width: 0; }
+
+/* The card itself moved to components/ItemCard.css. It is drawn on four
+   screens now -- the backpack, both sides of a trade composer, an offer row and
+   a profile -- and a card definition that lives in one page's stylesheet is a
+   card the other four pages have to copy. */
+
+/* Pagination. Virtualisation is what makes the grid fast; pages are what make
+   a large inventory navigable -- 168 items in one scroll has no landmarks.
+   At the end of the list inside the scroll since 8 Oct 2026, so it costs the
+   grid no height until the player gets there. */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.pager__button { height: 34px; white-space: nowrap; }
+
+.pager__label {
+  font: var(--text-small);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* 18 Oct 2026: finding things on the left of the tools row. */
+.inv-bar__find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The selection bar: only while something is selected, set apart from the
+   tools by an accent edge, its buttons grouped by what they do with a thin
+   rule between groups, and Delete alone at the far end. */
+.inv-selbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-inner);
+  animation: inv-selbar-in var(--motion-fast) var(--ease-out);
+}
+
+@keyframes inv-selbar-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-selbar { animation: none; }
+}
+
+.inv-selbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+}
+
+.inv-selbar__group:empty { display: none; }
+
+.inv-selbar__group + .inv-selbar__group {
+  border-inline-start: 1px solid var(--divider);
+}
+
+.inv-selbar__group--count {
+  padding-inline-start: 0;
+}
+
+.inv-selbar__count {
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-selbar__group--danger {
+  margin-inline-start: auto;
+  padding-inline-end: 0;
+}
+
+/* Delete has its own end of the bar; no rule needed before it. */
+.inv-selbar__group + .inv-selbar__group--danger {
+  border-inline-start: none;
+}
+
+/* -- right-drag selection (20 Oct 2026) ------------------------------------
+   The box a right-button drag draws over the grid. It lives inside the
+   spacer, in the list's own coordinates, so it scrolls with the cards. */
+.inv-marquee {
+  position: absolute;
+  z-index: var(--z-above);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  pointer-events: none;
+}
+
+/* No text selection or hover flicker while a drag sweeps across the cards. */
+.inv-dragging,
+.inv-dragging * { user-select: none; }
+.inv-dragging .inv-scroll { cursor: crosshair; }
+
+.inv-bar__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  overflow: hidden;
+  font: var(--text-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.inv-bar__hint .icon { flex: none; }
+
+/* 16 Dec 2026: the filter pills get their own row, set off from the search
+   row above by a thin rule; the counts share the tools row with the buttons. */
+.inv-bar__row--filters {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--divider);
+}
+
+.inv-bar__row--filters > .fbar { flex: 1 1 auto; }
+
+.inv-bar__row--tools { align-items: center; }
+.inv-bar__row--tools .inv-bar__hint { flex: 0 1 auto; }

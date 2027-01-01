@@ -1,0 +1,47 @@
+/* "Clear items under <amount>" on the Inventory toolbar. */
+
+.clear-under {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--error);
+  border-radius: var(--radius-inner);
+}
+
+.clear-under__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.clear-under__label {
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.clear-under__field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.clear-under__symbol,
+.clear-under__code {
+  font: var(--text-small);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.clear-under__input {
+  width: 9ch;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.clear-under__plan {
+  margin: 0;
+}

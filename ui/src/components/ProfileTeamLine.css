@@ -1,0 +1,40 @@
+/* The "Team" line on a profile. */
+
+.profile-team {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.profile-team:hover {
+  background: var(--surface-hover);
+}
+
+.profile-team__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.profile-team__name {
+  font: var(--text-body);
+  color: var(--text-primary);
+}
+
+.profile-team__tag {
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+}
+
+.profile-team__role {
+  color: var(--text-muted);
+}

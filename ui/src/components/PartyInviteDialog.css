@@ -1,0 +1,196 @@
+/* The Invite window opened from the Party card.
+
+   Dimmed rather than blurred, the same as the shop's confirm window: a
+   backdrop-filter over the whole window is re-drawn on every frame behind it,
+   and this window has an animated background. */
+
+.invite-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background: var(--backdrop);
+}
+
+.invite-modal__card {
+  width: min(460px, 100%);
+  max-height: min(640px, calc(100vh - 2 * var(--space-8)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-dialog);
+  animation: cs-dialog-in var(--motion-base) var(--ease-standard);
+}
+
+@keyframes invite-modal-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-modal__card { animation: none; }
+}
+
+.invite__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.invite__title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.invite__places {
+  margin: var(--space-1) 0 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.invite__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.invite__close:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.invite__search { width: 100%; }
+
+/* The lists scroll; the heading, the search box and the notice stay put. */
+.invite__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline-end: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.invite__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.invite__section-title {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* The team block is the one new thing people come here for, so it gets a
+   plate of its own in the accent colour. */
+.invite__section--team {
+  padding: var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-control);
+  background: var(--accent-wash);
+}
+
+.invite__team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.invite__team-text { min-width: 0; }
+
+.invite__team-name {
+  margin: var(--space-1) 0 0;
+  font: var(--text-body);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.invite__team-detail {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.invite__team-detail--warning { color: var(--warning); }
+
+.invite__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.invite__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+}
+
+.invite__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.invite__name {
+  font: var(--text-small);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.invite__meta {
+  font: var(--text-label);
+  color: var(--text-muted);
+}
+
+/* "In party" and "Invited" sit where the button was, as quiet text: the row
+   is answered, there is nothing left to press. */
+.invite__tag {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-small);
+  color: var(--text-muted);
+  padding: 0 var(--space-2);
+}
+
+.invite__tag--sent { color: var(--accent); }
+
+.invite__empty {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.invite__notice { margin: 0; }

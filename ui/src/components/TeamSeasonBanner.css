@@ -1,0 +1,21 @@
+/* The team-season line above every team page. */
+
+.team-season-banner {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.team-season-banner__label {
+  flex: none;
+}
+
+.team-season-banner__text {
+  font: var(--text-small);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,21 @@
+/* The season picker. Built on Select so it matches every other picker in the
+   launcher; only its size and the label beside it live here. */
+
+.season-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.season-select__label {
+  color: var(--text-overline);
+  white-space: nowrap;
+}
+
+.season-select__input {
+  /* --control-height, not the .field default: this sits in a panel header
+     beside the title, where a 48px control would outgrow the row. */
+  height: var(--control-height);
+  font: var(--text-small);
+}

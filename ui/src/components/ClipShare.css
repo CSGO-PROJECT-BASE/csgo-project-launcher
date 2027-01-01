@@ -1,0 +1,140 @@
+/* Share a clip to YouTube or TikTok (19 Nov 2026), under the Clips page player. */
+.clipshare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  animation: clipshare-rise var(--motion-slow) var(--ease-out) both;
+}
+
+.clipshare__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.clipshare__connect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.clipshare__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.clipshare__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.clipshare__text {
+  min-height: 120px; /* four lines, the ready-made YouTube text, with the room round them */
+  resize: vertical;
+  font-family: inherit;
+}
+
+.clipshare__note {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.clipshare__caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-control);
+}
+
+.clipshare__caption-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.clipshare__reward {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.clipshare__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.clipshare__legal {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-12);
+}
+
+.clipshare__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.clipshare__status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.clipshare__bar {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--tint-08);
+}
+
+.clipshare__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--motion-base) var(--ease-out);
+}
+
+@keyframes clipshare-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clipshare {
+    animation: none;
+  }
+  .clipshare__bar-fill {
+    transition: none;
+  }
+}

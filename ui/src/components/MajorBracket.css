@@ -1,0 +1,93 @@
+/* The Major's single-elimination bracket: one column per round, matches
+   spread evenly so the lines between rounds meet in the middle. */
+
+.bracket {
+  display: flex;
+  gap: var(--space-6);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.bracket__round {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.bracket__title {
+  margin: 0 0 var(--space-3);
+}
+
+.bracket__matches {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--space-4);
+}
+
+.bracket__match {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.bracket__match--live {
+  border-color: var(--accent);
+}
+
+.bracket__slot {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--bg-secondary);
+  font: var(--text-small);
+  color: var(--text-primary);
+}
+
+.bracket__slot--empty .bracket__name {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.bracket__slot--winner {
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+}
+
+.bracket__seed {
+  font-family: var(--font-ui);
+  font-size: var(--fs-11);
+  color: var(--text-overline);
+}
+
+.bracket__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bracket__score {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.bracket__when {
+  margin-top: var(--space-0-5);
+  text-align: end;
+}
+
+.bracket__link {
+  display: none;
+}

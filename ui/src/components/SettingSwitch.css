@@ -1,0 +1,96 @@
+/* An on/off option as a row (8 Oct 2026): words on the left, the switch on
+   the right, a hairline between rows. See SettingSwitch.tsx for why. */
+
+.setting-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--divider);
+}
+
+/* No rule above the first row: the panel's title already ends the header. */
+.setting-switch:first-child,
+.panel__header + .setting-switch { border-top: 0; padding-top: 0; }
+.setting-switch:last-child { padding-bottom: 0; }
+
+.setting-switch__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.setting-switch__label {
+  font: var(--text-body);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.setting-switch__hint {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.setting-switch--disabled .setting-switch__label { color: var(--text-secondary); }
+
+/* The switch: a track with a sliding knob, and the state in words beside it,
+   so the colour is never the only thing saying which way it is. */
+.switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-label);
+  cursor: pointer;
+}
+
+.switch:disabled { cursor: default; opacity: 0.5; }
+
+.switch__track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  border: 1px solid var(--text-disabled);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+
+.switch--on .switch__track { background: var(--accent); border-color: var(--accent); }
+.switch--on .switch__thumb { transform: translateX(18px); background: var(--white); }
+/* Arabic reads right to left: the thumb starts on the right, so it moves left. */
+[dir='rtl'] .switch--on .switch__thumb { transform: translateX(-18px); }
+
+.switch__state {
+  min-width: 3.5em;
+  text-align: start;
+  color: var(--text-secondary);
+}
+
+.switch--on .switch__state { color: var(--text-primary); }
+
+.switch:hover:not(:disabled) .switch__track { border-color: var(--accent-border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .switch__track,
+  .switch__thumb { transition: none; }
+}

@@ -1,0 +1,28 @@
+/* Shared motion (20 Oct 2026, R2).
+ *
+ * The launcher's few movements, written once. Timings come from Panorama:
+ * state changes 0.25 s ease-in-out (--motion-base), dialogs drop in over
+ * 0.2-0.25 s from slightly larger and slightly higher (Panorama drops from
+ * 1.25x; that is softened to 1.04x here), and the long reveals use the case
+ * reel's own curve. Reduced motion collapses every --motion-* token
+ * (tokens.css), so nothing here needs its own media query.
+ */
+@keyframes cs-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cs-dialog-in {
+  from { opacity: 0; transform: translateY(-8px) scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cs-rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cs-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}

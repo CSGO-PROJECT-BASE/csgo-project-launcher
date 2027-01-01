@@ -1,0 +1,199 @@
+/*
+ * The ready-check (R2, 20 Oct 2026): a band across the whole window, as the
+ * game draws it, above everything -- a match can be found on any page, and the
+ * accept window is short, so the prompt must be impossible to miss and
+ * impossible to leave half-covered by the page underneath.
+ */
+
+.accept-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-match-found);
+  display: flex;
+  align-items: center;
+  background: var(--backdrop);
+  animation: cs-fade-in var(--motion-fast) var(--ease-out);
+}
+
+.accept-band {
+  width: 100%;
+  padding-block: var(--space-8);
+  padding-inline: var(--space-6);
+  background: var(--surface-elevated);
+  border-block: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-dialog);
+  animation: accept-band-in var(--motion-base) var(--ease-out);
+}
+
+@keyframes accept-band-in {
+  from { transform: scaleY(0.6); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.accept-band__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: var(--dialog-lg);
+  margin-inline: auto;
+}
+
+/* -- the clock ----------------------------------------------------------- */
+
+.accept-band__clock {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.accept-band__ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.accept-band__ring-track,
+.accept-band__ring-left {
+  fill: none;
+  stroke-width: 6;
+}
+
+.accept-band__ring-track { stroke: var(--bg-primary); }
+
+.accept-band__ring-left {
+  stroke: var(--go-fill);
+  stroke-linecap: round;
+  /* One second per tick: the ring runs down smoothly between them. */
+  transition: stroke-dashoffset var(--motion-tick) var(--ease-linear), stroke var(--motion-base) var(--ease-standard);
+}
+
+.accept-band--late .accept-band__ring-left { stroke: var(--error); }
+
+.accept-band__seconds {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: var(--text-metric);
+  font-family: var(--font-ui);
+  font-size: var(--fs-32);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* -- the lobby ------------------------------------------------------------ */
+
+.accept-band__title {
+  margin: 0 0 var(--space-4);
+  font: var(--text-title);
+  font-size: var(--fs-32);
+  color: var(--text-primary);
+}
+
+.accept-band__slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.accept-band__slot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-small);
+  background: var(--bg-primary);
+  color: var(--text-on-accent);
+  transition: background-color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard);
+}
+
+.accept-band__slot--in {
+  border-color: var(--go-fill);
+  background: var(--go-fill);
+}
+
+.accept-band__count {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.accept-band__count-now {
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.accept-band__time { color: var(--text-muted); }
+
+/* -- the answer ------------------------------------------------------------ */
+
+.accept-band__side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-width: 220px;
+}
+
+.accept-band__accept {
+  min-height: var(--control-height-lg);
+  padding-inline: var(--space-8);
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--go-fill);
+  color: var(--text-on-accent);
+  font: var(--text-button);
+  font-size: var(--fs-20);
+  letter-spacing: var(--tracking-small);
+  cursor: pointer;
+  transition: background-color var(--motion-base) var(--ease-standard);
+}
+
+.accept-band__accept:hover:not(:disabled) { background: var(--go-fill-hover); }
+
+.accept-band__accept:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.accept-band__accept:disabled { opacity: 0.6; cursor: default; }
+
+.accept-band__decline {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: var(--text-small);
+  cursor: pointer;
+  padding: var(--space-1) var(--space-2);
+}
+
+.accept-band__decline:hover:not(:disabled) { color: var(--warning); }
+.accept-band__decline:focus-visible { outline: 2px solid var(--focus-ring); }
+.accept-band__decline:disabled { opacity: 0.5; cursor: default; }
+
+.accept-band__waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-secondary);
+  font: var(--text-body);
+}
+
+.accept-band__waiting-icon { color: var(--success); }
+
+.accept-band__error {
+  max-width: var(--dialog-lg);
+  margin: var(--space-4) auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accept-band__ring-left { transition: none; }
+}

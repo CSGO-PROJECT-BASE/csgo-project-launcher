@@ -1,0 +1,100 @@
+/* The looks of NewsPanel.tsx. */
+
+.news {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.news__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+/* The date sits beside the headline rather than under it: the rail is narrow,
+   and a date on its own line costs a whole row per article. */
+.news__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.news__title {
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.news__date { flex: none; color: var(--text-muted); }
+
+/* Three lines, then an ellipsis. A rail panel is a summary of summaries; an
+   article that wants more room than this has a page of its own to say it on. */
+.news__summary {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* A link, set as a link. It leaves the launcher entirely, and dressing that up
+   as a primary button would be the button lying about where it goes. */
+.news__more {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font: var(--text-caption);
+  cursor: pointer;
+}
+
+.news__more:hover { color: var(--accent-hover); text-decoration: underline; }
+
+.news__empty { padding: var(--space-2) 0; }
+
+/* "Coming up": release day, season end, busy hours. Label above value, since
+   the rail is narrow and the values carry a date and a countdown. */
+.news__coming {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.news__coming-title {
+  margin: 0 0 var(--space-2);
+  color: var(--text-muted);
+}
+
+.news__coming-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.news__coming-row dt {
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.news__coming-row dd {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}

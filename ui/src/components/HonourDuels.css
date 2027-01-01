@@ -1,0 +1,94 @@
+/* Honour duels (2 Nov 2026): the challenge window, the dock in the corner
+   and the record on a profile. */
+
+/* --- The challenge window --- */
+.duel-dialog { padding: var(--space-6); gap: var(--space-4); }
+.duel-dialog__head { display: flex; flex-direction: column; gap: var(--space-1); }
+.duel-dialog__title { margin: 0; font-size: var(--fs-20); }
+.duel-dialog__intro { margin: 0; color: var(--text-muted); line-height: var(--leading-normal); }
+.duel-dialog__body { display: flex; flex-direction: column; gap: var(--space-2); }
+.duel-dialog__foot { display: flex; gap: var(--space-2); justify-content: flex-end; }
+.duel-choices { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.duel-choice {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control, 6px);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.duel-choice:hover { border-color: var(--accent); }
+.duel-choice--on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+/* --- The dock, bottom right, on every page --- */
+.duel-dock {
+  position: fixed;
+  inset-inline-end: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-dialog);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(380px, calc(100vw - 2 * var(--space-6)));
+  pointer-events: none;
+}
+.duel-dock > * { pointer-events: auto; }
+.duel-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-control);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-dialog);
+  animation: cs-dialog-in var(--motion-base) var(--ease-standard);
+}
+.duel-card--incoming { border-inline-start-color: var(--warning); }
+.duel-card--won { border-inline-start-color: var(--success); }
+.duel-card--lost { border-inline-start-color: var(--error); }
+.duel-card__eyebrow { margin: 0; }
+.duel-card__text { margin: 0; line-height: var(--leading-normal); }
+.duel-card__actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.duel-card__clock { margin-inline-start: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.duel-dock__error { margin: 0; }
+/* "And 3 more challenges waiting" under the two that show (29 Nov 2026). */
+.duel-dock__more {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-secondary);
+  font: var(--text-small);
+}
+
+.duel-score { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.duel-score__side { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
+.duel-score__side--them { justify-content: flex-end; }
+.duel-score__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+.duel-score__num { font-size: var(--fs-28); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.duel-score__mid { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+
+/* --- On a profile --- */
+.duel-record { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-3); }
+.duel-record__line { margin: 0; font-weight: var(--fw-semibold); }
+.duel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.duel-list__row {
+  display: grid;
+  grid-template-columns: 64px 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line-subtle, var(--line-control));
+}
+.duel-list__score { font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+.duel-list__who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duel-list__what { white-space: nowrap; }
+.duel-result { font-size: var(--fs-12); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--tracking-small); }
+.duel-result--won { color: var(--success); }
+.duel-result--lost { color: var(--error); }
+.duel-result--draw { color: var(--text-muted); }

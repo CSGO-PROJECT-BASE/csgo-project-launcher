@@ -1,0 +1,129 @@
+/* The rest of the Stats page. See StatsMore.tsx. */
+.smore { display: flex; flex-direction: column; gap: var(--panel-gap); }
+.smore__tabs { text-transform: uppercase; letter-spacing: var(--tracking-label); flex-wrap: wrap; }
+.smore__grid {
+  display: grid;
+  /* Two equal columns, so a pair of panels always fills the row and both
+     panels in a row are the same height (5 Oct 2026). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--panel-gap);
+  align-items: stretch;
+}
+.smore__grid > :only-child { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .smore__grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* The tables of this page (8 Oct 2026). These rules used to reach every
+   .stat-table inside the page, the match scoreboard included, and gave each
+   column of figures 78px whatever the panel's width: four of them in a
+   half-width panel left nothing for the names ("geord..."). They now reach
+   only the page's own tables, and a half-width table sizes its columns of
+   figures to what is in them, so the names take the rest. */
+.smore .smore__table { min-width: 0; table-layout: auto; }
+.smore .smore__table th { white-space: normal; overflow: visible; text-overflow: clip; vertical-align: bottom; line-height: var(--leading-tight); }
+.smore .smore__table th.stat-table__num,
+.smore .smore__table td.stat-table__num { width: 1%; padding-inline-start: var(--space-2); }
+.smore .smore__table td.stat-table__num { font-weight: var(--fw-semibold); }
+/* The name column takes what is left and is cut with dots only if it must. */
+.smore .smore__table td:first-child { max-width: 0; width: auto; white-space: nowrap; }
+/* A table with many columns of figures takes the full width: the name
+   column a quarter of it, the columns of figures sharing the rest equally,
+   however many there are. */
+.smore__wide { grid-column: 1 / -1; }
+.smore .smore__wide .smore__table { min-width: 560px; table-layout: fixed; }
+.smore .smore__wide .smore__table th:first-child { width: 24%; }
+.smore .smore__wide .smore__table th.stat-table__num,
+.smore .smore__wide .smore__table td.stat-table__num { width: auto; padding-inline-start: var(--space-3); }
+.smore .smore__wide .smore__table td:first-child { max-width: none; }
+
+/* A label, a bar, the figure, and what the others manage. */
+.smore__rows { display: flex; flex-direction: column; }
+.smore__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.2fr) minmax(60px, 1fr) 74px;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--divider);
+  font: var(--text-small);
+}
+.smore__row:first-child { border-top: 0; }
+.smore__row--fact { grid-template-columns: minmax(140px, 1fr) auto; }
+.smore__label { color: var(--text-secondary); min-width: 0; }
+.smore__value {
+  text-align: end;
+  font: var(--fw-semibold) var(--fs-14)/var(--leading-tight) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.smore__note { grid-column: 1 / -1; margin: 0; font: var(--text-caption); color: var(--text-muted); }
+.smore__row .smore__note:empty { display: none; }
+/* A track that shows against the panel (8 Oct 2026), as in MatchAnalysis.css. */
+.smore__bar {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-small);
+  background: var(--surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.smore__fill { display: block; height: 100%; border-radius: var(--radius-small); background: var(--text-disabled); }
+.smore__fill--good { background: var(--success); }
+.smore__fill--ok { background: var(--accent); }
+.smore__fill--bad { background: var(--error); }
+
+/* Best and worst spots, side by side. */
+.smore__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+.smore__spots { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.smore__spots .overline { margin: 0; }
+.smore__spot {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(50px, 1fr) 46px;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-small);
+}
+.smore__spot .smore__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smore__pair { display: flex; flex-direction: column; gap: var(--space-0-5); }
+.smore__pair-k, .smore__pair-d { display: block; height: 4px; border-radius: var(--radius-xs); min-width: 1px; }
+.smore__pair-k { background: var(--success); }
+.smore__pair-d { background: var(--error); }
+
+/* Rating by weekday and by time of day. */
+.smore__when { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.smore__when:last-child { margin-bottom: 0; }
+.smore__when-col { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-width: 0; }
+.smore__when-value { font: var(--fw-semibold) var(--fs-12)/var(--leading-none) var(--font-ui); color: var(--text-muted); }
+.smore__when-plot {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 70px;
+  border-bottom: 1px solid var(--divider);
+}
+.smore__when-bar { display: block; width: 100%; border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+.smore__when-name { font: var(--text-caption); color: var(--text-secondary); text-align: center; }
+.smore__when-n { font: var(--fs-10)/var(--leading-none) var(--font-ui); color: var(--text-muted); min-height: 10px; }
+
+/* Records. */
+.smore__records { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); }
+.smore__record {
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+.smore__record .overline { margin: 0 0 var(--space-2); }
+.smore__record-value {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-24);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Map buttons for best and worst spots: their own row, wrapping when there are many. */
+.smore__maps { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-4); }

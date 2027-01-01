@@ -1,0 +1,385 @@
+/* The Loadout page (20 Oct 2026). A side switch in the panel's corner, then
+   the game's five rows of slots. Each slot is a small item tile: the stock
+   weapon's name over the well, the equipped skin's art in it, the rarity bar
+   under it, and the skin's name. The board takes the side's colour as a
+   faint wash so CT and T never look alike at a glance. */
+
+.loadout { display: flex; flex-direction: column; gap: var(--panel-gap); }
+
+/* -- side switch ---------------------------------------------------------- */
+
+.loadout__sides {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+}
+
+.loadout__side {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-muted);
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+.loadout__side:hover { color: var(--text-primary); }
+.loadout__side--ct.loadout__side--on { background: var(--team-ct-wash); border-color: var(--team-ct-wash); color: var(--team-ct); }
+.loadout__side--t.loadout__side--on { background: var(--team-t-wash); border-color: var(--team-t-wash); color: var(--team-t); }
+.loadout__side:focus-visible { outline: none; box-shadow: var(--ring-accent); }
+
+.loadout__notice { margin-bottom: var(--space-4); }
+
+/* -- three loadouts (30 Nov 2026) -----------------------------------------
+   A row of three above the board. The one that is on carries the accent
+   edge and an "On" tag; the others say how many items they hold, or that
+   they have not been used yet. No glow: this is not the screen's main
+   button. A switch draws the board in again with a short rise.
+
+   Each tile is a box holding two buttons side by side (a button cannot hold
+   another button): the big one switches to the loadout, the small pencil
+   renames it. While renaming, the name becomes a text box in place. */
+
+.loadout__sets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.loadout-set {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  transition:
+    border-color var(--motion-fast) var(--ease-standard),
+    background var(--motion-fast) var(--ease-standard),
+    opacity var(--motion-fast) var(--ease-standard);
+}
+.loadout-set:not(.loadout-set--on):not(.loadout-set--waiting):hover { border-color: var(--accent-border); background: var(--surface-hover); }
+.loadout-set--on { border-color: var(--accent); background: var(--accent-wash); }
+/* The other tiles while a switch is on its way. */
+.loadout-set--waiting { opacity: 0.6; }
+
+.loadout-set__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.loadout-set__main:disabled,
+.loadout-set__main--editing { cursor: default; }
+.loadout-set__main:focus-visible { outline: none; box-shadow: var(--ring-accent); }
+
+.loadout-set__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  font: var(--text-label);
+  transition: color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.loadout-set--on .loadout-set__number { border-color: var(--accent-border); color: var(--accent-text); }
+
+.loadout-set__text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.loadout-set__name { overflow: hidden; font: var(--text-label); color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; }
+.loadout-set__meta { overflow: hidden; font: var(--text-caption); color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
+
+/* The name while it is being typed. */
+.loadout-set__input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: var(--text-label);
+}
+.loadout-set__input:focus { outline: none; box-shadow: var(--ring-accent); }
+
+/* The pencil. Shown on the loadout that is on, and on the others when the
+   mouse is over the tile or the keyboard reaches it. */
+.loadout-set__rename {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: var(--space-3);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    background var(--motion-fast) var(--ease-standard);
+}
+.loadout-set:hover .loadout-set__rename,
+.loadout-set--on .loadout-set__rename,
+.loadout-set__rename:focus-visible { opacity: 1; }
+.loadout-set__rename:hover:not(:disabled) { border-color: var(--border); background: var(--bg-primary); color: var(--text-primary); }
+.loadout-set__rename:focus-visible { outline: none; box-shadow: var(--ring-accent); }
+.loadout-set__rename:disabled { cursor: default; }
+
+.loadout-set__tag {
+  flex: none;
+  margin-inline-end: var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-inner);
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  animation: loadout-set-tag var(--motion-base) var(--ease-back) both;
+}
+
+/* The one being switched to: its edge breathes until the host answers. */
+.loadout-set--switching { border-color: var(--accent-border); animation: loadout-set-wait var(--motion-pulse) var(--ease-standard) infinite; }
+
+@keyframes loadout-set-tag {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes loadout-set-wait {
+  0%, 100% { background: var(--bg-secondary); }
+  50% { background: var(--accent-wash); }
+}
+
+@media (max-width: 720px) {
+  .loadout__sets { grid-template-columns: 1fr; }
+}
+
+/* -- board ---------------------------------------------------------------- */
+
+.loadout__board {
+  --side: var(--team-ct);
+  --side-wash: var(--team-ct-wash);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--side);
+  border-radius: var(--radius-control);
+  background: linear-gradient(to bottom, var(--side-wash), var(--bg-secondary) 220px);
+}
+.loadout__board--t { --side: var(--team-t); --side-wash: var(--team-t-wash); }
+/* Drawn in again whenever the loadout that is on changes (the board is keyed
+   by it in Loadout.tsx). */
+.loadout__board { animation: loadout-board-in var(--motion-base) var(--ease-out) both; }
+@keyframes loadout-board-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loadout__group { display: flex; flex-direction: column; gap: var(--space-2); }
+.loadout__group-title { color: var(--side); }
+
+.loadout__slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* -- slot ----------------------------------------------------------------- */
+
+.loadout__slot-cell { position: relative; }
+
+/* Preview in hand, on the slot's picture (top start corner of the well, the
+   way the inventory cards carry their 3D button). The well starts below the
+   tile's padding and its two-line label: 8px + 2.4em of 11px + 4px. */
+.loadout-slot__preview {
+  position: absolute;
+  top: calc(var(--space-2) + 26px + var(--space-1) + var(--space-1));
+  inset-inline-start: calc(var(--space-2) + var(--space-1));
+  z-index: var(--z-raised);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+.loadout__slot-cell:hover .loadout-slot__preview,
+.loadout-slot__preview:focus-visible { opacity: 1; }
+.loadout-slot__preview:hover { background: var(--surface-hover); color: var(--text-primary); }
+.loadout-slot__preview:focus-visible { outline: none; box-shadow: var(--ring-accent); }
+
+.loadout-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+}
+.loadout-slot:hover:not(:disabled) { border-color: var(--side); background: var(--surface-hover); }
+.loadout-slot:focus-visible { outline: none; box-shadow: var(--ring-accent); }
+.loadout-slot:disabled { cursor: default; }
+
+/* Two-weapon slots ("Desert Eagle / R8 Revolver") wrap rather than lose a
+   name -- an ellipsis in Arabic would cut the FIRST weapon off. */
+.loadout-slot__label {
+  display: -webkit-box;
+  min-height: 2.4em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-overline);
+}
+
+/* The game's item art is 4:3 (512 x 384), so the well is too: the picture
+   fits whole at any tile width instead of being cropped by a fixed height.
+   The art is laid over the well, clear of the rarity bar along its foot. */
+.loadout-slot__well {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: var(--item-well);
+}
+.loadout-slot__well img {
+  position: absolute;
+  inset: var(--space-1) var(--space-1) var(--space-2);
+  width: calc(100% - var(--space-2));
+  height: calc(100% - var(--space-1) - var(--space-2));
+  object-fit: contain;
+}
+/* The charm mark on an equipped gun (11 Dec 2026): bottom-left of the well.
+   Its picture is the tile's own size, not the well's (the rule above is for
+   the gun's picture). */
+.loadout-slot__well .loadout-slot__charm {
+  position: absolute;
+  inset-inline-start: var(--space-1);
+  bottom: var(--space-2);
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+.loadout-slot__well .loadout-slot__charm img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
+/* Nothing equipped: an empty well, the way the game shows a stock slot. */
+.loadout-slot--stock .loadout-slot__well {
+  border: 1px dashed var(--border);
+  background: var(--bg-secondary);
+}
+
+.loadout-slot__bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--card-edge, var(--border));
+}
+.loadout-slot--stock .loadout-slot__bar { background: transparent; }
+
+.loadout-slot__name {
+  display: flex;
+  flex-direction: column;
+  min-height: 2.5em;
+  min-width: 0;
+}
+.loadout-slot__weapon,
+.loadout-slot__finish {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.loadout-slot__finish { font: var(--text-label); color: var(--text-primary); }
+.loadout-slot__finish--stock { color: var(--text-muted); font-weight: var(--fw-regular); }
+.loadout-slot__weapon { font: var(--text-caption); color: var(--text-secondary); }
+.loadout-slot__quality { color: var(--quality-stattrak); }
+
+.loadout-slot__owned { font: var(--text-caption); color: var(--text-muted); }
+
+/* -- picker --------------------------------------------------------------- */
+
+.loadout-picker { padding: var(--space-6); }
+.loadout-picker__head { margin-bottom: var(--space-4); }
+.loadout-picker__title { margin: 0; font: var(--text-dialog); }
+
+.loadout-picker__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-2);
+}
+
+.loadout-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loadout-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.loadout-picker__spacer { flex: 1 1 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loadout__side,
+  .loadout-slot,
+  .loadout-slot__preview { transition: none; }
+}

@@ -1,0 +1,360 @@
+/* The Season Pass page (6 Nov 2026): the lap summary, the twenty-segment
+   bar and the track of tier cards. The cards borrow the inventory's rarity
+   colours so a case stack reads as the case it is, and the three states --
+   locked, claimable, claimed -- are told apart by weight, not only colour. */
+
+/* -- the header ------------------------------------------------------------- */
+
+.pass__balance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface-elevated);
+  font: var(--text-label);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass__balance-star {
+  width: 14px;
+  height: 14px;
+  color: var(--rarity-gold);
+}
+
+.pass__summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-2);
+}
+
+@media (width <= 900px) {
+  .pass__summary { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+
+.pass__lap {
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+}
+
+.pass__lap-number {
+  font: var(--text-title);
+  color: var(--text-primary);
+}
+
+.pass__lap-tier {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass__progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.pass__progress-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass__next { color: var(--text-primary); }
+
+.pass__claims {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.pass__to-claim {
+  font: var(--text-label);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.pass__to-claim--none { color: var(--text-muted); font: var(--text-small); }
+
+.pass__fine {
+  margin: var(--space-3) 0 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* The twenty-segment bar: one segment a tier, the milestones gold. */
+.pass-bar {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: var(--space-0-5);
+  height: 14px;
+}
+
+.pass-bar__seg {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--space-0-5);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.pass-bar__seg--milestone { border-color: var(--rarity-gold); }
+
+.pass-bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent-fill);
+  transition: width var(--motion-base) var(--ease-out);
+}
+
+.pass-bar__seg--milestone .pass-bar__fill { background: var(--rarity-gold); }
+
+/* -- the preview strip (an admin's launcher, until the host has the pass) -- */
+
+.pass__preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--accent-border);
+  border-radius: var(--radius-inner);
+  background: var(--accent-wash);
+}
+
+.pass__preview-note {
+  flex: 1 1 280px;
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.pass__preview-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.pass__preview-slider input[type='range'] {
+  width: 220px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.pass__preview-slider output {
+  min-width: 36px;
+  text-align: end;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass__preview-button { margin-top: var(--space-3); }
+
+/* -- what the last claims gave -------------------------------------------- */
+
+.pass__given { margin-top: var(--space-4); }
+
+.pass__given-title {
+  margin: 0 0 var(--space-2);
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.pass__given-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+
+/* -- the track -------------------------------------------------------------- */
+
+.pass-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-3);
+}
+
+.pass-tier {
+  --tier-edge: var(--accent-border);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--tier-edge);
+  border-radius: var(--radius-inner);
+  background: var(--surface-elevated);
+  transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.pass-tier--consumer { --tier-edge: var(--rarity-consumer); }
+.pass-tier--industrial { --tier-edge: var(--rarity-industrial); }
+.pass-tier--milspec { --tier-edge: var(--rarity-milspec); }
+.pass-tier--restricted { --tier-edge: var(--rarity-restricted); }
+.pass-tier--classified { --tier-edge: var(--rarity-classified); }
+.pass-tier--covert { --tier-edge: var(--rarity-covert); }
+.pass-tier--contraband { --tier-edge: var(--rarity-contraband); }
+.pass-tier--gold { --tier-edge: var(--rarity-gold); }
+.pass-tier--accent { --tier-edge: var(--accent-border); }
+
+.pass-tier--milestone {
+  border-color: var(--rarity-gold);
+  box-shadow: var(--shadow-lift);
+}
+
+.pass-tier--claimable {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-card);
+}
+
+.pass-tier--claimable:hover { transform: translateY(-1px); }
+
+.pass-tier--locked { opacity: 0.72; }
+
+.pass-tier--claimed .pass-tier__art,
+.pass-tier--claimed .pass-tier__name,
+.pass-tier--claimed .pass-tier__detail { opacity: 0.55; }
+
+.pass-tier__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pass-tier__number { color: var(--text-secondary); }
+
+.pass-tier__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass-tier__star-glyph {
+  width: 11px;
+  height: 11px;
+  color: var(--rarity-gold);
+}
+
+.pass-tier__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 96px;
+  margin: var(--space-1) 0;
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+}
+
+.pass-tier__art img {
+  max-width: 88%;
+  max-height: 88%;
+  object-fit: contain;
+}
+
+.pass-tier__art-blank {
+  width: 60%;
+  height: 50%;
+  border-radius: var(--radius-inner);
+  background: var(--surface-hover);
+}
+
+.pass-tier__count {
+  position: absolute;
+  inset-inline-end: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-inner);
+  background: var(--surface-elevated);
+  font: var(--text-label);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass-tier__glyph {
+  width: 52px;
+  height: 52px;
+  color: var(--tier-edge);
+}
+
+/* A plain collection drop has no rarity of its own: the accent, as text, so it reads. */
+.pass-tier--accent .pass-tier__glyph--collection { color: var(--accent-text); }
+.pass-tier__glyph--stars { color: var(--rarity-gold); }
+
+.pass-tier__milestone {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-inner);
+  background: var(--rarity-gold);
+  color: var(--surface);
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-small);
+  text-transform: uppercase;
+}
+
+.pass-tier__name {
+  margin: 0;
+  min-height: 2.6em;
+  font: var(--text-label);
+  color: var(--text-primary);
+  /* Two lines before the cut: "15x Operation Hydra Case" needs them. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.pass-tier__detail {
+  margin: 0;
+  min-height: 2.8em;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.pass-tier__foot {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin-top: auto;
+}
+
+.pass-tier__claim { width: 100%; }
+
+.pass-tier__claimed {
+  font: var(--text-label);
+  color: var(--success);
+}
+
+.pass-tier__locked {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass-tier,
+  .pass-bar__fill { transition: none; }
+}

@@ -1,0 +1,13 @@
+/* M39: one row of search / sort / type / rarity, shared by the public
+   inventory page and the trade composer. */
+.ifb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.ifb__search { flex: 1 1 220px; min-width: 160px; }
+.ifb__select { flex: 0 0 auto; }
+.ifb--compact .ifb__search { flex-basis: 140px; }
+/* Wide enough for "Most recent" in full (8 Oct 2026); 132px cut it to "Most rece...". */
+.ifb--compact .ifb__select { max-width: 170px; }

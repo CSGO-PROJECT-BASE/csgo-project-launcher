@@ -1,0 +1,28 @@
+Prefires saved spots, made in the real game (23 Dec 2026)
+
+Why: a made Prefires route's spots take too long to work out while you play
+(over the game's script time limit on Mirage Catwalk and Cobble). So they are
+worked out once, here, saved in assets/game_routine/cs_lines_<map>.nut, and
+the game only reads them. The rig cannot make them: it only sees the map's
+walls, and the game's props block sight too, so its spots came out different.
+
+When: after any change to a cs_map_ or cs_walk_ file, or to 020, 050 or 060 in
+cs_routine. The packer (generate_game_routine_files.py) refuses a cs_lines
+file made from older files and says so.
+
+How, for each map that has made routes:
+1. Build the routine with the new files, and start any Prefires drill on the
+   map (bots on Harmless) in a test copy of the game.
+2. Copy lines_game.nut into csgo/scripts/vscripts/csgo_project.
+3. In the console, run   script_execute csgo_project/lines_game
+   again and again until it prints "LINES|done". Ten at a time is fine:
+   script_execute csgo_project/lines_game; wait; script_execute csgo_project/lines_game; ...
+   Each run does a small part. If the game stops one for taking too long, the
+   next does half as much ("LINES|stopped"), so it always gets there.
+4. Put every "LINE|..." line, and one "lines N" line, in <folder>/lines_<map>.txt.
+5. From the launcher folder:  python tools/generate_prefire_lines.py <folder>
+   then  python tools/generate_game_routine_files.py  and  --check.
+
+Check after a change to the tool or to 060: on the rig, lines_game.nut run in
+a loop gives the same LINE lines as warmup_rig/lines_dump.nut (23 Dec 2026:
+the same on all 14 maps).

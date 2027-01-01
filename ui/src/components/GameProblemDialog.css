@@ -1,0 +1,92 @@
+/* The looks of GameProblemDialog.tsx. */
+
+
+.game-problem-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background: var(--backdrop);
+}
+
+.game-problem-modal__card {
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-dialog);
+  animation: cs-dialog-in var(--motion-base) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-problem-modal__card { animation: none; }
+}
+
+.game-problem__title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.game-problem__body,
+.game-problem__note,
+.game-problem__driver {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--text-secondary);
+}
+
+.game-problem__driver {
+  color: var(--text-primary);
+}
+
+.game-problem__note--good {
+  color: var(--text-primary);
+}
+
+.game-problem__small {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.game-problem__file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control, 8px);
+}
+
+.game-problem__label {
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.game-problem__path {
+  font: var(--text-body);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.game-problem__path--folder {
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.game-problem__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

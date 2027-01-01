@@ -1,0 +1,19 @@
+What is in this folder
+======================
+
+cs-clip.exe
+    Finds a player's best highlight in the recording their game saved, so the
+    launcher can make a video clip of it. Build it from
+    csgo-project-recording-reader. It is not in here.
+
+ffmpeg.exe
+    The video encoder (ffmpeg 9.0.2, full build, added 4 Oct 2026). It joins
+    the pictures and sound the game films into one .mp4 file. It is
+    about 228 MB, so it is not in here: get it from ffmpeg.org.
+
+ffmpeg LICENSE.txt and ffmpeg README.txt
+    ffmpeg's own licence and notes. ffmpeg is free software under the GPL,
+    and its licence has to travel with it, so keep these two beside it.
+
+    Only ffmpeg.exe is used. The rest of the ffmpeg download (ffplay,
+    ffprobe, the help pages and presets) was removed.

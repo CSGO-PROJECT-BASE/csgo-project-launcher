@@ -1,0 +1,31 @@
+/* The looks of CopyButton.tsx. */
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  padding: 0 var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+  font: var(--text-caption);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.copy:hover { background: var(--surface-hover); color: var(--text-primary); }
+
+/* Confirmation in the success colour, on the button, for a second and a half.
+   The width is held steady so the row does not shift as the label changes
+   between "Copy" and "Copied". */
+.copy--done {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.copy__icon { width: 12px; height: 12px; opacity: 0.7; }
+.copy--done .copy__icon { opacity: 1; }
+
+.copy__label { min-width: 44px; text-align: start; }

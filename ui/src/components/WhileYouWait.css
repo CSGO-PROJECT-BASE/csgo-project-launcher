@@ -1,0 +1,174 @@
+/* "While you wait" (25 Oct 2026). Overwatch's queue offer, in the launcher's
+   blues: a short kicker and headline, then one wide picture tile per kind of
+   open server, each with its own Join. It sits under the queue clock, so it
+   never pushes the search itself off screen. */
+
+.wyw {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  background: linear-gradient(180deg, var(--accent-wash), var(--bg-secondary) 70%);
+}
+
+.wyw__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.wyw__kicker {
+  display: block;
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.wyw__title {
+  margin: var(--space-1) 0 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.wyw__dismiss {
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  font: var(--text-caption);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.wyw__dismiss:hover { color: var(--text-primary); background: var(--tint-08); }
+.wyw__dismiss:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.wyw__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wyw__tiles--1 { grid-template-columns: minmax(0, 1fr); }
+
+.wyw-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 132px;
+  padding: var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  transition: transform var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+}
+
+.wyw-tile:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+
+/* A coloured edge on the left says which is which before the words do. */
+.wyw-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: var(--z-above);
+  width: 4px;
+  background: var(--accent);
+}
+
+.wyw-tile--deathmatch::before { background: var(--error); }
+/* 6 Dec 2026: the Thursday fun modes. */
+.wyw-tile--fun::before { background: var(--accent); }
+.wyw-tile--offline { opacity: 0.6; }
+
+.wyw-tile__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+  transition: transform var(--motion-slow) var(--ease-out);
+}
+
+.wyw-tile:hover .wyw-tile__art { transform: scale(1.04); }
+
+.wyw-tile__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--shade-80) 0%, var(--shade-50) 55%, var(--shade-20) 100%);
+}
+
+.wyw-tile__body,
+.wyw-tile__join {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+.wyw-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.wyw-tile__mode {
+  font: var(--text-dialog);
+  color: var(--text-primary);
+  text-shadow: var(--text-shadow-hard);
+}
+
+.wyw-tile__blurb {
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.wyw-tile__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-top: var(--space-1);
+  font: var(--text-caption);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wyw-tile__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--success);
+}
+
+.wyw-tile__dot--off { background: var(--error); }
+
+.wyw-tile__join { flex: none; }
+
+.wyw__foot {
+  margin: var(--space-3) 0 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.wyw__notice { margin: var(--space-2) 0 0; }
+
+@media (max-width: 760px) {
+  .wyw__tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wyw-tile,
+  .wyw-tile__art { transition: none; }
+  .wyw-tile:hover,
+  .wyw-tile:hover .wyw-tile__art { transform: none; }
+}

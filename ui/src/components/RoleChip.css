@@ -1,0 +1,21 @@
+/* A small coloured tag for a player's usual role. One colour per role, so a
+   lobby with two AWPers on one side is easy to spot at a glance. */
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-px) var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  font-size: var(--fs-11);
+  line-height: var(--leading-normal);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: transparent;
+}
+.role-chip--awper { color: var(--warning); }
+.role-chip--entry { color: var(--error); }
+.role-chip--lurker { color: var(--rarity-restricted-text); }
+.role-chip--anchor { color: var(--info); }
+.role-chip--support { color: var(--success); }
+.role-chip--allround { color: var(--text-muted); }

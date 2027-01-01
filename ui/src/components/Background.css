@@ -1,0 +1,117 @@
+/* See the Background.tsx docstring for why this is CSS-only, transform-only,
+   and mounted once. */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-below);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-primary);
+  /* Nothing inside can affect layout or paint outside this box, so the
+     compositor can treat the whole subtree as an isolated unit. */
+  contain: strict;
+}
+
+.bg__layer {
+  position: absolute;
+  /* Each layer is larger than the window and centred on it, so a drift of a
+     few percent never exposes an edge — which is what lets the transforms stay
+     small, and small transforms are cheap ones. */
+  top: -40%;
+  inset-inline-start: -40%;
+  width: 180%;
+  height: 180%;
+  will-change: transform;
+  /* Promoted to its own compositor layer even where will-change is ignored. */
+  transform: translateZ(0);
+  /* Radial gradients, not blur(): the softness is baked into the texture once
+     instead of being recomputed every frame. Each stop chain ends at
+     `transparent` well inside the layer so the layers overlap rather than
+     tile. */
+  background-repeat: no-repeat;
+}
+
+/* Accent, upper left — the brand colour, at the opacity of a suggestion. Any
+   stronger and every panel on top of it picks up a blue cast. */
+.bg__layer--one {
+  background-image: radial-gradient(
+    38% 38% at 30% 26%,
+    color-mix(in srgb, var(--accent) 14%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 6%, transparent) 45%,
+    color-mix(in srgb, var(--accent) 0%, transparent) 72%
+  );
+  animation: bg-drift-one calc(var(--motion-drift) * 0.76) var(--ease-standard) infinite alternate;
+}
+
+/* Cooler and lower right, so the two never sit on top of each other and the
+   window has a diagonal rather than a centre. */
+.bg__layer--two {
+  background-image: radial-gradient(
+    42% 42% at 72% 70%,
+    color-mix(in srgb, var(--accent-active) 11%, transparent) 0%,
+    color-mix(in srgb, var(--accent-active) 4%, transparent) 48%,
+    color-mix(in srgb, var(--accent-active) 0%, transparent) 75%
+  );
+  animation: bg-drift-two calc(var(--motion-drift) * 1.01) var(--ease-standard) infinite alternate;
+}
+
+/* A near-black lift under the whole thing. Its job is to stop the two accent
+   layers from reading as two blue circles: it is the surface they sit in. */
+.bg__layer--three {
+  background-image: radial-gradient(
+    60% 60% at 50% 40%,
+    color-mix(in srgb, var(--surface-elevated) 55%, transparent) 0%,
+    color-mix(in srgb, var(--bg-secondary) 30%, transparent) 55%,
+    color-mix(in srgb, var(--bg-primary) 0%, transparent) 80%
+  );
+  animation: bg-drift-three calc(var(--motion-drift) * 1.38) var(--ease-standard) infinite alternate;
+}
+
+/* Durations are deliberately long, mutually prime-ish (68 / 91 / 124), and
+   `alternate` rather than looping: nothing ever jumps back to a start frame,
+   and the three layers do not resynchronise into a visible pulse. Movement is
+   a few percent of the window over a minute — at that rate you notice the
+   background has changed without ever catching it moving. */
+@keyframes bg-drift-one {
+  from { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+
+@keyframes bg-drift-two {
+  from { transform: translate3d(2.5%, 1%, 0) scale(1.04); }
+  to   { transform: translate3d(-2%, -2.5%, 0) scale(1); }
+}
+
+@keyframes bg-drift-three {
+  from { transform: translate3d(1%, 1.5%, 0) scale(1.02); }
+  to   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+}
+
+/* The launcher is not the window in use (see Background.tsx): hold still, so
+   nothing has to be redrawn behind the game. */
+.bg--still .bg__layer {
+  animation-play-state: paused;
+}
+
+/* Motion off, look intact. The layers keep their gradients and simply stop —
+   a reduced-motion user gets the same window, not a flat one. */
+@media (prefers-reduced-motion: reduce) {
+  .bg__layer {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* 22 Oct 2026: while the launcher is not the window in use -- the game has
+   the focus -- every other endlessly looping decoration holds still too, for
+   the same reason as the drift above: each one kept the compositor making a
+   fresh frame of a window on a second screen, all match long. Held, not
+   removed: they carry on from where they were when the launcher is back. */
+html[data-in-use='0'] .nav-row__pulse,
+html[data-in-use='0'] .queue__mode-dot,
+html[data-in-use='0'] .clipbar__progress-fill--waiting,
+html[data-in-use='0'] .gate__loader svg,
+html[data-in-use='0'] .shop-refresh__icon--spin {
+  animation-play-state: paused;
+}

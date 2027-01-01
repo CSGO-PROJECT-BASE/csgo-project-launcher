@@ -1,0 +1,153 @@
+/* Win rate by map. Its own class names (teamradar), because the profile's
+   playstyle radar already owns .radar and .radar__label, and those rules
+   (a fixed 260px square, labels positioned absolutely and shifted by half
+   their size) were landing on this chart and throwing its map names across
+   the panel. */
+
+.teamradar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.teamradar__svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+.teamradar__ring {
+  fill: none;
+  stroke: var(--divider);
+  stroke-width: 1;
+}
+
+.teamradar__axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.teamradar__axis--off-pool {
+  stroke-dasharray: 3 3;
+}
+
+.teamradar__area {
+  fill: var(--accent);
+  fill-opacity: 0.22;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.teamradar__dot {
+  fill: var(--accent);
+  stroke: var(--bg-primary);
+  stroke-width: 1;
+}
+
+.teamradar__dot--hollow {
+  fill: var(--surface);
+  stroke: var(--text-muted);
+  stroke-dasharray: 2 2;
+}
+
+.teamradar__label {
+  font: var(--fw-medium) var(--fs-11)/var(--leading-none) var(--font-body, inherit);
+  fill: var(--text-secondary);
+}
+
+.teamradar__value {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  fill: var(--text-primary);
+}
+
+.teamradar__value--na {
+  fill: var(--text-muted);
+}
+
+.teamradar__legend {
+  margin: 0;
+  text-align: center;
+}
+
+/* Before there is enough to plot (15 Nov 2026): one tile per map. */
+.teamradar--tiles { align-items: stretch; gap: var(--space-4); }
+.teamradar--tiles .teamradar__legend { text-align: start; }
+
+.teamradar__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teamradar__tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  padding-top: var(--space-16);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  transition:
+    border-color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-base) var(--ease-out);
+}
+.teamradar__tile:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+
+.teamradar__tile-art {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-below);
+  height: 76px;
+}
+.teamradar__tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: grayscale(1);
+  transition:
+    opacity var(--motion-base) var(--ease-standard),
+    filter var(--motion-base) var(--ease-standard),
+    transform var(--motion-slow) var(--ease-out);
+}
+.teamradar__tile--played .teamradar__tile-art img { opacity: 0.6; filter: none; }
+.teamradar__tile:hover .teamradar__tile-art img { opacity: 0.75; filter: none; transform: scale(1.06); }
+.teamradar__tile-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0, var(--bg-secondary) 100%);
+}
+
+.teamradar__tile-name { font: var(--text-label); color: var(--text-primary); }
+.teamradar__tile-figure {
+  font: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.teamradar__tile--played .teamradar__tile-figure { color: var(--text-primary); }
+.teamradar__tile-record { font: var(--text-caption); color: var(--text-muted); }
+
+.teamradar__tile-bar {
+  display: block;
+  height: 4px;
+  margin-top: auto;
+  overflow: hidden;
+  background: var(--divider);
+  border-radius: var(--radius-pill);
+}
+.teamradar__tile-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}

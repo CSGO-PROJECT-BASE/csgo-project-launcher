@@ -1,0 +1,570 @@
+/* The Trades page (overhauled 2026-09-14): Received / Sent / History /
+   Looking for as tabs, a settings strip above them, and a confirm dialog
+   over an Accept. */
+
+/* Space on BOTH sides of the rule.
+ *
+ * `.tabs` carries a border-bottom and a padding-bottom, which puts air between
+ * the tab labels and the rule -- and nothing at all between the rule and
+ * whatever comes next. On every other tab that next thing is a panel with its
+ * own top margin, so it never showed; on an empty Received or Sent tab it is a
+ * bare line of text with `margin: 0`, which ended up sitting on the rule.
+ *
+ * Fixed here rather than on `.tabs` itself: the Play page's tabs are a flex
+ * child of the page column, where a margin adds to the column gap instead of
+ * collapsing into it, so a global change would push that page apart. */
+.trade-tabs { margin-top: var(--space-3); margin-bottom: var(--space-4); }
+
+.trade-tabs__count {
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+  color: var(--accent);
+  font: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-history__bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}
+
+/* -- the countdown -------------------------------------------------------- */
+
+.offer__expiry {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer__expiry--soon { color: var(--warning); }
+.offer__expiry--gone { color: var(--warning); font-weight: var(--fw-bold); }
+.offer--expired { opacity: 0.7; }
+
+/* -- a counter, and a note ------------------------------------------------- */
+
+.offer__counter-tag {
+  margin-inline-start: var(--space-2);
+  padding: var(--space-px) var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font: var(--text-caption);
+  white-space: nowrap;
+}
+
+.offer__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 3px solid var(--divider);
+  background: var(--bg-primary);
+  border-radius: var(--radius-inner);
+  font: var(--text-body);
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.offer__note-label { color: var(--text-overline); }
+
+/* -- the settings strip ---------------------------------------------------- */
+
+.trade-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-primary);
+}
+
+.trade-settings__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.trade-settings__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 200px;
+}
+
+.trade-settings__blocks { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.trade-settings__block-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trade-settings__block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.trade-settings__block .offer__when { margin-inline-start: 0; }
+.trade-settings__block .btn { margin-inline-start: auto; }
+
+/* -- the confirm dialog ---------------------------------------------------- */
+
+/* A full-window scrim, like the ready check's: the one screen where a knife
+   and a wallet move on a click should not share the window with anything. */
+.confirm-trade {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--backdrop);
+}
+
+.confirm-trade__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 960px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: var(--space-5) var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.confirm-trade__eyebrow { margin: 0; color: var(--accent); }
+
+.confirm-trade__title {
+  margin: 0;
+  font: var(--text-title);
+  color: var(--text-primary);
+}
+
+.confirm-trade__lede { margin: 0; font: var(--text-small); color: var(--text-secondary); }
+.confirm-trade__gap { margin: 0; }
+
+.confirm-trade__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* -- the Looking-for board ------------------------------------------------- */
+
+.looking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.looking__add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.looking__search { position: relative; flex: 1 1 280px; }
+.looking__search .field { width: 100%; }
+
+.looking__hits {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  z-index: var(--z-menu);
+  max-height: 280px;
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-card);
+}
+
+.looking__hit {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--text-body);
+  text-align: start;
+  cursor: pointer;
+}
+
+.looking__hit:hover { background: var(--surface-hover); }
+
+/* Full wear names on the buttons since 8 Oct 2026, so the group may wrap. */
+.looking__wear { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.looking__wear .toggle { white-space: nowrap; }
+
+.looking__nf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.wants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.want {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.want--closed { gap: 0; }
+
+.want__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The fold: the whole title line is the button, drawn as text. */
+.want__fold {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.want__fold:hover .want__name { color: var(--accent); }
+
+.want__chevron {
+  width: 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-12);
+}
+
+.want__name { font: var(--text-body); font-weight: var(--fw-bold); color: var(--text-primary); }
+.want__criteria { font: var(--text-small); color: var(--text-secondary); }
+.want__count { font: var(--text-caption); color: var(--text-muted); }
+.want__head .btn { margin-inline-start: auto; flex: 0 0 auto; }
+
+/* The owners under a want: the same tile-and-button shape as the Not-for-
+   trade cards below (compact backpack card, its action under it), with the
+   owner and their status on the line above. NOT .match / .matches -- those
+   are the match-history rows in MatchRow.css, and borrowing the names drew
+   a history row's box around every owner. */
+.owner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.owner__who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 var(--space-0-5);
+  font: var(--text-small);
+}
+
+.owner__name {
+  min-width: 0;
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.offers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.offers--history { margin-top: var(--space-3); }
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.offer--past { gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+
+/* The offer somebody arrived here to look at, after pressing View on a trade
+   notification.
+
+   A BORDER AND A HOLD, not a flash. The row scrolls itself into the middle of
+   the panel, and something that pulses once and stops has usually finished
+   before the scroll has -- so the player looks up at a list where nothing is
+   marked any more. This stays until they navigate away, which is when it has
+   stopped being the answer to a question.
+
+   The keyframe is only the arrival: a brief accent wash that settles into the
+   resting border, so the eye is pulled to a row that is already there rather
+   than to a row that appears. */
+.offer--focused {
+  border-color: var(--accent);
+  animation: offer-arrive var(--motion-long) var(--ease-out) 1;
+}
+
+@keyframes offer-arrive {
+  from { background: color-mix(in srgb, var(--accent) 14%, var(--bg-secondary)); }
+  to { background: var(--bg-secondary); }
+}
+
+/* Respect a player who has asked their OS for less motion: they still get the
+   border, which is the part that answers "which one", without the wash or the
+   smooth scroll the row asks for. */
+@media (prefers-reduced-motion: reduce) {
+  .offer--focused { animation: none; }
+}
+
+/* A storage unit on an offer: its card, a toggle under it, and -- when
+   opened -- its contents as a full-width row of the same grid, so the
+   items inside sit under the unit rather than beside it. */
+.offer__unit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.offer__unit-toggle {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: var(--text-small);
+  text-align: start;
+  cursor: pointer;
+}
+
+.offer__unit-toggle:hover { background: var(--surface-hover); color: var(--text-primary); }
+.offer__unit-toggle[aria-expanded='true'] { border-color: var(--accent-border); color: var(--text-primary); }
+
+.offer__unit-contents {
+  grid-column: 1 / -1;
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+}
+
+/* The sentence under a trade that ended itself. */
+.offer__reason {
+  margin: 0 0 var(--space-2);
+  font: var(--text-small);
+  color: var(--warning);
+}
+
+.offer__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+/* The counterparty's name carried the emphasis when it was a <strong>; it is
+   a link to their profile now and keeps it. */
+.offer__partner { color: var(--text-primary); font-weight: var(--fw-bold); }
+.offer__when { margin-inline-start: auto; color: var(--text-muted); font: var(--text-caption); }
+
+.offer__status { font: var(--text-label); letter-spacing: var(--tracking-label); }
+.offer__status--done { color: var(--success); }
+.offer__status--closed { color: var(--text-muted); }
+
+/* Give and get side by side with an arrow between them: the shape of the
+   trade should be readable before any of the words are. */
+.offer__sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+/* History rows have their side labels too since 8 Oct 2026, so both sides
+   start at the top like a live offer's. */
+.offer__sides--compact { align-items: start; }
+
+.offer__side { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+
+/* "You give · £143.31 in items · £1,500.00 cash": three pieces, each kept on
+   one line, so a narrow side wraps between them and never inside one. */
+.offer__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer__label-lead { font-weight: var(--fw-bold); color: var(--text-primary); white-space: nowrap; }
+.offer__label-part { white-space: nowrap; }
+.offer__label-part::before { content: '\00B7'; margin-inline-end: var(--space-2); color: var(--text-muted); }
+
+/* A grid of cards now, not a wrapped row of chips: an offer is the one place
+   where knowing exactly WHICH knife is on the table decides whether you have
+   been cheated, and a 46x32 chip could not show a float, a pattern or a
+   sticker. The columns come from .card-grid in ItemCard.css, so both halves of
+   an offer and both sides of the composer size identically. */
+.offer__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.offer__nothing { font: var(--text-caption); color: var(--text-muted); }
+
+/* The status beside an owner's name keeps its words on one line (8 Oct 2026):
+   "In Match" broke in two and pushed that owner's card and Send offer button
+   lower than the cards beside it. The name gives way instead. */
+.owner__who .presence { flex: none; white-space: nowrap; }
+
+/* -- money ---------------------------------------------------------------- */
+
+/* Shaped like a card because it sits in the list WITH the cards: it is one of
+   the things being handed over, not an annotation on them. Green, and the
+   only green tile on the screen, so cash in an offer is impossible to scroll
+   past. One short line since 8 Oct 2026 -- at a card's full height it was a
+   214px box holding two words. */
+.offer__money {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--success);
+  box-shadow: var(--shadow-card);
+}
+
+.offer__money-label { color: var(--text-overline); }
+
+.offer__money-amount {
+  /* --text-numeral, not a display face: this is a figure to be read against
+     the price badges on the cards beside it, and those are tabular UI digits.
+     A brand face here would make the one number that is exact look decorative. */
+  font: var(--text-numeral);
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.offer__label-money { color: var(--success); }
+
+/* One sentence, in the future tense it deserves: the wallet has NOT moved, and
+   the whole amount moves the instant somebody presses Accept. */
+.offer__money-note {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.offer__arrow {
+  /* Level with the two "You give" / "You get" lines (8 Oct 2026). Centred on
+     the sides it landed at a different height on every offer, wherever the
+     middle of the longer side happened to be. */
+  align-self: start;
+  color: var(--accent);
+  font-size: var(--fs-18);
+  line-height: var(--leading-tight);
+}
+
+.offer__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  .offer__sides { grid-template-columns: minmax(0, 1fr); }
+  .offer__arrow { transform: rotate(90deg); }
+}
+
+/* -- the New trade tab (8 Oct 2026) ---------------------------------------
+   A player search and your friends list, each row with a Start trade button.
+   Its own classes rather than the Friends page's .search, because Friends.css
+   is only loaded once that page has been opened. */
+
+.trade-new { display: flex; flex-direction: column; }
+
+.trade-new__label { margin: 0 0 var(--space-2); }
+.trade-new__label--friends { margin-top: var(--space-5); }
+
+.trade-new__hint {
+  margin: 0 0 var(--space-3);
+  font: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+.trade-new__search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+}
+
+.trade-new__rows { margin-top: var(--space-3); }
+.trade-new__empty { margin-top: var(--space-3); }
+
+@media (max-width: 1000px) {
+  .trade-new__search { grid-template-columns: minmax(0, 1fr); }
+}

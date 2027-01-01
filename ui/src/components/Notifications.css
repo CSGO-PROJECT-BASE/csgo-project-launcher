@@ -1,0 +1,180 @@
+/* The bell lives in the header account strip; the panel hangs off it. See the
+   Notifications.tsx docstring for why it is here and not in the sidebar. */
+
+.notif { position: relative; flex: none; }
+
+.notif__bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* Round, like the pill and the chip beside it: this strip is where the
+     launcher keeps its round things. */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.notif__bell:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+
+/* Lit only while something is unread. The border, not a fill: the bell is
+   still a quiet control, it just has something to say. */
+.notif__bell--lit { border-color: var(--accent); }
+
+.notif__icon { width: 16px; height: 16px; opacity: 0.8; }
+.notif__bell--lit .notif__icon { opacity: 1; }
+
+/* Overhangs the button's top-right corner, as a count badge does everywhere.
+   Bordered in the page background so it reads as sitting ON the bell rather
+   than inside it. */
+.notif__badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-inner);
+  border: 2px solid var(--bg-primary);
+  background: var(--accent-fill);
+  color: var(--white);
+  font: var(--text-micro);
+  line-height: var(--leading-none);
+  font-variant-numeric: tabular-nums;
+}
+
+.notif__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  /* Anchored to the bell's right edge: the bell is near the window's right
+     side, and a left-anchored panel would run off it. */
+  inset-inline-end: 0;
+  z-index: var(--z-menu);
+  width: 380px;
+  max-width: calc(100vw - var(--space-8) * 2);
+  max-height: 460px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+}
+
+.notif__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.notif__count {
+  font: var(--text-label);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notif__empty { padding: var(--space-4) 0; }
+
+.notif__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  /* Room for the accent scrollbar so rows do not shift when one appears. */
+  padding-inline-end: var(--space-1);
+}
+
+/* Wraps, so the buttons drop to their own line rather than onto the text.
+ *
+ * Accept, Decline and View come to 281px between them. The panel is 380px
+ * wide with 16px of padding a side and a 32px avatar in front, which leaves
+ * about 30px for the message -- and `.notif__text` was `flex: 1 1 auto` with
+ * `min-width: 0`, so it did what that asks and collapsed to ZERO width. The
+ * title then overflowed a box with no width at all, and because the buttons
+ * come later in the markup they painted straight over it: the row said
+ * "Friend request" and you could read about four letters of it between
+ * Accept and Decline.
+ *
+ * The actions already said `flex-wrap: wrap`, but nothing could come of it --
+ * they are `flex: none`, so the block is exactly as wide as three buttons and
+ * has no line to wrap onto. The wrap has to happen one level up, here. */
+.notif__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+/* `1 1 160px` rather than `auto`: a basis is what makes the row wrap instead
+   of squeezing the message away to nothing. 160px is about a readable line;
+   below that the actions take the next line. */
+.notif__text { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1 1 160px; }
+
+.notif__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-primary);
+  /* Belt and braces for a long translation: clipped at the edge of the text
+     column rather than painted across whatever sits beside it. */
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* A tag, not a colour on the text: three kinds of notification in one list
+   need to be tellable apart before they are read. */
+.notif__kind {
+  flex: none;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-inner);
+  border: 1px solid currentColor;
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.notif__kind--friend-request { color: var(--success); }
+.notif__kind--party-invite { color: var(--accent); }
+.notif__kind--trade-offer { color: var(--warning); }
+
+.notif__detail {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Wraps rather than squeezing: three buttons and an avatar in a 380px panel is
+   tight, and a squashed DECLINE is how the wrong one gets clicked. */
+.notif__actions {
+  display: flex;
+  /* Always a line of their own, under the message (8 Oct 2026): a trade's
+     single View button used to fit beside the text and squeeze it into three
+     lines, while party and friend rows had their buttons underneath. */
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  /* Right-aligned on one line and, once the item wraps, given the whole of
+     the second line rather than left stranded under the avatar. */
+  margin-inline-start: auto;
+}

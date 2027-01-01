@@ -1,0 +1,382 @@
+/* Ported from draw_profile's geometry: an identity card with a metric strip,
+   then performance, matches, inventory and friends stacked down the page. The
+   GDI version sized every card from a row count because it drew and hit-tested
+   its own scrollbars; here each panel sizes itself. */
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.identity__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.identity__name {
+  font: var(--text-title);
+  color: var(--text-primary);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The heading row: the name, and on your own profile the quiet control that
+   renames it. A text-styled button rather than a boxed one, so the name is
+   still what the row is about. */
+.identity__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.identity__rename {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: var(--text-small);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+
+.identity:hover .identity__rename,
+.identity__rename:focus-visible { opacity: 1; }
+.identity__rename:hover { color: var(--accent); }
+
+.identity__heading--editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.identity__rename-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.identity__rename-input {
+  flex: 1 1 200px;
+  min-width: 120px;
+  max-width: 360px;
+  height: var(--control-height);
+  font: var(--text-body);
+  font-weight: var(--fw-bold);
+}
+
+.identity__rename-hint {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.identity__rename-hint--bad { color: var(--error); }
+
+.identity__rank {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font: var(--text-numeral);
+  margin: 0;
+}
+
+.identity__rating { color: var(--text-primary); }
+.identity__placements { font: var(--text-body); color: var(--text-secondary); }
+
+/* The Wingman rating: the same line, smaller, labelled. */
+.identity__rank--wingman { font: var(--text-body); }
+.identity__mode {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.identity__id {
+  font: var(--text-caption);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  user-select: text;
+  margin: 0;
+}
+
+.identity__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* Small status words beside the identity. Not buttons and not links: each one
+   is a fact about the account, so none of them is clickable. */
+.tag {
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: var(--space-1) var(--space-2);
+}
+
+.tag--friend { color: var(--accent); border-color: var(--accent-border); background: var(--accent-wash); }
+.tag--premium { color: var(--rarity-contraband); border-color: var(--rarity-contraband); background: transparent; }
+.tag--banned { color: var(--error); border-color: var(--error); background: transparent; }
+
+/* The metric strip. Wraps rather than shrinking: six tiles crushed to fit is
+   six numbers nobody can read. */
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.metric {
+  flex: 1 1 120px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.metric__label { margin: 0 0 var(--space-1); }
+
+.metric__value {
+  font: var(--text-metric);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* The columns come from .card-grid in ItemCard.css -- this panel shows the
+   same card the backpack does, so it must not have opinions of its own about
+   how wide one is. All that is left here is where the grid sits. */
+.profile-grid { margin-top: var(--space-4); }
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.pager__label { font: var(--text-caption); color: var(--text-muted); }
+
+/* The report form. Preset reasons use the shared .toggle (global.css): the
+   classic modal drew "[x] Cheating" as a pressed button, and the pressed state
+   is what makes a chosen reason readable at a glance. */
+.report-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.report-field {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.report-field--area {
+  height: auto;
+  min-height: 84px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+  font: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+@media (max-width: 900px) {
+  .identity { flex-wrap: wrap; }
+  .identity__side { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+}
+
+/* The bio block.
+ *
+ * Under the identity row and above the metrics: the most human thing on the
+ * page, so it sits beside the name rather than below the numbers. Absent
+ * entirely when there is nothing to show — see ProfileBio in Profile.tsx for
+ * why an empty state on every profile would be noise on all of them.
+ *
+ * Bordered on the LEFT only, like a pulled quote, because that is what it is:
+ * somebody's own words on a page otherwise made of facts the launcher
+ * computed. A full card would make it look like another panel of data. */
+.bio {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 3px solid var(--accent-border);
+  background: var(--bg-secondary);
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+}
+
+.bio__text {
+  margin: 0;
+  min-width: 0;
+  font: var(--text-body);
+  color: var(--text-primary);
+  /* PRE-WRAP, so the line breaks somebody typed are the line breaks they see.
+     The launcher already bounds what can arrive here — at most a handful of
+     lines, no runs of blank ones, no control characters — so honouring the
+     formatting cannot cost more vertical space than that. `pre-wrap` rather
+     than `pre` because long lines must still wrap to the card. */
+  white-space: pre-wrap;
+  /* Somebody else's text, at a length they chose. It has to be able to break
+     mid-"word", because a 240-character string with no spaces in it is a
+     thing a person will eventually type. */
+  overflow-wrap: anywhere;
+}
+
+/* The invitation on your own empty profile. Quieter than a real bio: it is
+   the launcher talking, not the player. */
+.bio--empty { border-inline-start-color: var(--divider); }
+.bio__prompt {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.bio__actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* Editing takes the block over: the buttons move to their own row under the
+   textarea, because a Save button beside a three-line box has nothing to
+   align to. */
+.bio--editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.bio__field { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.bio__input {
+  width: 100%;
+  resize: vertical;
+  min-height: calc(4.5rem + 2 * var(--space-3));
+  font: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+.bio__editing-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Counts down, quietly, and never blocks the button — the launcher truncates
+   rather than refusing, so this sets an expectation instead of policing one. */
+.bio__count {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bio__count--close { color: var(--warning); }
+
+@media (max-width: 720px) {
+  /* The action row drops under the text rather than squeezing it: a bio is
+     the thing worth reading here, and the buttons are not. */
+  .bio { flex-direction: column; align-items: stretch; }
+}
+
+/* The match list, folded. The button sits under the rows, centred, so the
+   list reads as "and there is more" rather than as a control in the header. */
+.matches__more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+/* M39: the showcase. Eight slots in the backpack's card grid; an empty one is
+   an outlined placeholder at the card's size, so the grid keeps its shape.
+
+   The cards here are the profile's centrepiece -- eight items somebody CHOSE
+   -- so they are lifted off the panel rather than laid flat in it like a
+   backpack page: a lighter surface, the popover shadow instead of the card
+   one, a hairline of light along the top edge, and a lift on hover. The
+   rarity stays on the one stripe, as everywhere else. */
+.showcase { margin-top: var(--space-4); }
+
+.showcase .card {
+  background: var(--surface-elevated);
+  /* Three sides only: the left edge is the rarity stripe and stays so. */
+  border-top-color: var(--line-control);
+  border-inline-end-color: var(--line-control);
+  border-bottom-color: var(--line-control);
+  border-inline-start-color: var(--card-edge, var(--border));
+  box-shadow: var(--shadow-popover), inset 0 1px 0 color-mix(in srgb, var(--white) 5%, transparent);
+  transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+
+.showcase .card:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--line-control);
+  border-inline-end-color: var(--line-control);
+  border-bottom-color: var(--line-control);
+  box-shadow:
+    0 18px 36px var(--shade-50),
+    0 2px 6px var(--shade-40),
+    inset 0 1px 0 color-mix(in srgb, var(--white) 7%, transparent);
+}
+.showcase__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  border: 1px dashed var(--border, color-mix(in srgb, var(--white) 18%, transparent));
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  font: var(--text-caption);
+}
+.showcase__actions { display: inline-flex; gap: var(--space-2); }
+.showcase__picker { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.showcase__hint { margin: 0; color: var(--text-secondary); font: var(--text-small); }
+.showcase__save { margin-inline-start: auto; display: inline-flex; gap: var(--space-2); }
+
+/* The 5v5 / Wingman switch between the identity card and the performance
+   charts (14 Nov 2026). Everything below it that counts matches follows it. */
+.profile-modes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+.profile-modes .overline { margin: 0; }
+
+/* The next rank bar under your own rank (23 Dec 2026). */
+.identity__next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 380px;
+  margin-block: var(--space-2);
+}

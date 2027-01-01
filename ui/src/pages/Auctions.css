@@ -1,0 +1,328 @@
+/* The auction house (10 Oct 2026): a grid of listing cards (the trade
+   screen's compact item card with a price and a clock under it) and the
+   one-auction dialog on the after-match shell. */
+
+.auc__tabs {
+  margin-bottom: var(--space-4);
+}
+
+.auc__tab-badge {
+  display: inline-block;
+  min-width: 18px;
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-pill);
+  background: var(--warning, var(--medal-gold));
+  color: var(--black);
+  font: var(--fw-bold) var(--fs-11)/var(--leading-tight) var(--font-ui);
+  text-align: center;
+}
+
+.auc__pool {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-0-5);
+}
+
+.auc__pool-amount {
+  font: var(--text-dialog);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.auc__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.auc__search { flex: 1 1 220px; min-width: 180px; }
+.auc__sort { min-width: 200px; }
+.auc__count { margin-inline-start: auto; white-space: nowrap; }
+.auc__hint { margin: 0 0 var(--space-3); }
+.auc__empty { padding: var(--space-6) 0; }
+
+.auc__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auc__card { min-width: 0; }
+
+.auc__card-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.auc__card-button:hover { border-color: var(--text-muted); }
+.auc__card-button--mine { border-color: var(--accent-border, var(--accent)); }
+.auc__card-button--lead { border-color: var(--success); }
+.auc__card-button--outbid { border-color: var(--warning, var(--medal-gold)); }
+
+.auc__card-button .item-card { pointer-events: none; }
+
+.auc__card-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-inner);
+  font: var(--text-small);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auc__card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+}
+
+.auc__price {
+  display: flex;
+  flex-direction: column;
+  font: var(--text-body);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.auc__price-label {
+  font: var(--text-caption);
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+
+.auc__time {
+  /* 29 Nov 2026: may wrap, so a long status such as "Could not settle - an
+     admin will sort it" stays inside its own card instead of running across
+     into the next one. A countdown is short enough never to wrap. */
+  min-width: 0;
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.auc__time--urgent { color: var(--error); }
+
+/* Buy Now (4 Nov 2026): the price under the card, in the accent blue. */
+.auc__buynow-tag {
+  align-self: flex-start;
+  margin: 0 var(--space-1);
+  padding: var(--space-px) var(--space-2);
+  border: 1px solid var(--accent-border, var(--accent));
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font: var(--fw-bold) var(--fs-10)/var(--leading-tight) var(--font-ui);
+  letter-spacing: var(--tracking-small);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.auc__flag {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  padding: var(--space-px) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--black);
+  font: var(--fw-bold) var(--fs-10)/var(--leading-tight) var(--font-ui);
+  letter-spacing: var(--tracking-small);
+  text-transform: uppercase;
+}
+
+.auc__flag--lead { background: var(--success); }
+.auc__flag--outbid { background: var(--warning, var(--medal-gold)); }
+
+.auc__pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0 0;
+}
+
+.auc__pager-label {
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* ---- the one-auction dialog ------------------------------------------ */
+
+.auc-dialog {
+  max-width: var(--dialog-xl);
+  width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+}
+
+.auc-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6) var(--space-3);
+  border-bottom: 1px solid var(--divider);
+}
+
+.auc-dialog__head > div { flex: 1 1 auto; min-width: 0; }
+
+.auc-dialog__title {
+  margin: var(--space-0-5) 0 var(--space-0-5);
+  font: var(--text-dialog);
+}
+
+.auc-dialog__body {
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.auc-dialog__columns {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.auc-dialog__item { min-width: 0; }
+
+/* Float rank under the item (12 Oct 2026). No.1-3 take the inventory's
+   gold, silver and bronze medal colours; the rest stay plain. */
+.auc-dialog__floatrank {
+  margin: var(--space-2) 0 0;
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.auc-dialog__floatrank--gold { color: var(--medal-gold); }
+.auc-dialog__floatrank--silver { color: var(--text-primary); }
+.auc-dialog__floatrank--bronze { color: var(--medal-bronze); }
+
+.auc-dialog__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.auc-dialog__figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.auc-dialog__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.auc-dialog__big {
+  font: var(--text-dialog);
+  font-variant-numeric: tabular-nums;
+}
+
+.auc-dialog__bidbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent-border, var(--divider));
+  border-radius: var(--radius-inner);
+}
+
+.auc-dialog__buynow { border-color: var(--accent); }
+.auc-dialog__buynow > button { align-self: flex-start; }
+
+.auc-dialog__label {
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.auc-dialog__bidrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.auc-dialog__symbol {
+  font: var(--text-body);
+  color: var(--text-muted);
+}
+
+.auc-dialog__amount {
+  flex: 1 1 120px;
+  min-width: 100px;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.auc-dialog__bids {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.auc-dialog__bid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1-5) var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  font: var(--text-small);
+}
+
+.auc-dialog__bid--high { border-color: var(--success); }
+.auc-dialog__bid--won { border-color: var(--accent); }
+
+.auc-dialog__bid-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auc-dialog__bid-amount {
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .auc-dialog__columns { grid-template-columns: minmax(0, 1fr); }
+}

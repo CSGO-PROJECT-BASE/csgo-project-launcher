@@ -1,0 +1,87 @@
+/* Team match rows. */
+
+.match-list__pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.match-row__result {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-inner);
+  font: var(--fw-bold) var(--fs-13)/var(--leading-none) var(--font-ui);
+  color: var(--bg-primary);
+}
+
+.match-row__result--w { background: var(--success); }
+.match-row__result--l { background: var(--error); }
+.match-row__result--t { background: var(--text-muted); }
+
+.match-row__score {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.match-row__tag {
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
+
+.match-row__points {
+  flex: 0 0 auto;
+  font: var(--fw-semibold) var(--fs-13)/var(--leading-none) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.match-row__points--up { color: var(--success); }
+.match-row__points--down { color: var(--error); }
+
+.match-row--voided .row__name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* The row opens the match beneath itself. */
+.match-row {
+  flex-wrap: wrap;
+}
+
+.match-row__toggle {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.match-row__open {
+  flex: 0 0 auto;
+  margin-inline-start: var(--space-2);
+  padding: var(--space-0-5) var(--space-2);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  cursor: pointer;
+}
+
+.match-row__open:hover {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.match-row--open {
+  border-color: var(--accent-border);
+}
+
+.match-row__detail {
+  flex: 1 1 100%;
+  min-width: 0;
+}

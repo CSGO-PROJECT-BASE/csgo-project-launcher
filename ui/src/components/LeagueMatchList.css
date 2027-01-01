@@ -1,0 +1,26 @@
+/* The new League's matches of one team (24 Dec 2026). A player
+   page, but a list: no motion beyond what the rows already have. */
+
+.league-list__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.league-list__score-value {
+  font: var(--fw-bold) var(--fs-18)/var(--leading-none) var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text-primary);
+}
+
+.league-row--not-counted .match-row__score,
+.league-row--not-counted .row__name {
+  color: var(--text-muted);
+}
+
+.league-row__reason {
+  display: block;
+  color: var(--warning);
+}

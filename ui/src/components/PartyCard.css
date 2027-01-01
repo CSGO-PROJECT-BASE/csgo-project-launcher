@@ -1,0 +1,171 @@
+/* The Party card from the GDI right rail: a count pill on the title row, the
+   roster, any invites, then one action. */
+
+.party__count {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* "Party" is the section and "3/5" is its state -- different kinds of
+   information, so they do not share a typeface. The GDI card makes the same
+   split with a pill on the title row. */
+.party__count--active {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.party__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.party__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+}
+
+/* .party__mark is gone: the row draws a real <Avatar> now, which falls back to
+   the same monogram this rule used to hand-roll. See PartyRow in
+   PartyCard.tsx. */
+
+/* Rank and role share a line under the name. The row grew a third line of
+   information and did not grow taller, because these two are short and the
+   card is in a 320px rail. */
+.party__meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  /* One line always (8 Oct 2026): rank and role stay together even in a row
+     that also carries the Kick button. */
+  white-space: nowrap;
+}
+
+/* Coloured by tier, from the shared .rank-tier--* palette in global.css -- the
+   same colours the ladder and the profile page use, because a rank that is one
+   colour in the rail and another on the ladder is two ranks. */
+.party__rank {
+  flex: none;
+  font: var(--text-label);
+  letter-spacing: var(--tracking-small);
+}
+
+/* Separates rank from role without a bullet character. */
+.party__meta .party__role::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin-inline-end: var(--space-2);
+  border-radius: 50%;
+  background: var(--text-disabled);
+  vertical-align: middle;
+}
+/* ...but not when the rank is absent and the role is the only thing there. */
+.party__meta > .party__role:first-child::before { display: none; }
+
+.party__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.party__name {
+  font: var(--text-small);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.party__you { color: var(--text-muted); }
+.party__role {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+.party__role--leader { color: var(--warning); }
+
+.party__solo { margin-top: var(--space-4); }
+
+/* The queue line under the roster. Quiet when idle; the accent when the
+   party is in the queue, which is the state a member is waiting to see. */
+.party__status {
+  font: var(--text-label);
+  color: var(--text-secondary);
+  margin: var(--space-3) 0 0;
+}
+
+.party__status--searching {
+  color: var(--accent);
+}
+
+.party__invites {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.party__invites-title {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.party__invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.party__invite-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.party__action {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+
+/* Invite above Leave / Create, both full width. Side by side they were too
+   narrow for LEAVE PARTY in a 320px rail (it wrapped onto two lines), and
+   longer languages are longer still. A member who is not the leader only
+   gets Leave. */
+.party__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* The leader's "still waiting on" line under the roster. */
+.party__waiting {
+  font: var(--text-label);
+  color: var(--text-muted);
+  margin: var(--space-3) 0 0;
+}

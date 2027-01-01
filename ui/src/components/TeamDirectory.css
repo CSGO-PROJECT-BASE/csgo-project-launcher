@@ -1,0 +1,33 @@
+/* The team directory (search + request to join). */
+
+.directory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.directory__search {
+  width: 100%;
+  max-width: 420px;
+}
+
+.directory__blocked {
+  margin: 0;
+}
+
+.directory__rows {
+  margin-top: var(--space-2);
+}
+
+.directory__row {
+  min-height: 60px;
+}
+
+.directory__name {
+  text-align: start;
+}
+
+.directory__tag {
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+}

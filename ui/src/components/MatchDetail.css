@@ -1,0 +1,163 @@
+/* One scored map in full, under its history row. */
+
+.mdetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+
+.mdetail__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.mdetail__score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font: var(--fw-bold) var(--fs-24)/var(--leading-none) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.mdetail__score--win { color: var(--text-primary); }
+.mdetail__score-sep { color: var(--text-disabled); }
+
+.mdetail__board-title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+.mdetail__board-totals {
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+}
+
+.mdetail__row--you td {
+  background: var(--surface-elevated);
+}
+
+.mdetail__up { color: var(--success); }
+.mdetail__down { color: var(--error); }
+
+/* Add friend / Invite / Commend / Report beside each player you just played
+   with. The table is fixed-layout (TeamStatsTab.css), so a column with no
+   width shares what is left with the player column -- that is what squeezed
+   the four buttons into a stack of two-line boxes in a smaller window. The
+   column now has a width of its own: room for the four buttons in a row when
+   the window is wide, one small menu button when it is not (MatchDetail.tsx
+   switches below 1080px). */
+.mdetail .stat-table th.mdetail__actions-col { width: 380px; }
+.mdetail--compact .stat-table th.mdetail__actions-col { width: 52px; }
+.mdetail .stat-table td.mdetail__actions-cell { overflow: visible; text-align: end; }
+
+.mdetail__actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1-5);
+  align-items: center;
+  justify-content: flex-end;
+}
+.mdetail__actions .btn {
+  height: 30px;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.mdetail__state { white-space: nowrap; }
+.mdetail__note {
+  flex-basis: 100%;
+}
+
+/* Narrow window: the menu button, and the line the buttons open on. */
+.mdetail__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  cursor: pointer;
+}
+.mdetail__more span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+.mdetail__more:hover { background: var(--surface-hover); }
+.mdetail__more--open { border-color: var(--accent-border); background: var(--accent-wash); }
+.mdetail__more--open span { background: var(--accent); }
+
+.mdetail .stat-table tr.mdetail__actions-row td {
+  border-top: 0;
+  padding-top: 0;
+  overflow: visible;
+}
+.mdetail__actions-row .mdetail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Very narrow: the numbers take less room each, so the names still show. */
+.mdetail--compact .stat-table th.stat-table__num,
+.mdetail--compact .stat-table td.stat-table__num { width: 52px; padding-inline-start: var(--space-1); padding-inline-end: var(--space-2); }
+/* Wide enough for "Placement" (8 Oct 2026): at 64px it read "Place...". */
+.mdetail--compact .stat-table th.stat-table__num--wide,
+.mdetail--compact .stat-table td.stat-table__num--wide { width: 84px; }
+.mdetail__scroll { overflow-x: auto; }
+.mdetail--tiny .mdetail__hs { display: none; }
+.mdetail--tiny .stat-table { min-width: 400px; }
+
+/* The Copy and Open buttons of the share row, the same height. */
+.mdetail__share .btn,
+.mdetail__share .copy { height: 34px; }
+.mdetail__share .btn { padding: 0 var(--space-4); }
+
+/* Share this match: the note, copy the link, open the page. */
+.mdetail__share {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+/* Commends received in this match: a small chip beside the name that never
+   breaks across lines (8 Oct 2026). */
+.mdetail__commends {
+  display: inline-block;
+  margin-inline-start: var(--space-1-5);
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-inner);
+  color: var(--success);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-semibold);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* The small "Wingman" / "League" label after a map name (29 Sep 2026). The
+   same look as in MatchRow.css, repeated here because this page can load
+   without the match list's styles. */
+.match__mode {
+  margin-inline-start: var(--space-2);
+  padding: var(--space-px) var(--space-1-5);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-small);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}

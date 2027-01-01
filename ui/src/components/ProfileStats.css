@@ -1,0 +1,294 @@
+/* Skill-rating progression and the playstyle radar. See ProfileStats.tsx for
+   why these are hand-drawn SVG and where every figure comes from. */
+
+/* Stacked by default, side by side only when there is genuinely room.
+ *
+ * The shell gives the content column roughly (viewport - 700px): a sidebar, a
+ * rail, two gaps and the outer margins come off the top. So even a 1400px
+ * window leaves about 710px here, and splitting THAT between a time series and
+ * a radar gives two cramped charts rather than one good one. The breakpoint is
+ * therefore set on the CONTAINER, not the viewport, and only fires where both
+ * halves are comfortable. */
+.stats-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--panel-gap);
+  align-items: start;
+  container-type: inline-size;
+}
+
+@container (min-width: 1080px) {
+  .stats-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+
+/* --- The hero figure -----------------------------------------------------
+   Sits in the panel's actions slot, so it reads as the headline of the chart
+   beneath it rather than as another stat tile. --font-ui, not the display
+   face: tabular figures matter more here than brand voice, and a hero number
+   set in a display face reads as decoration. */
+.stats__hero {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-heavy);
+  line-height: var(--leading-none);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__hero-unit { color: var(--text-muted); }
+
+/* --- Progression chart --------------------------------------------------- */
+
+.chart { margin-top: var(--space-4); }
+
+/* The positioning context for the dots and the tooltip, and exactly as tall as
+   the SVG -- see the note in ProfileStats.tsx. */
+.chart__plot {
+  position: relative;
+  height: 220px;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: 220px;
+  overflow: visible;
+}
+
+/* Hairline, solid, one step off the surface. Never dashed: a dashed gridline
+   is more ink than a solid one and reads as data. */
+.chart__grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.chart__area { stroke: none; }
+
+/* 2px, round join and cap. `vector-effect` keeps it 2px after the viewBox is
+   stretched to the panel width -- without it, `preserveAspectRatio="none"`
+   scales the stroke horizontally and the line thickens as the window widens. */
+.chart__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Every point is marked, because every point is a match and the gaps between
+   them are not uniform in time.
+   
+   HTML, not <circle> -- see the note in ProfileStats.tsx: the SVG is stretched
+   non-uniformly, which turns circles into ellipses. The 2px ring in the
+   surface colour is what keeps a dot legible where it sits on the line. */
+.chart__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chart__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* The current rating, marked larger -- the one point the eye should find. */
+.chart__dot--last {
+  width: 12px;
+  height: 12px;
+  background: var(--accent-hover);
+}
+
+.chart__dot--hover { background: var(--accent-hover); }
+
+.chart__crosshair {
+  stroke: var(--accent-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* --- Season boundaries --------------------------------------------------- */
+
+/* A dashed vertical rule where one season handed over to the next. Amber, and
+   dashed, so it is unmistakably a boundary rather than another line of data --
+   it borrows the medal gold, the one warm hue already tuned to sit on this
+   near-black surface. `non-scaling-stroke` keeps the dash pattern even after
+   the viewBox is stretched to the panel width. */
+.chart__season-line {
+  stroke: var(--medal-gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The chips that name the new season, pinned to the top of the plot over each
+   line. */
+.chart__seasons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chart__season-label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: var(--space-0-5) var(--space-2);
+  background: var(--surface-elevated);
+  border: 1px solid var(--medal-gold);
+  border-radius: var(--radius-inner);
+  color: var(--medal-gold);
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Centred on the point and lifted clear of it. `translate(-50%, -140%)` puts
+   it above the dot; `pointer-events: none` stops it from stealing the
+   pointermove that positions it, which would make it flicker. */
+.chart__tip {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-elevated);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-popover);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.chart__tip-value {
+  font: var(--text-numeral);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__tip-date { font: var(--text-caption); color: var(--text-muted); }
+
+/* First and last date only. A tick per match would be twenty overlapping
+   labels; the tooltip carries the rest. */
+.chart__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+
+.chart__empty { margin-top: var(--space-4); }
+
+/* --- Radar --------------------------------------------------------------- */
+
+/* Radar and figures share a row; the figures take the leftover. Wraps to two
+   rows only when the panel is too narrow for both, at which point the radar
+   centres itself. */
+.playstyle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+}
+
+.radar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 260px;
+  max-width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.radar__svg { display: block; width: 100%; height: 100%; }
+
+.radar__ring,
+.radar__spoke {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+/* The shape: accent outline over a wash of the same hue. The wash is what
+   makes it a shape rather than a hexagonal squiggle -- at 6 axes the outline
+   alone reads as a diagram of nothing. */
+.radar__shape {
+  fill: var(--accent);
+  fill-opacity: 0.16;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.radar__vertex {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.radar__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Positioned by percentage over the SVG, so the labels track the shape
+   through any resize. Centred on their own anchor point rather than
+   left-aligned, so a label at the bottom-left and one at the bottom-right sit
+   symmetrically about the chart. */
+.radar__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: var(--text-micro);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* --- The figures under the radar ----------------------------------------- */
+
+/* Six cells that fit as many across as the space allows: six in a row beside
+   the radar in a wide panel, three-by-two in a narrow one. auto-fit rather
+   than a fixed count, so there is no breakpoint to keep in step with the
+   panel's own. */
+.stats-strip {
+  display: grid;
+  flex: 1 1 260px;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: var(--space-4) var(--space-2);
+  margin: 0;
+}
+
+.stats-strip__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.stats-strip__value {
+  margin: 0;
+  font: var(--text-numeral);
+  font-size: var(--fs-16);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-strip__label { color: var(--text-muted); }
+
+.stats__note { margin: var(--space-4) 0 0; }

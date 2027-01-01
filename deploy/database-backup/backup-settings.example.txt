@@ -1,0 +1,42 @@
+# CS:GO Project - database backup settings
+#
+# Copy this file to backup-settings.txt in the same folder and fill it in.
+# backup-settings.txt holds passwords: keep it on the backend machine only,
+# never send it to anyone, never put it in a player download.
+#
+# One setting per line, written as name=value, with no spaces around the = sign.
+
+# The database, as in csgo_project_db.cfg next to CsgoProjectHost.exe.
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=csgo_project
+DB_USER=csgo_project
+DB_PASSWORD=
+
+# The folder holding mariadb-dump.exe and mariadb.exe. Leave empty and the
+# script looks in the usual MariaDB install folders under Program Files.
+MARIADB_BIN=
+
+# Cloudflare R2, where the copies go. Use a SEPARATE bucket from the game
+# downloads, for example csgo-project-backups, so a backup can never be
+# served to the public.
+#   R2_ACCOUNT_ID  the long id in the R2 page address, also in the S3 endpoint
+#   R2_ACCESS_KEY and R2_SECRET_KEY  from an R2 API token that can only read
+#                  and write THIS bucket (R2, Manage API tokens, Object Read
+#                  and Write, apply to this bucket only)
+R2_ACCOUNT_ID=
+R2_BUCKET=csgo-project-backups
+R2_ACCESS_KEY=
+R2_SECRET_KEY=
+
+# How many days of backups to keep on this machine as well. Cloudflare keeps
+# its own copies for longer (see the READ ME file).
+LOCAL_KEEP_DAYS=3
+
+# Optional. A Discord webhook for a PRIVATE staff channel. If a backup fails,
+# a message is posted there. Leave empty to only write the log file.
+ALERT_WEBHOOK_URL=
+
+# Optional. The full path to curl.exe, if the one built into Windows is too
+# old (the script tells you if it is). Leave empty to use the built-in one.
+CURL_EXE=

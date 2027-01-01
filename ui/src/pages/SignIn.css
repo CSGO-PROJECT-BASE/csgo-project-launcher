@@ -1,0 +1,240 @@
+/* Ported from draw_auth: the login artwork behind a single centred card.
+   The GDI version loaded assets/login_background.png into a GDI+ bitmap and
+   blitted it; here it is an <img> covering the window, which the compositor
+   scales for free. */
+
+.auth {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-8);
+  overflow: hidden;
+  /* The whole screen is the window's title bar while sign-in is up. Nothing
+     here is selectable or draggable; see the SignIn.tsx docstring. */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Above the backdrop and the card, hard against the window's top-right
+   corner -- the same place the header's caption buttons sit once the shell
+   replaces this screen, so they do not appear to move on sign-in. */
+.auth__caption {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: var(--z-above);
+}
+/* .caption-buttons cancels the shell's --outer-margin; there is no shell
+   here, so that offset would push the row off the window edge. */
+.auth__caption .caption-buttons { margin-inline-end: 0; }
+
+.auth__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Dimmed hard. It is a backdrop for a form, and the form has to win. */
+  opacity: 0.28;
+  filter: saturate(0.8);
+}
+
+.auth__panel {
+  position: relative;
+  z-index: var(--z-raised);
+  box-shadow: var(--shadow-card);
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.auth__brand { display: flex; align-items: center; gap: var(--space-4); }
+
+/* Same optical rule as the header's mark (see Header.css): the wordmark here
+   is 26px over 18px, ~40px of ink, and the logo's ink fills 91.3% of its file,
+   so 44px of box is the size that matches. It already was -- recorded so the
+   next person changing one changes the other. */
+.auth__mark { width: 44px; height: 44px; object-fit: contain; flex: none; }
+
+.auth__wordmark {
+  font: var(--text-brand);
+  color: var(--text-primary);
+  line-height: var(--leading-none);
+  margin: 0;
+}
+
+/* The same lockup the header draws, and the same reasoning: no tracking. See
+   .brand__line--bottom in Header.css. */
+.auth__wordmark--bottom {
+  font-size: var(--fs-18);
+  letter-spacing: normal;
+  color: var(--accent);
+}
+
+.auth__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+}
+
+.auth__tab {
+  padding: var(--space-3);
+  background: none;
+  border: none;
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+  font: var(--text-button);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.auth__tab--active { background: var(--accent-wash); color: var(--accent); }
+
+.auth__steam {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+/* No Steam user is not an error the player caused, but it does block the
+   button, so it is marked rather than left looking the same as a ready one. */
+.auth__steam--missing { border-color: var(--warning); }
+
+.auth__persona { font: var(--text-section); color: var(--text-primary); }
+.auth__steam-hint { font: var(--text-caption); color: var(--warning); }
+
+.auth__field { display: flex; flex-direction: column; gap: var(--space-2); }
+.auth__hint { font: var(--text-caption); color: var(--text-muted); margin: 0; }
+
+.auth__remember {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.auth__remember input { accent-color: var(--accent); cursor: pointer; }
+
+.auth__submit { height: var(--control-height-lg); }
+.auth__error { margin-top: 0; }
+
+/* The ban screen (SignIn.tsx, `auth.banned`). Same card, the form swapped
+   for the news: a red-edged heading, then account, reason and end date in the
+   same boxed rows the Steam account line uses. */
+.auth__ban {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--error);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius-control, 6px);
+}
+.auth__ban-title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--error);
+}
+.auth__ban-body { margin: 0; font: var(--text-small); color: var(--text-secondary, var(--text-muted)); }
+/* The admin typed this, so it can be long and it can be one unbroken word. */
+.auth__ban-reason {
+  font: var(--text-body, var(--text-small));
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* The identity lock screen's answer after "Open a ticket" (14 Nov 2026). */
+.auth__ticket-sent { margin: 0; overflow-wrap: anywhere; }
+
+/* Getting an invitation code (22 Dec 2026, SignIn.tsx). On Sign Up the
+   form card gets a second card beside it with the steps, so a new player
+   sees where a code comes from without leaving the screen. Side by side
+   when there is room, one above the other when there is not. */
+.auth__pair {
+  position: relative;
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-height: 100%;
+}
+
+.auth__pair--help { flex-wrap: wrap; overflow-y: auto; }
+
+.auth__help { gap: var(--space-3); }
+
+.auth__help-title {
+  margin: 0;
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+/* The three steps, big and plain: the number in the launcher blue. */
+.auth__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: auth-step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auth__steps li {
+  counter-increment: auth-step;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  font: var(--text-body);
+  color: var(--text-primary);
+}
+
+.auth__steps li::before {
+  content: counter(auth-step);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font: var(--text-button);
+}
+
+.auth__state { margin: 0; }
+
+.auth__code-row { display: flex; gap: var(--space-2); }
+.auth__code-row .field { flex: 1; min-width: 0; text-transform: uppercase; }
+.auth__code-row .field::placeholder { text-transform: none; }
+.auth__paste { flex: none; }
+
+.auth__hint--good { color: var(--success, var(--accent)); }
+
+/* The website's way to verify, for players who cannot use Discord. Smaller
+   than the Discord button; bigger in Russian, where Discord is blocked. */
+.auth__web { height: auto; min-height: var(--control-height); padding-block: var(--space-2); font: var(--text-small); }
+.auth__web--big { min-height: var(--control-height-lg); font: var(--text-button); }
+.auth__asked { margin-bottom: calc(var(--space-2) * -1); }

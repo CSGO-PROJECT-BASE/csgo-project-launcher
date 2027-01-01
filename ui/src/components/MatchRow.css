@@ -1,0 +1,164 @@
+/* The match list, moved out of Play.css with the component it styles. Both the
+   Play page and the profile page render these rows; leaving the rules in one
+   page's stylesheet is how .field and .notice ended up loading by accident. */
+
+.matches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+/* One row per scored map. The columns are fixed so scores and deltas line up
+   down the list rather than drifting with map-name length. */
+.match {
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-inline-start: 3px solid var(--text-disabled);
+  border-radius: var(--radius-inner);
+  font: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row itself is a button (it opens the scoreboard); the grid moved onto
+   it from .match so the detail can sit underneath inside the same plate. */
+.match__row {
+  display: grid;
+  /* The rating change column is 72px (8 Oct 2026, was 88): wide enough for
+     "Placement", and the spare room goes to the map name. */
+  /* 29 Nov 2026: every column has a fixed width, so all rows line up. The
+     date used to be "auto", worked out row by row, and "Left early" had its
+     own column only on some rows. */
+  grid-template-columns: 64px minmax(0, 1fr) 116px 72px 84px 72px 16px;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.match__row:hover {
+  background: var(--surface-hover);
+}
+
+.match--open {
+  border-color: var(--accent-border);
+}
+
+.match__chevron {
+  color: var(--text-muted);
+  font-size: var(--fs-11);
+}
+
+/* The outcome is carried by one edge rather than by tinting the whole row --
+   a list of twenty green and red plates is unreadable. */
+.match--win { border-inline-start-color: var(--success); }
+.match--loss { border-inline-start-color: var(--error); }
+.match--tie { border-inline-start-color: var(--text-muted); }
+
+/* The same art the veto grid uses, at the same 64x40 the GDI row draws. */
+.match__thumb {
+  width: 64px;
+  height: 40px;
+  display: block;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+}
+
+.match__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.match__thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* 8 Oct 2026: the map name is cut with dots before the "Wingman" tag is;
+   the whole cell used to be cut, which left "Wingma...". */
+.match__map {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.match__map-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.match__map .match__mode { flex: none; }
+
+/* A small "Wingman" label after the map name: that map moved the Wingman
+   rating, not the competitive one. */
+.match__mode {
+  margin-inline-start: var(--space-2);
+  padding: var(--space-px) var(--space-1-5);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-small);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* The date and time the map was played. */
+.match__when {
+  color: var(--text-muted);
+  font: var(--text-caption);
+  /* May wrap (29 Nov 2026): a match from an earlier year carries the year
+     too, and then the time goes onto a second line instead of pushing into
+     the score. */
+  text-align: end;
+}
+
+.match__score { color: var(--text-secondary); }
+.match__kd { color: var(--text-muted); }
+.match__delta { text-align: end; }
+/* Kills / deaths and the rating change: the figure, and under it a small
+   word saying what it is (8 Oct 2026). */
+.match__kd,
+.match__delta { display: flex; flex-direction: column; gap: var(--space-px); min-width: 0; }
+.match__delta { align-items: flex-end; }
+.match__caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--text-caption);
+  font-size: var(--fs-10);
+  line-height: var(--leading-tight);
+  color: var(--text-muted);
+}
+.match__delta--up { color: var(--success); }
+.match__delta--down { color: var(--error); }
+/* A loss a moderator gave back (6 Dec 2026): crossed out and greyed. */
+.match__delta--given { color: var(--text-muted); text-decoration: line-through; }
+
+.match__placement {
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.match__flag {
+  flex: none;
+  margin-inline-start: var(--space-2);
+  font: var(--text-caption);
+  color: var(--warning);
+  white-space: nowrap;
+}

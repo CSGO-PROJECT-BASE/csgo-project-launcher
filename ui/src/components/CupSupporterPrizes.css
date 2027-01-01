@@ -1,0 +1,43 @@
+/* The cup's extras before sign-up (25 Dec 2026). Calm, no motion: it is a list of facts. */
+
+.cup-extras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.cup-extras__title {
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: var(--space-2) 0 0;
+}
+
+.cup-extras__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.cup-extras__table th,
+.cup-extras__table td {
+  text-align: start;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.cup-extras__table thead th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+.cup-extras__table tbody th { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+.cup-extras__table td { color: var(--text-primary); }
+
+.cup-extras__weeks {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font: var(--text-caption);
+  color: var(--text-primary);
+}

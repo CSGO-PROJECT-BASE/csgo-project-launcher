@@ -1,0 +1,270 @@
+/* The looks of Sidebar.tsx. */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6) var(--space-3) var(--space-5);
+  overflow-y: auto;
+}
+
+/* 29 Nov 2026: nothing in the menu may shrink. When the menu was taller than
+   the window its rows got shorter and Log out was squashed to a thin strip
+   before the menu started to scroll. Now it scrolls straight away. */
+.sidebar > * { flex-shrink: 0; }
+
+.sidebar__group { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.sidebar__group-label {
+  /* Indented to the icon column so the group label and its items share a left edge. */
+  margin: 0 0 var(--space-3) calc(var(--space-3) + 20px + var(--space-3));
+}
+.sidebar__group-label--quiet { color: var(--text-muted); }
+
+/* A group label that folds its group shut (29 Nov 2026). Looks the same as
+   the plain labels; a small arrow after it turns when the group is shut. */
+.sidebar__group-fold {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+}
+.sidebar__group-fold:hover { color: var(--text-primary); }
+.sidebar__fold-mark {
+  font-size: var(--fs-10);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+.sidebar__fold-mark--shut { transform: rotate(-90deg); }
+
+.sidebar__rule {
+  height: 1px;
+  border: 0;
+  background: var(--rule);
+  margin: var(--space-5) var(--space-6) var(--space-5)
+          calc(var(--space-3) + 20px + var(--space-3));
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--row-height);
+  padding: 0 var(--space-3) 0 calc(var(--space-3) + var(--space-1));
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--text-body);
+  text-align: start;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+
+.nav-row:hover { background: var(--surface-hover); color: var(--text-primary); }
+
+.nav-row--active {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+  /* Lifted off the panel it sits on, the same way every card is. One shadow
+     token, so the active row and the panels read as the same material. */
+  box-shadow: var(--shadow-nav);
+}
+
+/* Indicator rails on BOTH edges of the active row.
+ *
+ * This used to be one rail on the leading edge, on the argument that a single
+ * indicator is how a client says "you are here" and that a mirrored pair reads
+ * as decoration. The pair is what was asked for, and it does something the
+ * single rail did not: the row is a full-width slab inside a narrow panel, and
+ * closing it at both ends makes it read as one contained object rather than as
+ * a wash that runs off the right edge of the sidebar.
+ *
+ * ::before and ::after rather than a border-left/right pair, because the row
+ * already spends its border on the accent outline, and because these are
+ * inset vertically (--space-2 top and bottom) so they mark the row's middle
+ * rather than boxing its corners. */
+.nav-row--active::before,
+.nav-row--active::after {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 3px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+}
+.nav-row--active::before { inset-inline-start: 0; }
+.nav-row--active::after { inset-inline-end: 0; }
+
+.nav-row--subordinate { color: var(--text-muted); }
+.nav-row--subordinate:hover { color: var(--text-secondary); }
+
+/* The icon and the pulse that sits behind it share one 20px box, so the ring
+   is centred on the glyph no matter what the row's padding does. */
+.nav-row__icon-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.nav-row__icon {
+  position: relative;
+  /* Above the pulse: the ring grows out from behind the glyph rather than
+     across it, so the icon never dims or doubles as the ring passes. */
+  z-index: var(--z-raised);
+  width: 20px;
+  height: 20px;
+  flex: none;
+  opacity: 0.72;
+}
+.nav-row--active .nav-row__icon { opacity: 1; }
+
+/* A row with something waiting reads at full strength even unselected, and
+   its glyph stops being dimmed -- otherwise the badge is announcing something
+   the rest of the row is still whispering. */
+.nav-row--marked { color: var(--text-primary); }
+.nav-row--marked .nav-row__icon { opacity: 1; }
+
+/* Takes the slack so the badge is pushed to the row's trailing edge, and
+   keeps min-width:0 so the ellipsis still works when it does. */
+.nav-row__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* THE PULSE.
+ *
+ * A ring that expands out of the icon and fades, twice the width of the glyph
+ * at its widest -- the shape a dropped stone makes, which is the one animation
+ * every player already reads as "look here" without being told. Slow (2.4s)
+ * and low-contrast on purpose: it has to survive being on screen for as long
+ * as an offer goes unanswered, and anything faster or brighter becomes
+ * something you close the launcher to get away from.
+ *
+ * The icon carries z-index: 1 so the ring passes UNDER the glyph rather than
+ * across it, and the ring is pointer-events: none, so it cannot eat the click
+ * that takes you to the page. */
+.nav-row__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  animation: nav-pulse var(--motion-pulse) var(--ease-out) infinite;
+}
+
+@keyframes nav-pulse {
+  0%   { transform: scale(0.7); opacity: 0; }
+  20%  { opacity: 0.55; }
+  70%  { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* The count pill, deliberately the SAME object as the header bell's badge
+   (--accent fill, white 800-weight 10px, tabular figures) rather than a second
+   badge design: two differently-shaped counters in one window is how a client
+   starts looking assembled rather than designed.
+ *
+ * Not overhung on a corner here, though -- the bell's badge overhangs because
+ * it has nowhere else to go on a 34px circle. This row is 200-odd pixels wide
+ * with empty space at its trailing end, so the pill simply sits in it, and
+ * needs no background-coloured border to cut itself out of what is behind. */
+.nav-row__badge {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-1-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-inner);
+  background: var(--accent-fill);
+  color: var(--white);
+  font: var(--text-micro);
+  line-height: var(--leading-none);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Motion is the part that can be refused; the badge is the part that carries
+   the information, so only the ring goes. It settles as a steady dot around
+   the glyph rather than vanishing, which keeps the row marked in peripheral
+   vision for anyone reading the sidebar without the count. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-row__pulse {
+    animation: none;
+    opacity: 0.5;
+    transform: scale(1.5);
+  }
+}
+
+/* Quiet outline control pinned to the panel floor. A filled red slab sitting
+ * permanently in the sidebar is the most generic-web-app element a client can
+ * have; destructive intent is carried by the text and only asserts itself on
+ * hover. */
+.sidebar__logout {
+  margin-top: auto;
+  height: var(--control-height);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--error);
+  font: var(--text-button);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+.sidebar__logout:hover:not(:disabled) {
+  background: var(--error);
+  color: var(--white);
+  border-color: var(--error);
+}
+
+/* Not yet wired. Dimmed rather than hidden so the panel keeps its finished
+   proportions, and inert rather than pretending to work. */
+.sidebar__logout:disabled {
+  color: var(--text-disabled);
+  border-color: var(--divider);
+  cursor: default;
+}
+
+/* The quietest text in the app, and deliberately so: findable when you go
+   looking for it, invisible when you are not. Selectable, because the reason
+   anyone reads it is to paste it into a support thread. */
+.sidebar__version {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-disabled);
+  user-select: text;
+  cursor: text;
+}
+
+/* Short windows (the launcher can be as short as 760px): tighter rows and
+   gaps, so a player sees the TEAM rows without scrolling the menu, and the
+   highlighted row is not cut in half at the bottom (8 Oct 2026). */
+@media (max-height: 820px) {
+  .sidebar { padding-top: var(--space-4); padding-bottom: var(--space-3); }
+  .sidebar .nav-row { height: 38px; }
+  .sidebar__group-label { margin-bottom: var(--space-2); }
+  .sidebar__rule { margin-top: var(--space-3); margin-bottom: var(--space-3); }
+}

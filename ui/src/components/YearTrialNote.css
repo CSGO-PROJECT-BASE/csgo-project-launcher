@@ -1,0 +1,24 @@
+/* The mark on a trial year card, staff only. Plain, no motion, no glow. */
+.year-trial {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-panel);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  text-align: start;
+}
+
+.year-trial__mark {
+  color: var(--accent);
+}
+
+/* On the recap's blue screens the accent would not be readable. */
+.year-recap__card--blue .year-trial {
+  border-color: #dce8ff;
+  color: #dce8ff;
+}
+
+.year-recap__card--blue .year-trial__mark {
+  color: #ffffff;
+}

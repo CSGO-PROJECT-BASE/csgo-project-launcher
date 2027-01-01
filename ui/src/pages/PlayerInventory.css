@@ -1,0 +1,5 @@
+/* M39: a player's full inventory on its own page. The grid is the backpack's
+   own card grid; only the controls above it are this page's. */
+.pinv__actions { display: inline-flex; gap: var(--space-2); }
+.pinv__grid { margin-top: var(--space-4); }
+.pinv .pager { margin-top: var(--space-4); }

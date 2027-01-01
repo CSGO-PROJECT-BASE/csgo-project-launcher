@@ -1,0 +1,193 @@
+/* The Servers tab on the Play page (22 Oct 2026). A server browser, not the
+   admin scoreboard: one row per server, the map you recognise at a glance on
+   the left, what it is doing and how full it is in the middle, and Join on the
+   right where there is one. */
+
+.srv-checked {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.srv-group {
+  margin: var(--space-5) 0 var(--space-2);
+  color: var(--text-overline);
+}
+
+.srv-group:first-of-type { margin-top: var(--space-3); }
+
+.srv-empty { margin: 0; }
+
+.srv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srv {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 104px auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2);
+  padding-inline-end: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+}
+
+/* A casual server is the one you can act on, so it carries the accent edge. */
+.srv--casual { border-inline-start: 3px solid var(--accent); }
+
+.srv--offline { opacity: 0.6; }
+
+.srv__art {
+  position: relative;
+  height: 58px;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.srv__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.8);
+}
+
+.srv__art-none {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, var(--bg-secondary) 0 8px, var(--surface) 8px 16px);
+  opacity: 0.6;
+}
+
+.srv__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.srv__name {
+  overflow: hidden;
+  font: var(--text-label);
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.srv__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  row-gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.srv__map {
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.srv__state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font: var(--text-small);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.srv__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--text-muted);
+}
+
+.srv__state--casual .srv__dot { background: var(--success); }
+.srv__state--free .srv__dot { background: var(--text-muted); }
+.srv__state--match .srv__dot { background: var(--accent); }
+.srv__state--offline .srv__dot { background: var(--error); }
+
+/* The scoreline on a live match (25 Oct 2026): "Team A 7 – 5 Team B". Just
+   the score, set a size up from the rest of the line so a player scanning
+   the list sees at once which server is close to finishing. */
+.srv__scoreline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.srv__team {
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.srv__score {
+  font: var(--text-label);
+  font-weight: var(--fw-bold);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.srv__score--lead { color: var(--text-primary); }
+
+.srv__score-dash {
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.srv__players {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.srv__count {
+  font: var(--text-small);
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.srv__bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.srv__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.srv__action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.srv__action .btn { min-width: 96px; }
+
+/* Narrow windows: the player count goes under the name. */
+@media (max-width: 900px) {
+  .srv { grid-template-columns: 88px minmax(0, 1fr) auto; }
+  .srv__art { grid-row: 1 / span 2; height: 64px; }
+  .srv__players { grid-column: 2; grid-row: 2; flex-direction: row; align-items: center; gap: var(--space-2); }
+  .srv__bar { width: 72px; }
+  .srv__action { grid-column: 3; grid-row: 1 / span 2; }
+}

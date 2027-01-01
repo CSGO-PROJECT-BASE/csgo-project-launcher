@@ -1,0 +1,78 @@
+/* Accepting the terms (22 Dec 2026, LegalGate.tsx). The update gate's card,
+   a little wider, with the three boxes, the main points and the FPS switch
+   left-aligned so they read as a list. No movement: it is a form. */
+.gate__panel.legal {
+  width: min(680px, 100%);
+  max-height: calc(100% - var(--space-6));
+  overflow-y: auto;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-8);
+}
+
+/* Room for everything above the button without scrolling at the launcher's
+   usual size: the logo is left off the ask step. */
+.gate__panel.legal .gate__action { margin-top: var(--space-2); }
+
+/* Nothing in the card may shrink: in a short window the card scrolls
+   instead, so the Continue button and the links under it keep their size. */
+.gate__panel.legal > * { flex-shrink: 0; }
+
+.legal__note { align-self: stretch; text-align: start; margin: 0; }
+
+.legal__boxes {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.legal__box,
+.legal__fps {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  font: var(--text-body);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.legal__box input,
+.legal__fps input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; flex: none; }
+
+.legal__link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.legal__points {
+  align-self: stretch;
+  text-align: start;
+}
+
+.legal__points ul {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.legal__fps { align-self: stretch; text-align: start; }
+.legal__fps strong { display: block; font: var(--text-body); font-weight: 600; }
+.legal__fps-body { display: block; font: var(--text-small); color: var(--text-secondary); }
+
+.legal__small { margin: 0; font: var(--text-caption); color: var(--text-muted); }
+
+.legal__ways-out { display: flex; gap: var(--space-5); justify-content: center; }

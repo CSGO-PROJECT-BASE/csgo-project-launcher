@@ -1,0 +1,111 @@
+/* Join in the launcher, no code (27 Dec 2026, JoinScreen.tsx). Sits where
+   the code help panel sits on Sign Up. No movement: it is a form. Text lines
+   up with the reading direction, so Arabic reads right to left. */
+
+.join {
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: start;
+}
+
+.join > * { flex-shrink: 0; }
+
+.join__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.join__text {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--text-secondary);
+}
+
+.join__title-small {
+  margin: 0 0 var(--space-1);
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.join__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  font: var(--text-body);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* The three boxes in one card, right above Check me (30 Dec 2026). */
+.join__checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+}
+
+.join__checks .join__check {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.join__checks input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; flex: none; }
+
+.join__area {
+  resize: vertical;
+  min-height: 4.5em;
+  font: var(--text-body);
+}
+
+/* A little lower and tighter, so the whole form fits the launcher's usual window. */
+.join__form .join__area { min-height: calc(2 * 1.45em + 2 * var(--space-3) + 2px); }
+.auth__panel.join { padding-block: var(--space-6); }
+
+.join__reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.join__reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  font: var(--text-body);
+  color: var(--text-primary);
+}
+
+/* The check's own English line, kept left to right inside an Arabic screen. */
+.join__english {
+  font: var(--text-caption, var(--text-body));
+  color: var(--text-secondary);
+  unicode-bidi: isolate;
+}
+
+.join__friend { align-self: flex-start; }
+
+.join__question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* "I have an invite code": a full-width second button under the main one. */
+.join__havecode { margin-top: var(--space-1); }

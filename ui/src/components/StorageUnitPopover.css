@@ -1,0 +1,131 @@
+/* The storage-unit contents popover, and the contents block it wraps.
+
+   A solid raised panel (20 Oct 2026). It used to be frosted glass with its
+   own backdrop-filter; the launcher draws no glass anywhere now, so the
+   popover reads as the same material as every other menu and dialog. */
+
+.unit-popover {
+  position: fixed;
+  z-index: var(--z-menu);
+  max-height: min(60vh, 520px);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+  pointer-events: auto;
+  animation: unit-popover-in var(--motion-fast) var(--ease-out);
+  transform-origin: left center;
+}
+
+.unit-popover--left { transform-origin: right center; }
+
+.unit-popover--pinned { border-color: var(--accent-border); }
+
+@keyframes unit-popover-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.unit-popover--left { animation-name: unit-popover-in-left; }
+
+@keyframes unit-popover-in-left {
+  from { opacity: 0; transform: translateX(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit-popover { animation: none; }
+}
+
+/* --- Contents (shared with the trade offer rows) ------------------------- */
+
+.unit-contents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.unit-contents__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--divider);
+}
+
+.unit-contents__name {
+  font: var(--text-body);
+  font-weight: var(--fw-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unit-contents__summary {
+  display: flex;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.unit-contents__value {
+  color: var(--success, var(--text-primary));
+  font-variant-numeric: tabular-nums;
+}
+
+.unit-contents__grid {
+  min-height: 0;
+  /* Two compact columns at the panel's width; the card grid's auto-fill would
+     otherwise squeeze a third in and clip every name. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+/* Pinned is the only state that scrolls: a hover preview that needs a
+   scrollbar is a preview the mouse cannot reach without leaving the card. */
+.unit-contents--scroll .unit-contents__grid {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: var(--space-1);
+}
+
+.unit-contents__note {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--text-muted);
+}
+
+.unit-contents__note--error { color: var(--error); }
+
+/* Inside an offer row (TradeCenter) the contents sit inline, not in a panel. */
+.unit-contents--inline {
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-inner);
+}
+
+/* Taking items out (9 Oct 2026): a button under each card on the player's
+   own pinned unit, and "Take all out" at the foot. */
+.unit-contents__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.unit-contents__take {
+  width: 100%;
+}
+
+.unit-contents__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-2) 0 0;
+}

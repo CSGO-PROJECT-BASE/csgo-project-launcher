@@ -1,0 +1,815 @@
+/* The item card, moved out of Inventory.css when trades and profiles started
+   drawing the same cards. The rarity EDGE and LABEL colours are not here: they
+   live in global.css, because the Shop's cards use them too and a primitive
+   used by more than the page that named it belongs to the app.
+
+   Two sizes. `.card` is the backpack card. `.card--compact` is the same card
+   with the artwork and the type scale pulled in, for rows that show several
+   offers at once -- it drops the collection and the pattern line and keeps
+   everything that identifies the item, stickers included. */
+
+.card {
+  position: relative;
+  /* Kept in step with CARD_HEIGHT in pages/Inventory.tsx, which virtualises
+     the grid on it. Room for a two-line name and a two-line float line
+     (8 Oct 2026); the picture gave up a little height to pay for them. */
+  height: 298px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card--compact { height: 214px; }
+
+.card--selected { border-color: var(--accent); background: var(--bg-secondary); }
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3) var(--space-5) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* A record rather than a control: no pointer, and no hover that promises one. */
+.card__body--static { cursor: default; }
+
+.card--compact .card__body { padding: var(--space-3) var(--space-3) var(--space-2); }
+
+.card__render {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 116px;
+  margin-bottom: var(--space-2);
+}
+
+.card--compact .card__render { height: 84px; margin-bottom: var(--space-1); }
+
+.card__art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card__art-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.card__price {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  font: var(--text-caption);
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A price still resolving and an item with no market price look different,
+   because they ARE different. Neither means the item is worth nothing. */
+.card__price--pending { color: var(--text-muted); }
+.card__price--none { color: var(--text-muted); }
+
+/* -- applied stickers ---------------------------------------------------- */
+
+/* Along the BOTTOM LEFT of the artwork, which is where they sit on the weapon
+   in-game and where the store page puts them. Bottom right is taken by the
+   price, so the strip is clipped short rather than allowed to run under it:
+   four stickers and a price have to coexist on a 128px-tall render.
+
+   Nothing here is a focus stop. The name and the scrape live in a title, so a
+   card wearing four stickers still costs the keyboard one tab, not five. */
+.card__stickers {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-1);
+  max-width: calc(100% - 76px);
+  overflow: hidden;
+}
+
+.card__sticker {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--bg-secondary) 78%, transparent);
+  border: 1px solid var(--divider);
+}
+
+.card--compact .card__sticker { width: 22px; height: 22px; }
+
+/* The charm mark (11 Dec 2026): the first tile in the strip, in the accent
+   colour with a small hanging loop drawn on its top edge, so it reads as
+   "something hangs off this gun" and not as a fifth sticker. A sticker slab
+   shows the sticker inside it. */
+.card__sticker--charm {
+  position: relative;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-secondary));
+}
+
+.card__sticker--charm::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 8px;
+  height: 5px;
+  margin-left: -4px;
+  border: 1px solid var(--accent);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: var(--bg-secondary);
+}
+
+.card__sticker--slab img { padding: 3px var(--space-px) var(--space-px); }
+
+.card__sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Sticker art is square with generous padding; a little bleed makes a 28px
+     tile read as a sticker rather than as a stamp on a tile. */
+  padding: var(--space-px);
+}
+
+/* Named but unresolved, or unnamed entirely: the slot number, which is the
+   only true thing left to say about it. */
+.card__sticker-blank {
+  font: var(--text-label);
+  color: var(--text-muted);
+}
+
+/* -- float medals --------------------------------------------------------- */
+
+/* Gold, silver, bronze: the No.1, No.2 and No.3 lowest float of this exact
+   skin on the whole host. The SHADE is the card's: a tinted edge and a soft
+   inner glow the eye catches while scrolling, laid over the rarity edge
+   rather than replacing it (the left border is still the rarity's). The
+   BADGE sits on the RIGHT of the artwork, level with the padlock: top-left
+   is the padlock's corner and the badge was under it (owner's note,
+   2026-09-06); bottom-left is the stickers', bottom-right the price's, and
+   the blue-gem tier sits above the price. */
+.card--medal-gold {
+  border-color: var(--medal-gold);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px color-mix(in srgb, var(--medal-gold) 55%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--medal-gold) 16%, transparent);
+  background-color: var(--surface);
+  background-image: linear-gradient(160deg, color-mix(in srgb, var(--medal-gold) 14%, transparent), transparent 55%);
+}
+
+.card--medal-silver {
+  border-color: var(--medal-silver);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px color-mix(in srgb, var(--medal-silver) 55%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--medal-silver) 14%, transparent);
+  background-color: var(--surface);
+  background-image: linear-gradient(160deg, color-mix(in srgb, var(--medal-silver) 14%, transparent), transparent 55%);
+}
+
+.card--medal-bronze {
+  border-color: var(--medal-bronze);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px color-mix(in srgb, var(--medal-bronze) 55%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--medal-bronze) 14%, transparent);
+  background-color: var(--surface);
+  background-image: linear-gradient(160deg, color-mix(in srgb, var(--medal-bronze) 14%, transparent), transparent 55%);
+}
+
+/* A selected medal card keeps its shade and takes the accent edge, so the
+   checkmark's meaning is not lost under the gold. */
+.card--selected.card--medal-gold,
+.card--selected.card--medal-silver,
+.card--selected.card--medal-bronze {
+  border-color: var(--accent);
+}
+
+.card__medal {
+  position: absolute;
+  inset-inline-end: 0;
+  /* In line with the padlock: the lock is centred 25px below the card's top
+     edge, the artwork starts 14px below it, and the badge is ~20px tall. */
+  top: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0-5) var(--space-2) var(--space-0-5) var(--space-1-5);
+  border-radius: var(--radius-inner);
+  border: 1px solid;
+  font: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-none);
+}
+
+.card__medal--gold {
+  background: var(--medal-gold-wash);
+  border-color: var(--medal-gold);
+  color: var(--medal-gold);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--medal-gold) 45%, transparent);
+}
+
+.card__medal--silver {
+  background: var(--medal-silver-wash);
+  border-color: var(--medal-silver);
+  color: var(--text-primary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--medal-silver) 35%, transparent);
+}
+
+.card__medal--bronze {
+  background: var(--medal-bronze-wash);
+  border-color: var(--medal-bronze);
+  color: var(--medal-bronze);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--medal-bronze) 40%, transparent);
+}
+
+.card--compact .card__medal { top: 4px; padding: var(--space-px) var(--space-1-5) var(--space-px) var(--space-1); }
+
+/* The selection check shares that corner; on a medal card it steps left of
+   the badge rather than landing on top of it. The badge is about 52px wide
+   and starts 20px in, so 68px put the tick on its edge; 84px leaves a clear
+   gap (8 Oct 2026). */
+.card--medal-gold .card__check,
+.card--medal-silver .card__check,
+.card--medal-bronze .card__check,
+.card--medal-worst .card__check {
+  inset-inline-end: 84px;
+}
+
+.card--compact.card--medal-gold .card__check,
+.card--compact.card--medal-silver .card__check,
+.card--compact.card--medal-bronze .card__check,
+.card--compact.card--medal-worst .card__check {
+  inset-inline-end: 76px;
+}
+
+/* The highest float medal (8 Nov 2026): the medal's own colour, dulled, on a
+   dark plate with a broken (dashed) edge and no glow, so it never reads as
+   the prize the whole medal is. No shade over the card either. */
+.card__medal--worst {
+  background: color-mix(in srgb, var(--black) 55%, transparent);
+  border-style: dashed;
+  box-shadow: none;
+}
+.card__medal--worst-gold {
+  border-color: color-mix(in srgb, var(--medal-gold) 70%, transparent);
+  color: color-mix(in srgb, var(--medal-gold) 80%, var(--text-muted));
+}
+.card__medal--worst-silver {
+  border-color: color-mix(in srgb, var(--medal-silver) 70%, transparent);
+  color: color-mix(in srgb, var(--medal-silver) 80%, var(--text-muted));
+}
+.card__medal--worst-bronze {
+  border-color: color-mix(in srgb, var(--medal-bronze) 70%, transparent);
+  color: color-mix(in srgb, var(--medal-bronze) 80%, var(--text-muted));
+}
+
+/* Blue gem. */
+/* M38: where the item is equipped. Bottom-left of the artwork, opposite the
+   pattern tier: one chip per team, in the team's own CS:GO colour, so a
+   glance says WHICH side without reading the letters. */
+.card__equipped {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 26px;
+  display: flex;
+  gap: var(--space-0-5);
+}
+.card--compact .card__equipped { bottom: 18px; }
+
+.card__team {
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-inner);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+}
+.card__team--ct { background: var(--team-ct-wash); color: var(--team-ct); }
+.card__team--t { background: var(--team-t-wash); color: var(--team-t); }
+
+/* GOOD FLOAT (12 Oct 2026). The launcher's word on the float, on the
+   artwork's top-left corner (the medal has the top-right): "Best float" is
+   within the lowest 1% this skin can roll, "Low float" is low for its wear
+   name. Green, the colour every figure in the launcher uses for "good". */
+.card__floatnote {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 1px;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-inner);
+  border: 1px solid;
+  font: var(--text-label);
+  line-height: var(--leading-none);
+  white-space: nowrap;
+}
+.card__floatnote--low {
+  background: var(--success-wash);
+  border-color: var(--success);
+  color: var(--success);
+}
+.card__floatnote--best {
+  background: var(--success-wash);
+  border-color: var(--success);
+  color: var(--success);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--success) 45%, transparent);
+}
+/* In your own backpack the padlock owns that corner; step right of it. */
+.card__floatnote--by-lock { inset-inline-start: 34px; }
+.card--compact .card__floatnote { top: 4px; padding: var(--space-px) var(--space-1-5); }
+.card--row .card__floatnote { top: auto; bottom: 8px; inset-inline-start: auto; inset-inline-end: 8px; box-shadow: none; }
+
+.card__tier {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 26px;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-inner);
+  background: var(--accent-wash);
+  border: 1px solid var(--info);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--info) 45%, transparent);
+  color: var(--info);
+  font: var(--text-label);
+}
+
+.card__name {
+  flex: none;
+  font: var(--text-body);
+  color: var(--text-primary);
+  /* Two lines before the cut (8 Oct 2026): "AK-47 | Neon Rider" lost its
+     skin name at the narrower sizes when the name had one line. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.card--compact .card__name { font: var(--text-small); }
+
+.card__name--stattrak { color: var(--warning); }
+.card__name--souvenir { color: var(--medal-gold); }
+
+.card__collection,
+.card__float,
+.card__meta {
+  font: var(--text-small);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The float and its wear name are two pieces that share a line when they fit
+   and stack when they do not (8 Oct 2026), so the wear name is never cut. */
+.card__float {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-1-5);
+  max-height: calc(2 * 1.4em);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+
+.card__float-value,
+.card__wear {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__wear { color: var(--text-muted); }
+.card__stattrak { color: var(--warning); }
+
+/* A storage unit's contents. Laid out as a row so the count sits left and the
+   money right, which is the reading order the rest of the card already uses
+   (name left, price right) -- the eye does not have to change habit for one
+   line. */
+.card__stored {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font: var(--text-small);
+  color: var(--text-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.card__stored-value {
+  color: var(--success, var(--text-primary));
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__lock {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: var(--z-raised);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  font-size: var(--fs-13);
+  line-height: var(--leading-none);
+  cursor: pointer;
+}
+
+.card__lock--on { background: var(--accent); border-color: var(--accent-hover); }
+
+/* The not-for-trade mark: the padlock's twin, directly under it. Warning
+   coloured when on, because it is the one mark that changes what OTHER
+   players can do with the card. */
+.card__nooffers {
+  position: absolute;
+  top: 46px;
+  inset-inline-start: 10px;
+  z-index: var(--z-raised);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  font-size: var(--fs-13);
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.card__nooffers:hover:not(:disabled) { opacity: 1; }
+.card__nooffers--on { background: var(--warning); border-color: var(--warning); opacity: 1; }
+.card__nooffers--static { top: 10px; cursor: default; }
+.card__nooffers:disabled { cursor: default; }
+
+/* The storage unit's contents control: bottom-right, and like the lock it
+   sits OUTSIDE the card's click target. A box AND the word "Contents" since
+   8 Oct 2026 -- the box on its own was a mystery button, and the hover panel
+   tells players to press it by name. */
+.card__contents {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  z-index: var(--z-raised);
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  color: var(--text-secondary);
+  font: var(--text-label);
+  font-size: var(--fs-12);
+  line-height: var(--leading-none);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.card__contents:hover,
+.card__contents--on { color: var(--text-primary); }
+
+.card__contents:hover { background: var(--surface-hover); }
+.card__contents--on { background: var(--accent); border-color: var(--accent-hover); }
+
+.card__check {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 12px;
+  z-index: var(--z-raised);
+  color: var(--accent);
+  font: var(--text-body);
+}
+
+/* The grid every page of these uses. One definition, so a backpack, a trade
+   composer and a profile cannot drift into three different column widths. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--item-tile), 1fr));
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.card-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-3);
+}
+
+/* "3D": opens the 3D preview. Beside the padlock rather than under the
+   not-for-trade mark (8 Oct 2026): down there it covered the T / CT
+   equipped chips at the bottom of the picture. Like the padlock it sits
+   OUTSIDE the card's click target. Shown on hover (and on keyboard focus)
+   so a grid of a hundred cards is not a hundred more buttons. */
+.card__inspect {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: var(--z-raised);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-inner);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  color: var(--text-secondary);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-small);
+  line-height: var(--leading-none);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+
+/* With no padlock it takes the padlock's corner; next to one (or next to
+   the not-for-trade mark, which then sits in that corner) it steps right. */
+.card__lock ~ .card__inspect,
+.card__nooffers--static ~ .card__inspect { inset-inline-start: 46px; }
+
+.card:hover .card__inspect,
+.card__inspect:focus-visible { opacity: 1; }
+.card__inspect:hover { background: var(--surface-hover); color: var(--text-primary); }
+.card__inspect:disabled { cursor: default; }
+
+/* -- the sideways card (8 Oct 2026) -----------------------------------------
+
+   Trade offers. The picture on the left and the words beside it -- name on
+   the first line across the full width, then the rarity with the price at
+   the end of that line, then the float -- so one item is one short line
+   rather than a tall tile on a line of its own. The picture's wrapper steps
+   out of the way (display: contents) so its badges can take places in the
+   card's own grid instead of being pinned over the artwork. */
+.card--row { height: auto; }
+
+.card--row .card__body {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-0-5);
+  padding: var(--space-2) var(--space-3);
+}
+
+.card--row .card__render { display: contents; }
+
+.card--row .card__art,
+.card--row .card__art-placeholder {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 72px;
+  height: 54px;
+}
+
+.card--row .card__name { grid-column: 2 / -1; grid-row: 1; font: var(--text-small); font-weight: var(--fw-bold); }
+.card--row .card__rarity { grid-column: 2; grid-row: 2; }
+
+.card--row .card__price {
+  position: static;
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.card--row .card__float,
+.card--row .card__stored { grid-column: 2 / -1; }
+
+/* The medal and the pattern tier are rare on an offer; they sit on the
+   picture's corners rather than taking a column of their own. */
+.card--row .card__medal { top: 6px; inset-inline-start: 8px; inset-inline-end: auto; padding: var(--space-px) var(--space-1-5) var(--space-px) var(--space-1); }
+.card--row .card__tier { top: auto; bottom: 8px; inset-inline-start: 8px; inset-inline-end: auto; box-shadow: none; }
+
+.card--row .card__stickers {
+  position: static;
+  grid-column: 2 / -1;
+  order: 1;
+  max-width: none;
+  margin-top: var(--space-0-5);
+}
+
+.card--row .card__sticker { width: 22px; height: 22px; }
+
+/* ===========================================================================
+ * R2 tile anatomy (20 Oct 2026) -- the game's item tile in the launcher's
+ * corners. Rules above this block that it overrides are kept only where the
+ * sideways (row) card still uses them.
+ *
+ *   - the artwork sits in a full-bleed "well" with the game's soft lamp
+ *     behind it, and the rarity is a bar down the well's leading edge
+ *     (Panorama itemtile: a 6 px bar on a 121 px well; ours is 4 px);
+ *   - the name is two lines: weapon in bold, finish under it, the quality
+ *     (StatTrak(TM) orange, Souvenir gold) in front of the weapon;
+ *   - one line under the name: wear code and float on the left, price on the
+ *     right; collection, pattern and kills moved to the hover and to Inspect;
+ *   - equipped shows as the game's T / CT dots, bottom corner of the well;
+ *   - no glow, no lift: hover tints the border, selection fills it blue.
+ * ------------------------------------------------------------------------- */
+.card {
+  height: 204px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  transition: border-color var(--motion-base) var(--ease-standard), background-color var(--motion-base) var(--ease-standard);
+}
+.card:hover { border-color: var(--accent-border); }
+.card--compact { height: 160px; }
+.card--selected,
+.card--selected:hover { border-color: var(--accent); background: var(--accent-wash); }
+
+.card__body {
+  gap: var(--space-1);
+  padding: 0 0 var(--space-2);
+}
+.card--compact .card__body { padding: 0 0 var(--space-2); }
+
+.card__render {
+  height: var(--item-well-height);
+  margin: 0 0 var(--space-1);
+  background: var(--item-well);
+}
+.card--compact .card__render { height: 84px; margin: 0 0 var(--space-0-5); }
+.card__art { padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); }
+
+.card__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--item-rarity-bar);
+  background: var(--card-edge, var(--rarity-consumer));
+}
+
+.card__name,
+.card__line,
+.card__stored { padding-inline: var(--space-3); }
+.card__name {
+  display: flex;
+  flex-direction: column;
+  font: var(--text-item-finish);
+  color: var(--text-primary);
+}
+.card--compact .card__name { font: var(--text-small); }
+.card__weapon,
+.card__finish {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card__weapon { font-weight: var(--fw-bold); }
+.card__name--stattrak,
+.card__name--souvenir { color: var(--text-primary); }
+.card__name--stattrak .card__quality { color: var(--quality-stattrak); }
+.card__name--souvenir .card__quality { color: var(--quality-souvenir); }
+
+/* The rarity's NAME is for screen readers and the sideways card; the tile
+   says it with the bar, as the game does. */
+.card:not(.card--row) .card__rarity {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.card__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  font: var(--text-caption);
+  min-width: 0;
+}
+.card__float {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  min-width: 0;
+  max-height: none;
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+.card__wear { color: var(--text-secondary); font-weight: var(--fw-bold); flex: none; }
+.card__float-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.card__price {
+  position: static;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--text-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.card__price--pending,
+.card__price--none { color: var(--text-muted); font-weight: var(--fw-regular); }
+
+.card__stickers {
+  inset-inline-start: var(--space-3);
+  bottom: var(--space-1);
+  gap: var(--space-0-5);
+  max-width: calc(100% - var(--space-12));
+}
+.card__sticker,
+.card--compact .card__sticker {
+  width: 24px;
+  height: 18px;
+  border: 0;
+  background: none;
+}
+
+.card__equipped {
+  inset-inline-start: auto;
+  inset-inline-end: var(--space-2);
+  bottom: var(--space-2);
+  gap: var(--space-1);
+}
+.card--compact .card__equipped { bottom: var(--space-1-5); }
+.card__team {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: var(--radius-round);
+  box-shadow: var(--ring-surface);
+  font-size: 0;
+}
+.card__team--ct { background: var(--team-ct); }
+.card__team--t { background: var(--team-t); }
+
+.card__lock,
+.card__nooffers,
+.card__inspect {
+  width: 26px;
+  height: 26px;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--bg-secondary) 85%, transparent);
+  border: 1px solid var(--line-control);
+  color: var(--text-secondary);
+}
+.card__nooffers { top: 38px; }
+.card__nooffers--static { top: var(--space-2); }
+.card__lock ~ .card__inspect,
+.card__nooffers--static ~ .card__inspect { inset-inline-start: 38px; }
+.card__lock--on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--text-on-accent); }
+.card__nooffers--on { background: var(--warning); border-color: var(--warning); color: var(--text-on-light); }
+.card__floatnote { top: var(--space-2); }
+.card__floatnote--by-lock { inset-inline-start: 40px; }
+.card__medal { top: var(--space-2); inset-inline-end: var(--space-2); box-shadow: none; }
+.card__floatnote--best { box-shadow: none; }
+.card__tier { bottom: auto; top: 34px; inset-inline-end: var(--space-2); box-shadow: none; }
+
+/* Medal cards: the tint stays, the glow goes. */
+.card--medal-gold,
+.card--medal-silver,
+.card--medal-bronze { box-shadow: none; }
+
+/* The sideways card keeps its own grid: the new line wrapper steps aside. */
+.card--row { height: auto; }
+.card--row .card__line { display: contents; }
+.card--row .card__name { padding-inline: 0; }
+.card--row .card__price { grid-column: 3; grid-row: 2; justify-self: end; }
+.card--row .card__bar { inset-block: 0; }
+.card--row .card__render { background: none; }
+.card--row .card__art { padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}

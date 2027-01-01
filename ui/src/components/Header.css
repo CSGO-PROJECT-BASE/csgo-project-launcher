@@ -1,0 +1,163 @@
+/* The looks of Header.tsx. */
+
+.header {
+  grid-area: header;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr auto;
+  gap: var(--space-7);
+  align-items: center;
+  height: var(--header-height);
+  /* No horizontal padding: .shell already insets every column by
+   * --outer-margin, and repeating it here pushed the brand out of line with
+   * the sidebar beneath it. The caption buttons cancel that shell padding with
+   * a negative margin so they still reach the window edge.
+   *
+   * The window is frameless and this strip drags it -- but NOT via
+   * -webkit-app-region, which is an Electron extension that WebView2 does not
+   * implement. The drag is a real native call from Header.tsx; see window.ts. */
+  cursor: default;
+  user-select: none;
+}
+
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+
+/* --- Mark, optically matched to the wordmark ------------------------------
+ * The wordmark is two lines of --text-brand (26px at 1.1), so its BOX is
+ * 57.2px but its INK -- cap top of CS:GO to baseline of PROJECT -- is about
+ * 47px. Matching the mark's box to the wordmark's box would have made the mark
+ * visibly the larger of the two, which is what "mismatched" looked like at
+ * 48px in the other direction.
+ *
+ * MINIMALIST LOGO.png carries its own padding: measured from the file's alpha
+ * channel, the ink fills 91.3% of the image height. So the box that puts 47px
+ * of ink on screen is 47 / 0.913 = 51.5px, rounded to 52.
+ *
+ * The same measurement shows the ink is NOT centred horizontally -- 129px of
+ * transparent margin on the left against 25px on the right, out of 1024. At
+ * 52px that leaves the mark's ink sitting ~6px inside its own left edge, so
+ * the logo reads as indented against the sidebar directly beneath it. The
+ * negative margin pulls it back; --space-1 is the 4px-scale step nearest the
+ * measured 6.4px, and staying on the scale is worth the 2px. */
+.brand__mark {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  object-fit: contain;
+  margin-inline-start: calc(var(--space-1) * -1);
+}
+
+.brand__wordmark { display: flex; flex-direction: column; line-height: var(--leading-none); }
+
+.brand__line { font: var(--text-brand); font-weight: var(--fw-heavy); }
+.brand__line--top { color: var(--text-primary); }
+/* No tracking. PROJECT used to be tracked out to 0.235em to square the two
+ * lines off into a rectangle, which made it read as six letters rather than as
+ * a word -- and set it in a different rhythm from CS:GO directly above it.
+ * The lockup is now two words in the same voice, ragged right, which is what
+ * saying the name out loud sounds like. */
+.brand__line--bottom {
+  color: var(--accent);
+  letter-spacing: normal;
+}
+
+.breadcrumb { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; margin: 0; font: inherit; }
+
+.breadcrumb__section {
+  font: var(--text-page);
+  color: var(--text-primary);
+}
+
+/* Dimmed accent: the separator should not out-shout either side of it. */
+.breadcrumb__sep { font: var(--text-page); color: var(--accent-border); }
+
+.breadcrumb__leaf { color: var(--text-secondary); }
+
+/* --- Account strip -------------------------------------------------------
+   draw_credits_pill and draw_profile_chip. Both sit between the breadcrumb and
+   the window controls, and both are exempt from the title-bar drag because
+   they are real controls (isInteractive checks the event target, so they were
+   excluded automatically the moment they became buttons). */
+
+.header__middle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.header__account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* Pushed to the far end of the middle column, beside the window controls. */
+  margin-inline-start: auto;
+}
+
+/* Fully rounded: a currency readout is a pill, and it reads as a different
+   KIND of control from the square-ish panels around it. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.pill__icon { width: 16px; height: 16px; }
+
+/* The amount in the numeral weight, the unit as a quiet overline beside it, so
+   the number is what the eye lands on and not the letters "CR". */
+.pill__amount {
+  font: var(--text-numeral);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pill__unit { color: var(--text-muted); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  max-width: 200px;
+  padding: 0 var(--space-4) 0 var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chip:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+
+.chip__name {
+  font: var(--text-small);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  /* The name is the first thing to go: the avatar still identifies the chip. */
+  .chip__name { display: none; }
+}
+
+
+/* The currency picker, inside the wallet pill.
+
+   Inside rather than beside it: the code is a property OF that number, not a
+   separate control that happens to sit near it, and a second pill would read
+   as a second figure. Borderless and quiet (Select's 'quiet' variant), so the
+   pill still looks like one object and the balance is still what the eye
+   lands on. The list opens from the pill's right edge, drawn by Select in the
+   launcher's own style rather than the platform's. */
+.pill__currency {
+  padding-inline-start: var(--space-2);
+  margin-inline-start: calc(var(--space-1) * -1);
+}

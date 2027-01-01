@@ -1,0 +1,7 @@
+<Panel id="%ID%" class="cs-watermark %CLASS% cs-watermark--off cs-watermark--noname" hittest="false" hittestchildren="false">
+	<Panel class="cs-watermark__brand" hittest="false">
+		<Label class="cs-watermark__word" text="CS:GO" hittest="false" />
+		<Label class="cs-watermark__word cs-watermark__word--strike" text="PROJECT" hittest="false" />
+	</Panel>
+	<Label id="CsWatermarkName" class="cs-watermark__name" text="{s:cs_wm_name}" hittest="false" />
+</Panel>

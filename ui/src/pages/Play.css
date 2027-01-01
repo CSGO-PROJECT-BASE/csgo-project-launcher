@@ -1,0 +1,172 @@
+/* Ported from draw_lobby_body: an action band with the only accent-filled
+   button on the page, then the match list. The GDI card gave matchmaking the
+   most vertical room on purpose, so it reads first; the same hierarchy here
+   comes from weight and colour rather than from height. */
+
+/* The "set your game path" notice: the sentence and its button on one
+   line, and the button small enough to read as part of the sentence. */
+.queue__setup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.queue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.queue .btn {
+  min-width: 196px;
+  height: var(--control-height-lg);
+}
+
+.queue__status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.queue__found {
+  font: var(--text-small);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.queue__time { font: var(--text-small); color: var(--text-muted); }
+
+/* The lines under the population strip: the typical wait, the connection
+   check, this player's own queue clock. Ordinary sentence text (8 Oct 2026),
+   not spaced capitals, which made a whole sentence hard to read. */
+.queue__elapsed {
+  font: var(--text-small);
+  color: var(--text-muted);
+  margin: var(--space-3) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.queue__fill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.confirm__warning { font: var(--text-small); color: var(--error); }
+
+.lifetime {
+  color: var(--text-muted);
+  margin: var(--space-4) 0 0;
+}
+
+/* Narrow windows drop the columns a player can live without, keeping map,
+   score and rating change. */
+@media (max-width: 1000px) {
+  .match { grid-template-columns: 64px minmax(0, 1fr) 64px 80px; }
+  .match__kd,
+  .match__flag { display: none; }
+}
+
+/* The tab strip moved to styles/global.css when the Admin page grew one too.
+   Two pages using one control is the point at which its rules stop belonging
+   to either of them. */
+
+/* Why the League button is off, in the row beside it. */
+.queue__team-reason {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+/* Game mode picker above FIND MATCH: two equal buttons, the chosen one filled. */
+.queue__modes {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+.queue__modes .btn {
+  flex: 1 1 140px;
+}
+
+/* The mode row while searching: one lit pill, the mode being searched. The
+   others are not drawn at all, so there is nothing else to read it against.
+   The launcher's own light blue for every mode; the words say which. */
+.queue__mode-live {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-control);
+  background: var(--accent-wash);
+}
+.queue__mode-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: queue-mode-pulse var(--motion-pulse) var(--ease-standard) infinite;
+}
+@keyframes queue-mode-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .queue__mode-dot { animation: none; }
+}
+.queue__mode-kicker { color: var(--text-secondary); }
+.queue__mode-name {
+  font: var(--text-section);
+  color: var(--text-primary);
+}
+
+.queue__ping--poor { color: var(--warning, var(--accent)); }
+
+/* The action row since the queue cards (15 Nov 2026): FIND MATCH, the
+   fill-up alert with its bell, and the connection line pushed to the far
+   end. The old LEAGUE button and its reason line are gone; the
+   league card does both jobs. */
+.queue .btn.queue__fill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.queue .queue__fill { margin-top: 0; }
+.queue__conn {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+/* 6 Dec 2026: "you will go back in the queue by yourself" after a match
+   failed to start, with its "Don't search for me" button beside it. */
+.requeue-soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.requeue-soon__text {
+  margin: 0;
+  flex: 1 1 260px;
+}

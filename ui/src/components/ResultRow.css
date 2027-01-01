@@ -1,0 +1,138 @@
+/* One item something gave the player (R2, 20 Oct 2026). See ResultRow.tsx.
+   The well and the grade bar are the item tile's, at row size. */
+
+.result-row {
+  --grade: var(--rarity-consumer);
+  --result-well-width: 112px;
+  display: grid;
+  grid-template-columns: var(--result-well-width) minmax(0, 1fr) auto;
+  /* The well runs the row's full height (20 Oct 2026): a row whose words
+     take three lines gets a picture as tall as they are, not a thumbnail
+     floating in the middle. */
+  align-items: stretch;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-1-5);
+  padding-inline-end: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  animation: cs-rise-in var(--motion-base) var(--ease-standard);
+}
+
+.result-row--board { grid-template-columns: 24px var(--result-well-width) minmax(0, 1fr) auto; }
+
+.result-row--consumer { --grade: var(--rarity-consumer); }
+.result-row--industrial { --grade: var(--rarity-industrial); }
+.result-row--milspec { --grade: var(--rarity-milspec); }
+.result-row--restricted { --grade: var(--rarity-restricted); }
+.result-row--classified { --grade: var(--rarity-classified); }
+.result-row--covert { --grade: var(--rarity-covert); }
+.result-row--contraband { --grade: var(--rarity-contraband); }
+.result-row--gold { --grade: var(--rarity-gold); }
+
+.result-row--sold { opacity: 0.6; }
+
+.result-row__rank {
+  align-self: center;
+  font: var(--text-label);
+  color: var(--text-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row__well {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 64px;
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  background: var(--item-well);
+}
+
+.result-row__well img {
+  position: absolute;
+  inset: var(--space-1) var(--space-1-5) var(--space-1-5);
+  width: calc(100% - 2 * var(--space-1-5));
+  height: calc(100% - var(--space-1) - var(--space-1-5));
+  object-fit: contain;
+}
+
+.result-row__bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--item-rarity-bar);
+  background: var(--grade);
+}
+
+.result-row__words {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.result-row__name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-1);
+  font: var(--text-item-finish);
+  font-size: var(--fs-14);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.result-row__quality { color: var(--quality-stattrak); font-weight: var(--fw-bold); }
+.result-row__weapon { font-weight: var(--fw-bold); }
+
+.result-row__meta {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row__end {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.result-row__price {
+  font: var(--text-label);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A pull that has just joined the board: it arrives with its grade's glow,
+   the way a case reveal lands. */
+.result-row--fresh {
+  animation: result-row-reveal var(--motion-long) var(--ease-out);
+}
+
+@keyframes result-row-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 18px 2px color-mix(in srgb, var(--grade) 60%, transparent);
+  }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-row,
+  .result-row--fresh { animation: none; }
+}
+
+.result-row__from { font-style: italic; }

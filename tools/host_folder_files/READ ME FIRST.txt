@@ -1,0 +1,16 @@
+THE HOST
+========
+
+This folder runs the community: accounts, items, matchmaking, the shop.
+Run it on one machine only, next to a MariaDB or MySQL database.
+
+1. Make an empty database and a user for it.
+2. Start CsgoProjectHost.exe once. It writes csgo_project_db.cfg next to itself.
+3. Put your database name, user and password in csgo_project_db.cfg.
+   Never share or upload that file.
+4. Put your own SteamID64 in the code before you build (see the launcher's
+   README), or you will not be an admin.
+5. Start it again. It makes its own tables.
+
+The example files here show the other settings. Copy one, take ".example" out
+of its name, and fill in your own values.

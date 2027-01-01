@@ -1,0 +1,66 @@
+/* "Invite a friend" on the Friends page: the code, the optional entry box,
+   and the scrollable list of friends brought in. */
+
+.referral__code {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.referral__label { color: var(--text-muted); }
+
+.referral__value {
+  font: var(--text-metric);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-label);
+}
+
+.referral__enter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.referral__enter-row {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.referral__friends-title { margin: var(--space-4) 0 var(--space-2); }
+
+/* Everyone this player brought in. Scrolls on its own once it is longer
+   than about eight rows, so a big list never pushes the page away. */
+.referral__friends {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-2) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.referral__friend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  font: var(--text-small);
+  color: var(--text-primary);
+}
+
+.referral__friend-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.referral__done { color: var(--success); }

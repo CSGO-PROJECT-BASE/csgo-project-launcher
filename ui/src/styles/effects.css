@@ -1,0 +1,415 @@
+/* Effects (15 Nov 2026): the motion layer from the redesign the owner picked,
+ * "Home, option A: Calm stack". Written once here so every page shares it.
+ *
+ *   - pages arrive panel by panel, a little further and slower than before;
+ *   - panels and cards answer the mouse (a lit edge, item tiles glow in their
+ *     rarity's colour);
+ *   - the one main button on a page (class btn--hero) breathes a soft glow and
+ *     a shine sweeps across it every few seconds;
+ *   - online dots pulse; the current tab's underline grows in;
+ *   - radar shapes open out, chart lines draw themselves;
+ *   - small helpers for any page: cs-stagger, cs-grow, cs-pop, cs-kenburns.
+ *
+ * Opacity and transform only, so it is all composited. Nothing here holds an
+ * end state ("backwards", never "forwards"): a transform left in place makes
+ * a panel the frame for fixed popups inside it (see AppShell.css, 8 Oct 2026).
+ * The same reason keeps hover lifts off .panel and .card, which can hold
+ * popups: they get a lit edge instead. Reduced motion: the --motion-* tokens
+ * collapse, and the endless loops are switched off at the bottom.
+ */
+
+@keyframes cs-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cs-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cs-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 29 Nov 2026: the chart line now wipes in from the left instead of sliding a
+   dash along it. The dash way went wrong on wide windows: the charts are
+   stretched to fit the panel and keep their line 2px thick, and the browser
+   then measured the dash against the unstretched line, so the dash came out
+   shorter than the line and the drawing stopped partway. A wipe does not care
+   how wide the chart is. The few px past each edge keep the round line ends
+   and the peaks from being shaved while it plays. */
+@keyframes cs-draw {
+  from { clip-path: inset(-6px 100% -6px -6px); }
+  to { clip-path: inset(-6px -6px -6px -6px); }
+}
+
+@keyframes cs-radar-in {
+  from { opacity: 0; transform: scale(0.15); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cs-kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12) translateX(-2%); }
+}
+
+@keyframes cs-shine {
+  0%, 72% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@keyframes cs-glow {
+  0%, 100% { box-shadow: 0 6px 22px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  50% { box-shadow: 0 8px 30px -6px var(--accent); }
+}
+
+@keyframes cs-ping {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--success) 0%, transparent); }
+}
+
+/* --- Pages arrive panel by panel ------------------------------------------ */
+.shell__content > * {
+  animation-name: cs-rise;
+  animation-duration: var(--motion-slow);
+}
+.shell__content > :nth-child(2) { animation-delay: var(--motion-stagger); }
+.shell__content > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+.shell__content > :nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+.shell__content > :nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+.shell__content > :nth-child(6) { animation-delay: calc(var(--motion-stagger) * 5); }
+.shell__content > :nth-child(7) { animation-delay: calc(var(--motion-stagger) * 6); }
+.shell__content > :nth-child(n + 8) { animation-delay: calc(var(--motion-stagger) * 7); }
+
+/* The same cascade for a row of cards inside a page. */
+.cs-stagger > * { animation: cs-rise var(--motion-slow) var(--ease-out) backwards; }
+.cs-stagger > :nth-child(1) { animation-delay: calc(var(--motion-stagger) * 3); }
+.cs-stagger > :nth-child(2) { animation-delay: calc(var(--motion-stagger) * 4); }
+.cs-stagger > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 5); }
+.cs-stagger > :nth-child(4) { animation-delay: calc(var(--motion-stagger) * 6); }
+.cs-stagger > :nth-child(n + 5) { animation-delay: calc(var(--motion-stagger) * 7); }
+
+/* --- Panels and cards answer the mouse ------------------------------------ */
+.panel {
+  transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+}
+.panel:hover { border-color: var(--accent-border); }
+
+.card {
+  transition:
+    border-color var(--motion-base) var(--ease-standard),
+    background-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
+}
+.card:hover {
+  box-shadow:
+    0 0 0 1px var(--card-edge, var(--accent-border)),
+    0 12px 28px -12px var(--card-edge, var(--accent));
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+.btn--primary:not(:disabled):hover {
+  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/* The one main button on a page. */
+.btn--hero { overflow: hidden; }
+.btn--hero:not(:disabled) { animation: cs-glow var(--motion-glow) var(--ease-standard) infinite; }
+.btn--hero:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--white) 35%, transparent), transparent);
+  animation: cs-shine var(--motion-shine) var(--ease-standard) infinite;
+  pointer-events: none;
+}
+
+/* --- Live things pulse ---------------------------------------------------- */
+.presence--online .presence__dot,
+.pmenu__dot--online,
+.cs-live {
+  animation: cs-ping var(--motion-pulse) var(--ease-standard) infinite;
+}
+
+/* --- Tabs: the current tab's underline grows in ---------------------------- */
+.tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--space-3);
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--motion-base) var(--ease-out);
+}
+.tab--current::after { transform: scaleX(1); }
+
+/* --- Charts ---------------------------------------------------------------- */
+.radar__shape {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: cs-radar-in var(--motion-long) var(--ease-out) backwards;
+  animation-delay: var(--motion-slow);
+}
+.radar__vertex {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-pop var(--motion-slow) var(--ease-back) backwards;
+  animation-delay: var(--motion-long);
+}
+.chart__line,
+.home-skill__line {
+  animation: cs-draw var(--motion-draw) var(--ease-out) backwards;
+  animation-delay: var(--motion-base);
+}
+.chart__area,
+.home-skill__area { animation: cs-fade-in var(--motion-long) var(--ease-out) backwards; animation-delay: var(--motion-long); }
+
+/* --- Helpers for any page -------------------------------------------------- */
+.cs-grow {
+  transform-origin: left center;
+  animation: cs-grow var(--motion-long) var(--ease-out) backwards;
+  animation-delay: var(--motion-slow);
+}
+[dir='rtl'] .cs-grow { transform-origin: right center; }
+
+.cs-pop { animation: cs-pop var(--motion-slow) var(--ease-back) backwards; }
+
+.cs-kenburns { animation: cs-kenburns var(--motion-kenburns) var(--ease-standard) infinite alternate; }
+
+/* --- Reduced motion: no endless loops -------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn--hero:not(:disabled),
+  .btn--hero:not(:disabled)::after,
+  .presence--online .presence__dot,
+  .pmenu__dot--online,
+  .cs-live,
+  .cs-kenburns { animation: none; }
+}
+
+/* ===========================================================================
+ * Every page (15 Nov 2026, second pass): the rest of the redesign's touches.
+ * =========================================================================== */
+
+/* The right-hand rail arrives card by card after the page. */
+.shell__rail > * { animation: cs-rise var(--motion-slow) var(--ease-out) backwards; }
+.shell__rail > :nth-child(1) { animation-delay: calc(var(--motion-stagger) * 2); }
+.shell__rail > :nth-child(2) { animation-delay: calc(var(--motion-stagger) * 3); }
+.shell__rail > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 4); }
+.shell__rail > :nth-child(n + 4) { animation-delay: calc(var(--motion-stagger) * 5); }
+
+/* Panels side by side inside a page arrive in turn too. */
+.shell__content > * > .panel,
+.shell__content > * > * > .panel {
+  animation: cs-rise var(--motion-slow) var(--ease-out) backwards;
+}
+.shell__content > * > .panel:nth-child(2),
+.shell__content > * > * > .panel:nth-child(2) { animation-delay: var(--motion-stagger); }
+.shell__content > * > .panel:nth-child(3),
+.shell__content > * > * > .panel:nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+.shell__content > * > .panel:nth-child(n + 4),
+.shell__content > * > * > .panel:nth-child(n + 4) { animation-delay: calc(var(--motion-stagger) * 3); }
+
+/* Less box-in-a-box: a panel inside a panel loses its own card look and is
+   marked off by a thin line instead. */
+.panel .panel {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--divider);
+}
+
+/* The side menu: a row slides a touch towards you under the mouse. */
+.nav-row {
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-base) var(--ease-out);
+}
+.nav-row:not(.nav-row--active):hover { transform: translateX(3px); }
+[dir='rtl'] .nav-row:not(.nav-row--active):hover { transform: translateX(-3px); }
+
+/* Item pictures lean in a little under the mouse (the tile glows, above). */
+.card__art { transition: transform var(--motion-slow) var(--ease-out); }
+.card:hover .card__art { transform: scale(1.06); }
+
+/* Bars fill when they first appear: progress bars, skill bars, rating bars,
+   map bars, mission and pass bars. */
+[role='progressbar'] > :first-child,
+.smore__fill,
+.skill__fill,
+.mrows__fill,
+.crating__fill,
+.psides__fill,
+.pass-bar__fill,
+.progress-bar__fill,
+.bar__fill,
+.statspage__meter-fill,
+.srv__bar-fill,
+.flash-card__bar-fill,
+.ahits__bar span {
+  transform-origin: left center;
+  animation: cs-grow var(--motion-long) var(--ease-out) backwards;
+  animation-delay: var(--motion-slow);
+}
+[dir='rtl'] [role='progressbar'] > :first-child,
+[dir='rtl'] .smore__fill,
+[dir='rtl'] .skill__fill,
+[dir='rtl'] .mrows__fill,
+[dir='rtl'] .crating__fill,
+[dir='rtl'] .psides__fill,
+[dir='rtl'] .pass-bar__fill,
+[dir='rtl'] .progress-bar__fill,
+[dir='rtl'] .bar__fill,
+[dir='rtl'] .statspage__meter-fill,
+[dir='rtl'] .srv__bar-fill,
+[dir='rtl'] .flash-card__bar-fill,
+[dir='rtl'] .ahits__bar span { transform-origin: right center; }
+
+/* Badges pop in: ranks, tiers, win and loss marks, ladder places. Not the
+   places in the admin prize tables (srp__rank): asked to leave those still. */
+.rank-tier,
+.match-row__result,
+.pform__result,
+.ladder__rank,
+.players__rank,
+.cup-podium__rank,
+.identity__rank,
+.home-skill__tier {
+  animation: cs-pop var(--motion-slow) var(--ease-back) backwards;
+  animation-delay: var(--motion-slow);
+}
+
+/* The Season Pass track: tiers arrive one after another. */
+.pass-tier { animation: cs-rise var(--motion-slow) var(--ease-out) backwards; }
+.pass-tier:nth-child(2) { animation-delay: calc(var(--motion-stagger) * 0.5); }
+.pass-tier:nth-child(3) { animation-delay: var(--motion-stagger); }
+.pass-tier:nth-child(4) { animation-delay: calc(var(--motion-stagger) * 1.5); }
+.pass-tier:nth-child(5) { animation-delay: calc(var(--motion-stagger) * 2); }
+.pass-tier:nth-child(6) { animation-delay: calc(var(--motion-stagger) * 2.5); }
+.pass-tier:nth-child(n + 7) { animation-delay: calc(var(--motion-stagger) * 3); }
+
+/* A map picture drifting behind the top of a panel (components/MapBand). */
+.cs-band { position: relative; isolation: isolate; }
+.cs-band__frame {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-below);
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cs-band__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+.cs-band__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 55%, transparent) 0,
+    color-mix(in srgb, var(--surface) 92%, transparent) 150px,
+    var(--surface) 240px
+  );
+}
+
+/* ===========================================================================
+ * Third pass (15 Nov 2026): balance, rank reveal, queue, tabs, admin, away.
+ * =========================================================================== */
+
+@keyframes cs-spin { to { transform: rotate(1turn); } }
+@keyframes cs-flash {
+  from { opacity: 1; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.4); }
+}
+@keyframes cs-flash-up {
+  from { color: var(--success); text-shadow: 0 0 12px color-mix(in srgb, var(--success) 60%, transparent); }
+}
+@keyframes cs-flash-down {
+  from { color: var(--error); text-shadow: 0 0 12px color-mix(in srgb, var(--error) 60%, transparent); }
+}
+@keyframes cs-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent); }
+}
+@keyframes cs-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+
+/* The balance: green when money came in, red when it went out. */
+.pill__amount--up { animation: cs-flash-up var(--motion-pulse) var(--ease-out); }
+.pill__amount--down { animation: cs-flash-down var(--motion-pulse) var(--ease-out); }
+
+/* Searching: the lit banner breathes and a soft light passes across it. */
+.qbanner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  animation: cs-breathe var(--motion-glow) var(--ease-standard) infinite;
+}
+.qbanner::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-below);
+  width: 25%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
+  animation: cs-sweep var(--motion-shine) var(--ease-standard) infinite;
+}
+
+/* Tabs: one line slides to the tab you pick (components/PageMotion). */
+.tabs--glide { position: relative; }
+.tabs--glide .tab::after { content: none; }
+.tabs__glide {
+  position: absolute;
+  height: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  pointer-events: none;
+  transition:
+    transform var(--motion-base) var(--ease-out),
+    width var(--motion-base) var(--ease-out),
+    opacity var(--motion-fast) var(--ease-standard);
+}
+
+/* The launcher is minimised or behind another window: the slow effects that
+   loop for ever stop until it is back in front. Never the veto clock. */
+.cs-away .cs-kenburns,
+.cs-away .btn--hero,
+.cs-away .btn--hero::after,
+.cs-away .cs-live,
+.cs-away .presence--online .presence__dot,
+.cs-away .pmenu__dot--online,
+.cs-away .qbanner,
+.cs-away .qbanner::before,
+.cs-away .aftermatch__burst { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qbanner,
+  .qbanner::before { animation: none; }
+}
+
+/* Admin is a work screen: nothing on it moves. The id in :not() only lifts
+   this above every other motion rule; there is no such id. */
+.shell__content--still:not(#cs-still),
+.shell__content--still:not(#cs-still) *,
+.shell__content--still:not(#cs-still) *::before,
+.shell__content--still:not(#cs-still) *::after {
+  animation: none;
+  transition: none;
+}
+.shell__content--still:not(#cs-still) .card:hover,
+.shell__content--still:not(#cs-still) .card:hover .card__art,
+.shell__content--still:not(#cs-still) .nav-row:hover { transform: none; }

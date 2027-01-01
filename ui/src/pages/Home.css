@@ -1,0 +1,730 @@
+/* Ported from draw_home's geometry: a 104px hero row, then two three-across
+   rows. The GDI version computed thirds by hand; grid does it here, which is
+   also what makes it survive a resize. */
+
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 104px;
+  padding: 0 var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+/* A monogram, not an avatar. The launcher resolves the real Steam avatar
+   natively and hands it to GDI as a bitmap; there is no URL for the page to
+   use yet. A letter is honest -- a generic silhouette would look like a
+   loaded image that failed. */
+/* The avatar slot: Avatar (or its monogram fallback) at the hero's own size,
+   which sits between the component's md and lg. */
+.hero__avatar {
+  flex: none;
+}
+
+.hero__avatar .avatar,
+.hero__avatar .monogram {
+  width: 56px;
+  height: 56px;
+}
+
+.hero__text { min-width: 0; }
+
+.hero__title {
+  font: var(--text-section);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2);
+}
+
+.hero__detail {
+  font: var(--text-small);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--panel-gap);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 116px;
+  justify-content: center;
+  padding: var(--space-5) var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.metric__label { color: var(--text-overline); }
+
+.metric__value {
+  font: var(--text-metric);
+  color: var(--accent);
+  /* Figures line up column-to-column instead of drifting with digit widths. */
+  font-variant-numeric: tabular-nums;
+}
+
+.metric__note {
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* Four tiles once the Wingman rating is there: Skill, Wingman skill, Wallet,
+   Friends. Five with the League standing. */
+.metrics--four,
+.metrics--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.metrics--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+/* The rankings row (28 Sep 2026): one tile per rating the player has. */
+.metrics--1 { grid-template-columns: minmax(0, 1fr); }
+.metrics--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metrics--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* The League tile opens the team page. A button, so it is
+   reachable from the keyboard, dressed exactly as the other tiles. */
+.metric--link {
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+.metric--link:hover { border-color: var(--accent-border); background: var(--surface-hover); }
+.metric--link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Narrow windows stack rather than crush three columns. */
+@media (max-width: 1180px) {
+  .metrics,
+  .metrics--4,
+  .metrics--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- Big drops (28 Sep 2026, paging 8 Oct 2026) ---------------------------
+   A row of cards that moves on one card at a time (see BigDrops in
+   Home.tsx). The side with more to see fades out and shows an arrow, so a
+   card at the edge reads as "there are more", not as cut off. */
+.bigdrops__strip { position: relative; }
+
+.bigdrops__viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 calc(var(--space-2) * -1);
+  padding: var(--space-1) var(--space-2);
+  scroll-padding: 0 var(--space-2);
+}
+.bigdrops__viewport::-webkit-scrollbar { display: none; }
+.bigdrops__viewport--on { mask-image: linear-gradient(90deg, var(--black) calc(100% - 72px), transparent 100%); }
+.bigdrops__viewport--back { mask-image: linear-gradient(90deg, transparent 0, var(--black) 72px); }
+.bigdrops__viewport--back.bigdrops__viewport--on {
+  mask-image: linear-gradient(90deg, transparent 0, var(--black) 72px, var(--black) calc(100% - 72px), transparent 100%);
+}
+
+.bigdrops__track {
+  display: flex;
+  gap: var(--space-3);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Round buttons over each end of the strip, with a chevron drawn in CSS. */
+.bigdrops__arrow {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: calc(var(--space-4) * -1);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--black) 45%, transparent);
+}
+.bigdrops__arrow::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+}
+.bigdrops__arrow--on { inset-inline-end: -6px; }
+.bigdrops__arrow--on::before { transform: translate(-65%, -50%) rotate(45deg); }
+.bigdrops__arrow--back { inset-inline-start: -6px; }
+.bigdrops__arrow--back::before { transform: translate(-35%, -50%) rotate(-135deg); }
+.bigdrops__arrow:hover { border-color: var(--accent-border); color: var(--accent); }
+.bigdrops__arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bigdrops__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-0-5);
+  width: 260px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-inner);
+  scroll-snap-align: start;
+}
+.bigdrops__card--new { animation: bigdrops-new var(--motion-pulse) var(--ease-out) 3; }
+@keyframes bigdrops-new {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+.bigdrops__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.bigdrops__name {
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.bigdrops__price { flex: none; font: var(--text-small); color: var(--success); font-weight: var(--fw-bold); }
+.bigdrops__what,
+.bigdrops__who {
+  font: var(--text-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bigdrops__owner { font: inherit; color: var(--accent); }
+.bigdrops__empty { margin: 0; }
+
+/* An item name in its rarity's colour: the big drops strip here, and the
+   after-match screen's drops. */
+.rarity-text--consumer { color: var(--rarity-consumer); }
+.rarity-text--industrial { color: var(--rarity-industrial); }
+.rarity-text--milspec { color: var(--rarity-milspec-text); }
+.rarity-text--restricted { color: var(--rarity-restricted-text); }
+.rarity-text--classified { color: var(--rarity-classified-text); }
+.rarity-text--covert { color: var(--rarity-covert); }
+.rarity-text--contraband { color: var(--rarity-contraband); }
+.rarity-text--gold { color: var(--rarity-gold); }
+
+
+/* --- The three stat cards (28 Sep 2026) ----------------------------------- */
+.home-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--panel-gap);
+  align-items: stretch;
+}
+.home-trio .panel { display: flex; flex-direction: column; min-width: 0; }
+
+/* The radar at card size: the chart fills the card's width, and the labels
+   (which sit outside the rings) get room inside the card rather than past it. */
+.home-card__radar {
+  /* Out to the card's edges: at a third of the page the chart needs every
+     pixel of the card's width, and its labels sit outside the rings. */
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-3) 0 var(--space-2);
+}
+.home-card__radar .radar { width: 100%; max-width: 224px; }
+.home-card__radar--maps .radar { max-width: 200px; }
+.home-card__radar--maps .radar__label { letter-spacing: var(--tracking-small); }
+
+.home-card__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  margin: auto 0 0;
+}
+.home-card__figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+.home-card__figures dd {
+  margin: 0;
+  font: var(--text-numeral);
+  font-size: var(--fs-16);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.home-card__figures dt { font: var(--text-caption); color: var(--text-muted); text-align: center; }
+
+.home-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+.home-card__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.home-card__facts dt { flex: none; color: var(--text-overline); }
+.home-card__facts dd {
+  margin: 0;
+  min-width: 0;
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.home-skill__now {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-4);
+}
+.home-skill__number {
+  font: var(--text-metric);
+  font-size: var(--fs-32);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.home-skill__unit { color: var(--text-muted); }
+.home-skill__tier {
+  margin-inline-start: auto;
+  padding: var(--space-0-5) var(--space-2);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--accent-wash);
+  font: var(--text-label);
+  color: var(--text-primary);
+}
+.home-skill__spark {
+  display: block;
+  width: 100%;
+  height: 120px;
+  margin-bottom: var(--space-5);
+}
+.home-skill__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.home-skill__area { fill: var(--accent); fill-opacity: 0.1; }
+/* stylelint-disable-next-line declaration-no-important -- trend colour must beat the stat block colour */
+.home-skill__up { color: var(--success) !important; }
+/* stylelint-disable-next-line declaration-no-important -- trend colour must beat the stat block colour */
+.home-skill__down { color: var(--error) !important; }
+
+@media (max-width: 1100px) {
+  .home-trio { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* --- Big drops, kept low (28 Sep 2026) ------------------------------------ */
+.panel.bigdrops { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.panel.bigdrops .panel__header { margin-bottom: var(--space-3); }
+
+/* --- The second row of cards ---------------------------------------------- */
+.home-big { display: flex; flex-direction: column; gap: var(--space-0-5); margin: var(--space-2) 0 var(--space-4); }
+.home-big__label { color: var(--text-overline); }
+.home-big__value { font: var(--text-metric); font-size: var(--fs-20); color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.home-card__block { display: flex; flex-direction: column; gap: var(--space-1-5); margin-bottom: var(--space-4); }
+.home-card__block--end { margin: auto 0 0; }
+.home-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  min-width: 0;
+}
+.home-card__row .overline { color: var(--text-overline); }
+.home-card__text { margin: 0; font: var(--text-small); font-weight: var(--fw-bold); color: var(--text-primary); }
+.home-card__small { margin: 0; font: var(--text-caption); color: var(--text-muted); }
+.home-card__count { flex: none; font: var(--text-small); font-weight: var(--fw-bold); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.home-card__mission {
+  min-width: 0;
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-card__claim {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  color: var(--success);
+  cursor: pointer;
+}
+.home-card__claim:hover { text-decoration: underline; }
+
+.home-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+.home-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--motion-base) var(--ease-standard);
+}
+.home-bar--done span { background: var(--success); }
+
+/* Last five: five squares, oldest on the left. */
+.home-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1-5);
+  margin: var(--space-2) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.home-form__game {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-inner);
+  font: var(--text-metric);
+  font-size: var(--fs-20);
+  line-height: var(--leading-none);
+}
+.home-form__game--w { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--success) 40%, transparent); }
+.home-form__game--l { color: var(--error); background: color-mix(in srgb, var(--error) 12%, transparent); border: 1px solid color-mix(in srgb, var(--error) 40%, transparent); }
+.home-form__game--d { color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--divider); }
+
+.home-form__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.home-form__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font: var(--text-small);
+  color: var(--text-secondary);
+}
+.home-form__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.home-form__dot--w { background: var(--success); }
+.home-form__dot--l { background: var(--error); }
+.home-form__map {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.home-form__map-name {
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The game mode, small, under the map name. */
+.home-form__mode { font: var(--text-caption); color: var(--text-muted); line-height: var(--leading-tight); }
+.home-form__score,
+.home-form__delta { flex: none; font-variant-numeric: tabular-nums; }
+.home-form__delta { min-width: 28px; text-align: end; font-weight: var(--fw-bold); }
+
+.home-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--text-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+/* The small "Wingman" / "League" label after a map name (29 Sep 2026). The
+   same look as in MatchRow.css, repeated here because this page can load
+   without the match list's styles. */
+.match__mode {
+  margin-inline-start: var(--space-2);
+  padding: var(--space-px) var(--space-1-5);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-small);
+  font: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* ===========================================================================
+ * Round 2 (15 Nov 2026): "Home, option A: Calm stack".
+ * =========================================================================== */
+
+/* The welcome panel: the last match's map drifting behind it under a dark
+   wash, the welcome and Start Game on top, the three ratings in its foot. */
+/* flex-shrink: 0 matters: the page column is a flex column, and a box with
+   overflow hidden is allowed to shrink to nothing in one, which is how the
+   welcome and Start Game vanished on the first build (15 Nov 2026). */
+.hero--art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  background: var(--bg-primary);
+}
+.hero__art {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-below);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hero--art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-below);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg-primary) 97%, transparent) 0%,
+    color-mix(in srgb, var(--bg-primary) 86%, transparent) 45%,
+    color-mix(in srgb, var(--bg-primary) 55%, transparent) 100%
+  );
+  pointer-events: none;
+}
+[dir='rtl'] .hero--art::after {
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--bg-primary) 97%, transparent) 0%,
+    color-mix(in srgb, var(--bg-primary) 86%, transparent) 45%,
+    color-mix(in srgb, var(--bg-primary) 55%, transparent) 100%
+  );
+}
+.hero__main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+.hero--art .hero__title { font: var(--text-page); margin-bottom: var(--space-1); }
+.hero__start { height: var(--control-height-lg); padding: 0 var(--space-7); }
+
+.hero__ratings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid color-mix(in srgb, var(--white) 8%, transparent);
+}
+.hero__ratings--1 { grid-template-columns: minmax(0, 1fr); }
+.hero__ratings--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero__ratings .metric {
+  min-height: 0;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: start;
+  animation: cs-rise var(--motion-slow) var(--ease-out) backwards;
+}
+.hero__ratings .metric:nth-child(1) { animation-delay: calc(var(--motion-stagger) * 3); }
+.hero__ratings .metric:nth-child(2) { animation-delay: calc(var(--motion-stagger) * 4); }
+.hero__ratings .metric:nth-child(3) { animation-delay: calc(var(--motion-stagger) * 5); }
+.hero__ratings .metric + .metric { border-inline-start: 1px solid color-mix(in srgb, var(--white) 8%, transparent); }
+.hero__ratings .metric__label { color: var(--text-secondary); }
+.hero__ratings .metric__value { color: var(--text-primary); font: var(--text-dialog); }
+.hero__ratings .metric__note { color: var(--text-secondary); }
+.hero__ratings .metric--link:hover { background: color-mix(in srgb, var(--white) 4%, transparent); }
+
+@media (max-width: 900px) {
+  .hero__main { grid-template-columns: auto minmax(0, 1fr); }
+  .hero__start { grid-column: 1 / -1; }
+  .hero__ratings,
+  .hero__ratings--2 { grid-template-columns: minmax(0, 1fr); }
+  .hero__ratings .metric + .metric {
+    border-inline-start: 0;
+    border-top: 1px solid color-mix(in srgb, var(--white) 8%, transparent);
+  }
+}
+
+/* Big drops: a slim strip that glides; see BigDrops in Home.tsx. */
+.bigdrops__viewport--loop {
+  overflow: hidden;
+  scroll-snap-type: none;
+  padding-block: var(--space-2) var(--space-3);
+  mask-image: linear-gradient(90deg, transparent 0, var(--black) 56px, var(--black) calc(100% - 56px), transparent 100%);
+}
+.bigdrops__viewport--loop .bigdrops__track { will-change: transform; }
+
+.bigdrops__card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--motion-base) var(--ease-out),
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
+}
+/* A hairline of the rarity's colour along the top of each card, and the
+   same colour lighting the card up under the mouse. */
+.bigdrops__card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--drop-edge, var(--rarity-consumer));
+}
+.bigdrops__card:hover {
+  transform: translateY(-3px);
+  border-color: var(--drop-edge, var(--accent-border));
+  box-shadow:
+    0 0 0 1px var(--drop-edge, var(--accent-border)),
+    0 12px 28px -12px var(--drop-edge, var(--accent));
+}
+.bigdrops__card--consumer { --drop-edge: var(--rarity-consumer); }
+.bigdrops__card--industrial { --drop-edge: var(--rarity-industrial); }
+.bigdrops__card--milspec { --drop-edge: var(--rarity-milspec); }
+.bigdrops__card--restricted { --drop-edge: var(--rarity-restricted); }
+.bigdrops__card--classified { --drop-edge: var(--rarity-classified); }
+.bigdrops__card--covert { --drop-edge: var(--rarity-covert); }
+.bigdrops__card--contraband { --drop-edge: var(--rarity-contraband); }
+.bigdrops__card--gold { --drop-edge: var(--rarity-gold); }
+
+/* The arrows and the "Paused" tag, in the panel's top corner. */
+.bigdrops__controls { display: flex; align-items: center; gap: var(--space-2); }
+.bigdrops__paused {
+  padding: var(--space-0-5) var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  font: var(--text-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-overline);
+  animation: cs-fade-in var(--motion-base) var(--ease-out);
+}
+.bigdrops__step {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+.bigdrops__step::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+}
+.bigdrops__step--on::before { transform: translate(-65%, -50%) rotate(45deg); }
+.bigdrops__step--back::before { transform: translate(-35%, -50%) rotate(-135deg); }
+[dir='rtl'] .bigdrops__step--on::before { transform: translate(35%, -50%) rotate(-135deg); }
+[dir='rtl'] .bigdrops__step--back::before { transform: translate(65%, -50%) rotate(45deg); }
+.bigdrops__step:hover { background: var(--surface-hover); color: var(--text-primary); }
+.bigdrops__step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Recent form, this week and the season: three cards that arrive in turn
+   (cs-stagger). Results pop in one by one; bars fill. */
+.home-form__game { animation: cs-pop var(--motion-slow) var(--ease-back) backwards; }
+.home-form__game:nth-child(1) { animation-delay: calc(var(--motion-stagger) * 6); }
+.home-form__game:nth-child(2) { animation-delay: calc(var(--motion-stagger) * 7.5); }
+.home-form__game:nth-child(3) { animation-delay: calc(var(--motion-stagger) * 9); }
+.home-form__game:nth-child(4) { animation-delay: calc(var(--motion-stagger) * 10.5); }
+.home-form__game:nth-child(5) { animation-delay: calc(var(--motion-stagger) * 12); }
+
+.home-bar span {
+  transform-origin: left center;
+  animation: cs-grow var(--motion-long) var(--ease-out) backwards;
+  animation-delay: calc(var(--motion-stagger) * 7);
+}
+[dir='rtl'] .home-bar span { transform-origin: right center; }
+
+/* "How you play": the playstyle and map charts (and the Skill rating, once
+   there is one) side by side in ONE card, split by thin lines rather than
+   boxes inside a box. The cards inside keep their own headings. */
+.home-play__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.home-play__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-play__grid > .panel,
+.home-play__grid > .panel:hover {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.home-play__grid > .panel + .panel {
+  padding-inline-start: var(--space-6);
+  border-inline-start: 1px solid var(--divider);
+}
+.home-play__grid .panel__tick { display: none; }
+
+@media (max-width: 1100px) {
+  .home-play__grid,
+  .home-play__grid--3 { grid-template-columns: minmax(0, 1fr); }
+  .home-play__grid > .panel + .panel {
+    padding-inline-start: 0;
+    padding-top: var(--space-5);
+    border-inline-start: 0;
+    border-top: 1px solid var(--divider);
+  }
+}
+
+/* The next rank bar under each rating in the welcome (23 Dec 2026). */
+.hero__ratings .rank-bar {
+  margin-block-start: var(--space-2);
+  max-width: 340px;
+}

@@ -1,0 +1,9 @@
+/* The 5v5 / Wingman switch (14 Nov 2026): two tabs, no underline, so it sits
+   in a panel heading beside a picker without drawing a second rule. */
+.stats-mode {
+  border-bottom: 0;
+  padding-bottom: 0;
+  text-transform: uppercase;
+}
+.stats-mode .tab:disabled { opacity: 0.45; cursor: default; }
+.stats-mode .tab:disabled:hover { background: transparent; color: var(--text-secondary); }
